@@ -109,6 +109,12 @@ kbd {
   transition: transform 230ms cubic-bezier(.2, .75, .3, 1);
 }
 .hero > .robot { align-self: center; margin-inline-end: 3px; }
+.hero .robot-head {
+  transform-box: view-box;
+  transform-origin: 74px 64px;
+  transform: rotate(var(--head-tilt, 0deg)) scaleY(var(--head-nod, 1));
+  transition: transform 280ms cubic-bezier(.2, .75, .3, 1);
+}
 
 .type-tabs {
   display: flex;

@@ -1,41 +1,46 @@
 import { useEffect, useRef } from 'react';
 
-const MAX_X = 10;
-const MAX_Y = 6;
+const EYE_TRAVEL_X = 4;
+const EYE_TRAVEL_Y = 2.5;
+const HEAD_TILT = 6;
+const HEAD_NOD = 0.035;
 
 export default function Robot({ scanning = false }) {
   const robot = useRef(null);
-  const visor = useRef(null);
 
   useEffect(() => {
     if (scanning) return;
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const pointer = window.matchMedia('(any-pointer: fine)');
-    if (!pointer.matches) return;
-
+    const element = robot.current;
     let frame = 0;
-    let x = 0;
-    let y = 0;
-    const eye = visor.current;
+    let position = null;
 
     function paint() {
-      eye.style.setProperty('--look-x', `${x}px`);
-      eye.style.setProperty('--look-y', `${y}px`);
+      let x = 0;
+      let y = 0;
+      if (position) {
+        const bounds = element.getBoundingClientRect();
+        x = Math.tanh((position.x - bounds.left - bounds.width / 2) / 260);
+        y = Math.tanh((position.y - bounds.top - bounds.height / 2) / 210);
+      }
+
+      element.style.setProperty('--look-x', `${x * EYE_TRAVEL_X}px`);
+      element.style.setProperty('--look-y', `${y * EYE_TRAVEL_Y}px`);
+      element.style.setProperty('--head-tilt', `${x * HEAD_TILT}deg`);
+      element.style.setProperty('--head-nod', `${1 - y * HEAD_NOD}`);
       frame = 0;
     }
 
     function aim(event) {
-      if (event.pointerType === 'touch' || motion.matches) return;
-      const bounds = robot.current.getBoundingClientRect();
-      x = MAX_X * Math.tanh((event.clientX - bounds.left - bounds.width / 2) / 260);
-      y = MAX_Y * Math.tanh((event.clientY - bounds.top - bounds.height / 2) / 210);
+      if (event.pointerType === 'touch' || !pointer.matches || motion.matches) return;
+      position = { x: event.clientX, y: event.clientY };
       if (!frame) frame = requestAnimationFrame(paint);
     }
 
     function center() {
-      x = 0;
-      y = 0;
+      position = null;
       if (!frame) frame = requestAnimationFrame(paint);
     }
 
@@ -43,11 +48,13 @@ export default function Robot({ scanning = false }) {
     document.documentElement.addEventListener('pointerleave', center);
     window.addEventListener('blur', center);
     motion.addEventListener('change', center);
+    pointer.addEventListener('change', center);
     return () => {
       window.removeEventListener('pointermove', aim);
       document.documentElement.removeEventListener('pointerleave', center);
       window.removeEventListener('blur', center);
       motion.removeEventListener('change', center);
+      pointer.removeEventListener('change', center);
       if (frame) cancelAnimationFrame(frame);
     };
   }, [scanning]);
@@ -67,7 +74,7 @@ export default function Robot({ scanning = false }) {
         <path className="robot-shell" d="M127 28c6-1 10 3 9 10l-1 6c-1 6-7 9-12 6l2-19c0-2 1-3 2-3Z"
           stroke="currentColor" strokeWidth="1.5" />
         <path d="M128 32c3 0 5 2 4 6l-1 6c-1 3-3 4-5 4" stroke="currentColor" strokeWidth="1.05" />
-        <path ref={visor} className="robot-eye" d="M39 40h13m19 0h13" stroke="currentColor" strokeWidth="5.6" strokeLinecap="round" />
+        <path className="robot-eye" d="M39 40h13m19 0h13" stroke="currentColor" strokeWidth="5.6" strokeLinecap="round" />
       </g>
     </svg>
   );
