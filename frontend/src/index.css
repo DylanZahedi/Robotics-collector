@@ -238,7 +238,7 @@ kbd {
 .flag-filters label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 .flag-filters input { margin: 0; width: 15px; height: 15px; }
 
-.results { padding-bottom: 38px; }
+.results { position: relative; padding-bottom: 38px; }
 .table-start:focus { outline: 0; }
 .records-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .platform-column { width: 20%; }
@@ -329,63 +329,84 @@ kbd {
 .quiet-button:hover { background: var(--mint-quiet); }
 .warning { color: var(--muted); font-size: .87rem; padding: 10px 0; }
 
-.record-loader {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  min-height: clamp(265px, 43vh, 390px);
-  gap: 14px;
+.boot-status {
+  position: absolute;
+  top: 13px;
+  right: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font: .73rem/1.5 var(--mono);
+  letter-spacing: .025em;
+  white-space: nowrap;
 }
-.record-loader p { color: var(--muted); font-size: .88rem; letter-spacing: .025em; }
-.scanner {
+.boot-status::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+.records-loading .cvss-heading { visibility: hidden; }
+
+.records-table .boot-row td { height: 73px; padding: 14px 10px; }
+.boot-row-short { --boot-width: 33%; --boot-meta: 114px; --boot-delay: 105ms; }
+.boot-row-medium { --boot-width: 41%; --boot-meta: 125px; --boot-delay: 205ms; }
+.boot-row-wide { --boot-width: 38%; --boot-meta: 105px; --boot-delay: 25ms; }
+.boot-line,
+.boot-meta {
+  display: block;
+  border-radius: 2px;
+  transform-origin: left center;
+}
+.boot-line {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: 156px;
-  height: 118px;
-  overflow: hidden;
-  background: repeating-linear-gradient(0deg, #90cfb607 0 1px, transparent 1px 12px);
+  height: 3px;
+  width: var(--boot-width);
+  background: #394447;
+  animation: boot-line 285ms var(--boot-delay) both cubic-bezier(.16, 1, .3, 1);
 }
-.scanner .robot { width: 103px; position: relative; z-index: 1; }
-.scanner-corners {
+.boot-line::after {
+  content: "";
   position: absolute;
-  inset: 5px;
-  --corner: #477363;
-  background:
-    linear-gradient(var(--corner), var(--corner)) left top / 12px 1px,
-    linear-gradient(var(--corner), var(--corner)) left top / 1px 12px,
-    linear-gradient(var(--corner), var(--corner)) right top / 12px 1px,
-    linear-gradient(var(--corner), var(--corner)) right top / 1px 12px,
-    linear-gradient(var(--corner), var(--corner)) left bottom / 12px 1px,
-    linear-gradient(var(--corner), var(--corner)) left bottom / 1px 12px,
-    linear-gradient(var(--corner), var(--corner)) right bottom / 12px 1px,
-    linear-gradient(var(--corner), var(--corner)) right bottom / 1px 12px;
-  background-repeat: no-repeat;
+  inset: 0 0 0 auto;
+  width: 14px;
+  background: var(--mint);
+  border-radius: 2px;
+  animation: boot-signal 300ms var(--boot-delay) both ease-out;
 }
-.scanner-beam {
-  position: absolute;
-  z-index: 2;
-  inset: 7px 8px auto;
-  height: 24px;
-  border-bottom: 1px solid #a2e8ce91;
-  background: linear-gradient(transparent, #a2e8ce25);
-  animation: scan 2.15s ease-in-out infinite alternate;
+.boot-meta {
+  height: 3px;
+  width: var(--boot-meta);
+  max-width: 30%;
+  margin-top: 11px;
+  background: #273033;
+  animation: boot-line 250ms calc(var(--boot-delay) + 35ms) both ease-out;
 }
-.robot-scanning .robot-head {
-  transform-origin: 74px 76px;
-  animation: calibrate 2.15s ease-in-out infinite alternate;
+
+.hero .robot-booting .robot-head {
+  animation: boot-head 510ms both cubic-bezier(.24, .65, .3, 1);
 }
-.robot-scanning .robot-eye { animation: calibrate-eye 2.15s ease-in-out infinite alternate; }
-.loading-track { width: 90px; height: 2px; overflow: hidden; background: var(--line); }
-.loading-track span { display: block; width: 35%; height: 100%; background: var(--mint); animation: progress 1.3s ease-in-out infinite; }
-@keyframes scan {
-  from { transform: translateY(3px); opacity: .3; }
-  40% { opacity: 1; }
-  to { transform: translateY(77px); opacity: .55; }
+.hero .robot-booting .robot-eye {
+  transform-box: view-box;
+  transform-origin: 62px 40px;
+  animation: boot-eyes 510ms both ease-in-out;
 }
-@keyframes calibrate { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
-@keyframes calibrate-eye { from { transform: translateX(-6px); } to { transform: translateX(7px); } }
-@keyframes progress { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+.records-revealing { animation: records-reveal 190ms ease-out both; }
+
+@keyframes boot-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes boot-signal { 0%, 100% { opacity: 0; } 30% { opacity: .8; } }
+@keyframes boot-head {
+  0%, 100% { transform: rotate(0) scaleY(1); }
+  44% { transform: rotate(-4.5deg) scaleY(.96); }
+  77% { transform: rotate(.7deg) scaleY(1); }
+}
+@keyframes boot-eyes {
+  0%, 100% { transform: scale(1); }
+  43% { transform: translateY(1.3px) scale(.8, .57); }
+}
+@keyframes records-reveal { from { opacity: .42; } to { opacity: 1; } }
 
 @media (max-width: 950px) {
   .wrap { width: calc(100% - 48px); }
@@ -415,6 +436,10 @@ kbd {
   .records-table, .records-table tbody { display: block; }
   .records-table colgroup { display: none; }
   .records-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .boot-status { position: static; margin: 12px 3px 4px; }
+  .records-table .boot-row { display: block; border-bottom: 1px solid var(--line); }
+  .records-table .boot-row td { height: 59px; padding: 18px 3px; }
+  .boot-line { width: min(85%, calc(var(--boot-width) * 1.65)); }
   .record-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
@@ -446,6 +471,11 @@ kbd {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-  .scanner-beam { display: none; }
-  .loading-track span { animation: none; transform: translateX(90%); }
+  .hero .robot-booting .robot-head,
+  .hero .robot-booting .robot-eye,
+  .boot-line,
+  .boot-line::after,
+  .boot-meta,
+  .records-revealing { animation: none; }
+  .boot-line::after { display: none; }
 }

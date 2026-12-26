@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDownUp, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Search, SlidersHorizontal, X } from 'lucide-react';
 import { loadItems, label } from './data';
-import Robot, { RecordLoader } from './Robot';
+import Robot from './Robot';
 
 const FACETS = [
   ['platforms', 'Platform'],
@@ -19,6 +19,7 @@ const TYPE_LABELS = { Vulnerabilities: 'Vulnerability', Exploits: 'Exploit', 'Ne
 const SEVERITIES = ['Critical', 'High', 'Medium', 'Low', 'Unscored'];
 const EMPTY = { q: '', type: '', platforms: '', severity: '', risks: '', source: '', exploited: false, poc: false, kinetic: false };
 const PAGE_SIZE = 12;
+const BOOT_DURATION = 520;
 const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 function facetValues(item, key) {
@@ -79,6 +80,21 @@ function Facet({ field, name, items, filters, onChange, compact = false }) {
         <ChevronDown size={14} aria-hidden="true" />
       </span>
     </label>
+  );
+}
+
+function LoadingRows() {
+  return (
+    <tbody className="boot-placeholders" aria-hidden="true">
+      {['wide', 'short', 'medium'].map((width) => (
+        <tr key={width} className={`boot-row boot-row-${width}`}>
+          <td colSpan={4}>
+            <span className="boot-line" />
+            <span className="boot-meta" />
+          </td>
+        </tr>
+      ))}
+    </tbody>
   );
 }
 
@@ -158,14 +174,29 @@ export default function App() {
 
   useEffect(() => {
     const controller = new AbortController();
+    const started = performance.now();
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer;
+
+    function display(result) {
+      if (!controller.signal.aborted) setState({ ...result, status: 'ready', reveal: !reducedMotion });
+    }
+
     loadItems(controller.signal)
       .then((result) => {
-        if (!controller.signal.aborted) setState({ ...result, status: 'ready' });
+        if (controller.signal.aborted) return;
+        const remaining = BOOT_DURATION - (performance.now() - started);
+        if (!reducedMotion && remaining > 0) timer = window.setTimeout(() => display(result), remaining);
+        else display(result);
       })
       .catch(() => {
         if (!controller.signal.aborted) setState({ items: [], status: 'error', skipped: 0 });
       });
-    return () => controller.abort();
+
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+    };
   }, [attempt]);
 
   useEffect(() => {
@@ -232,7 +263,7 @@ export default function App() {
             <h1 id="page-title">Robotics threat intelligence</h1>
             <p>Security advisories and research on robotics and physical AI.</p>
           </div>
-          <Robot />
+          <Robot booting={loading} />
         </section>
 
         <nav className="type-tabs" aria-label="Record type">
@@ -293,7 +324,7 @@ export default function App() {
 
         <section className="results" aria-labelledby="records-heading">
           <h2 className="sr-only" id="records-heading">Records</h2>
-          {loading && <RecordLoader />}
+          {loading && <p className="boot-status" role="status">Loading records</p>}
           {status === 'error' && (
             <div className="notice" role="alert">
               <h3>Records couldn’t be loaded</h3>
@@ -312,26 +343,37 @@ export default function App() {
               <button type="button" className="quiet-button" onClick={() => updateFilters(EMPTY)}>Reset filters</button>
             </div>
           )}
-          {status === 'ready' && results.length > 0 && (
+          {(loading || (status === 'ready' && results.length > 0)) && (
             <>
               <div ref={tableTop} className="table-start" tabIndex={-1} aria-label={`Results, page ${page}`} />
-              <table className="records-table" role="table" aria-label="Threat intelligence records">
+              <table className={loading ? 'records-table records-loading' : 'records-table'} role="table"
+                aria-label="Threat intelligence records" aria-busy={loading}>
                 <colgroup><col /><col className="platform-column" /><col className="date-column" /><col className="cvss-column" /></colgroup>
                 <thead role="rowgroup">
                   <tr role="row">
                     <th scope="col">Record</th>
                     <th scope="col">Platform</th>
                     <th scope="col">Published</th>
-                    <th scope="col">CVSS</th>
+                    <th scope="col" className="cvss-heading">CVSS</th>
                   </tr>
                 </thead>
-                <tbody role="rowgroup">
-                  {results.slice(start, start + PAGE_SIZE).map((item, index) => (
-                    <Record key={item.key} item={item} detailId={`record-details-${start + index}`}
-                      expanded={openRecord === item.key} onToggle={() => setOpenRecord((open) => open === item.key ? null : item.key)} />
-                  ))}
-                </tbody>
+                {loading ? <LoadingRows /> : (
+                  <tbody role="rowgroup" className={state.reveal ? 'records-revealing' : undefined}
+                    onAnimationEnd={(event) => {
+                      if (event.target === event.currentTarget && event.animationName === 'records-reveal') {
+                        setState((previous) => ({ ...previous, reveal: false }));
+                      }
+                    }}>
+                    {results.slice(start, start + PAGE_SIZE).map((item, index) => (
+                      <Record key={item.key} item={item} detailId={`record-details-${start + index}`}
+                        expanded={openRecord === item.key} onToggle={() => setOpenRecord((open) => open === item.key ? null : item.key)} />
+                    ))}
+                  </tbody>
+                )}
               </table>
+            </>
+          )}
+          {status === 'ready' && results.length > 0 && (
               <div className="results-footer">
                 <p role="status">Showing {start + 1}–{Math.min(start + PAGE_SIZE, results.length)} of {results.length.toLocaleString('en-US')}</p>
                 {pages > 1 && (
@@ -352,7 +394,6 @@ export default function App() {
                   </nav>
                 )}
               </div>
-            </>
           )}
         </section>
       </main>

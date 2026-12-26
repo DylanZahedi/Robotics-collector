@@ -5,11 +5,11 @@ const EYE_TRAVEL_Y = 2.5;
 const HEAD_TILT = 6;
 const HEAD_NOD = 0.035;
 
-export default function Robot({ scanning = false }) {
+export default function Robot({ booting = false }) {
   const robot = useRef(null);
 
   useEffect(() => {
-    if (scanning) return;
+    if (booting) return;
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const pointer = window.matchMedia('(any-pointer: fine)');
@@ -57,10 +57,10 @@ export default function Robot({ scanning = false }) {
       pointer.removeEventListener('change', center);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [scanning]);
+  }, [booting]);
 
   return (
-    <svg ref={robot} className={scanning ? 'robot robot-scanning' : 'robot'} viewBox="0 0 142 110"
+    <svg ref={robot} className={booting ? 'robot robot-booting' : 'robot'} viewBox="0 0 142 110"
       fill="none" aria-hidden="true">
       <g className="robot-body" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round">
         <path d="M66 65v15m17-18v15c0 3-4 5-9 5-4 0-8-1-8-2" />
@@ -80,16 +80,3 @@ export default function Robot({ scanning = false }) {
   );
 }
 
-export function RecordLoader() {
-  return (
-    <div className="record-loader" role="status">
-      <div className="scanner" aria-hidden="true">
-        <span className="scanner-corners" />
-        <span className="scanner-beam" />
-        <Robot scanning />
-      </div>
-      <p>Loading records</p>
-      <div className="loading-track" aria-hidden="true"><span /></div>
-    </div>
-  );
-}
