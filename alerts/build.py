@@ -13,16 +13,20 @@ def get(url, headers={}):
 KEV = 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json'
 POC = re.compile(r'proof[- ]of[- ]concept|\bPoC\b|exploit (is|has been)( made)? (public|disclosed|released)', re.I)
 
+CONDITIONAL = r'when .+ enabled|DDS[- ]Security|Discovery Server|wildcard'
+
 def classify(r):
-    """alert: exploit evidence + reachable over a network or radio + attacker can read or change things."""
-    m = dict(p.split(':', 1) for p in (r['vector'] or '').split('/') if ':' in p)
     if not r['evidence']:
         return 'info'
-    if r['exploited']:
+    if r['exploited'] or r['confirmed']:
         return 'alert'
+    m = dict(p.split(':', 1) for p in (r['vector'] or '').split('/') if ':' in p)
     if m.get('AV') not in ('N', 'A'):
-        return 'warn' if not m else 'info'
-    return 'alert' if 'H' in (m.get('C'), m.get('I'), m.get('VC'), m.get('VI')) else 'warn'
+        return 'info' if m else 'warn'
+    title = r['title']
+    easy = m.get('PR') == 'N' and m.get('AC') == 'L' and 'H' in (m.get('C'), m.get('I'), m.get('VC'), m.get('VI'))
+    dos_only = re.search(r'denial[- ]of[- ]service|\bDoS\b', title, re.I) and not re.search(r'RCE|code execution', title, re.I)
+    return 'alert' if easy and not dos_only and not re.search(CONDITIONAL, title, re.I) else 'warn'
 
 def from_github(repo):
     auth = {'Authorization': 'Bearer ' + os.environ['GITHUB_TOKEN']} if os.environ.get('GITHUB_TOKEN') else {}
