@@ -196,19 +196,73 @@ button:disabled { cursor: default; }
   text-wrap: balance;
 }
 .hero p { margin-top: 9px; color: var(--muted); font-size: .98rem; }
-.robot { display: block; width: 120px; height: auto; flex: none; color: var(--robot-ink); overflow: visible; }
+.robot-trigger { display: block; width: 120px; flex: none; border-radius: 6px; }
+.robot { display: block; width: 100%; height: auto; color: var(--robot-ink); overflow: visible; }
 .robot-shell { fill: var(--bg); }
-.robot-eye {
+.robot-eye, .robot-smile {
   color: var(--mint);
   transform: translate(var(--look-x, 0), var(--look-y, 0));
   transition: transform 230ms cubic-bezier(.2, .75, .3, 1);
 }
-.hero > .robot { align-self: center; margin-inline-end: 3px; }
+.hero > .robot-trigger { align-self: center; margin-inline-end: 3px; }
 .hero .robot-head {
   transform-box: view-box;
   transform-origin: 74px 64px;
   transform: rotate(var(--head-tilt, 0deg)) scaleY(var(--head-nod, 1));
   transition: transform 280ms cubic-bezier(.2, .75, .3, 1);
+}
+
+.robot-expression {
+  transform-box: view-box;
+  transform-origin: 74px 64px;
+}
+.robot-eyelids {
+  transform-box: view-box;
+  transform-origin: 62px 40px;
+}
+.robot-smile { visibility: hidden; }
+.robot[data-blinking="true"] .robot-eyelids { animation: robot-blink 180ms ease-in-out; }
+.robot[data-reaction="greet"] .robot-expression { animation: robot-greet 850ms ease-in-out; }
+.robot[data-reaction="greet"] .robot-eye { visibility: hidden; }
+.robot[data-reaction="greet"] .robot-smile { visibility: visible; }
+.robot[data-reaction="scan"] .robot-expression { animation: robot-scan 850ms ease-in-out; }
+.robot[data-reaction="scan"] .robot-eyelids { animation: robot-scan-eyes 850ms ease-in-out; }
+.robot[data-reaction="curious"] .robot-expression { animation: robot-curious 850ms ease-in-out; }
+.robot[data-reaction="curious"] .robot-eyelids { animation: robot-squint 850ms ease-in-out; }
+.robot[data-reaction="double-blink"] .robot-eyelids { animation: robot-double-blink 850ms ease-in-out; }
+.robot[data-reaction="double-blink"] .robot-expression { animation: robot-greet 850ms ease-in-out; }
+
+@keyframes robot-blink {
+  0%, 100% { transform: scaleY(1); }
+  45%, 55% { transform: scaleY(.1); }
+}
+@keyframes robot-greet {
+  0%, 100% { transform: rotate(0) scaleY(1); }
+  26% { transform: rotate(-3deg) scaleY(.94); }
+  51% { transform: rotate(2deg) scaleY(1.02); }
+  72% { transform: rotate(-1deg) scaleY(.98); }
+}
+@keyframes robot-scan {
+  0%, 100% { transform: rotate(0); }
+  26% { transform: rotate(-5deg); }
+  68% { transform: rotate(5deg); }
+}
+@keyframes robot-scan-eyes {
+  0%, 100% { transform: translateX(0); }
+  26% { transform: translateX(-3px); }
+  68% { transform: translateX(3px); }
+}
+@keyframes robot-curious {
+  0%, 100% { transform: rotate(0); }
+  25%, 65% { transform: rotate(5deg); }
+}
+@keyframes robot-squint {
+  0%, 100% { transform: scaleY(1); }
+  25%, 65% { transform: scaleY(.45); }
+}
+@keyframes robot-double-blink {
+  0%, 12%, 35%, 46%, 72%, 100% { transform: scaleY(1); }
+  22%, 25%, 56%, 59% { transform: scaleY(.1); }
 }
 
 .type-tabs {
@@ -549,10 +603,11 @@ button:disabled { cursor: default; }
   background-origin: border-box;
 }
 :root[data-theme="titanium"] .robot-body,
-:root[data-theme="titanium"] .robot-head > path:not(.robot-eye) {
+:root[data-theme="titanium"] .robot-expression > path {
   stroke: url(#robot-metal);
 }
-:root[data-theme="titanium"] .robot-eye { stroke: url(#robot-eye-metal); }
+:root[data-theme="titanium"] .robot-eye,
+:root[data-theme="titanium"] .robot-smile { stroke: url(#robot-eye-metal); }
 :root[data-theme="titanium"] .boot-status::before,
 :root[data-theme="titanium"] .boot-line::after { background: var(--metal); }
 :root[data-theme="titanium"] .pagination button[aria-current="page"] {
@@ -575,7 +630,7 @@ button:disabled { cursor: default; }
   .hero { min-height: 0; padding: 28px 0 23px; gap: 16px; }
   .hero h1 { font-size: clamp(1.39rem, 4.7vw, 1.85rem); text-wrap: initial; }
   .hero p { font-size: .88rem; }
-  .hero > .robot { width: clamp(64px, 16vw, 94px); margin-inline-end: 0; }
+  .hero > .robot-trigger { width: clamp(64px, 16vw, 94px); margin-inline-end: 0; }
   .toolbar { column-gap: 8px; padding: 10px 0; }
   .search-field { width: 100%; min-width: 0; }
   .control { min-height: 34px; padding-inline: 4px; font-size: .82rem; }
@@ -630,4 +685,9 @@ button:disabled { cursor: default; }
   .boot-meta,
   .records-revealing { animation: none; }
   .boot-line::after { display: none; }
+  .robot[data-reaction] .robot-expression,
+  .robot[data-reaction] .robot-eyelids,
+  .robot[data-blinking="true"] .robot-eyelids { animation: none; }
+  .robot[data-reaction] .robot-eye { visibility: hidden; }
+  .robot[data-reaction] .robot-smile { visibility: visible; }
 }
