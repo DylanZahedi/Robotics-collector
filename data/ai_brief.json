@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-26",
+  "model": "qwen3.5:4b",
+  "alert": false,
+  "items": [
+    {
+      "id": "ghsa:GHSA-58x7-8g6g-mpp8",
+      "title": "eProsima/Fast-DDS: RTCP BIND locator spoofing in the TCP transport causes persistent DoS of legitimate peers",
+      "url": "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-58x7-8g6g-mpp8",
+      "item_type": "vuln",
+      "published": "2026-11-30",
+      "evidence_score": 72,
+      "known_exploited": false,
+      "line": "Fast-DDS allows attackers to spoof RTCP BIND locators, causing permanent denial of service for legitimate peers."
+    },
+    {
+      "id": "ghsa:GHSA-vx4x-38rc-27w8",
+      "title": "eProsima/Fast-DDS: RFC2253 subject collision allows an unlisted participant to inherit another identity's DDS permissions",
+      "url": "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-vx4x-38rc-27w8",
+      "item_type": "vuln",
+      "published": "2026-11-30",
+      "evidence_score": 67,
+      "known_exploited": false,
+      "line": "An unlisted participant inherited permissions via a subject collision flaw in eProsima Fast DDS."
+    },
+    {
+      "id": "ghsa:GHSA-mj33-2wx4-c32v",
+      "title": "RobotWebTools/rosbridge_suite: Empty service and action advertisement globs fail to enforce deny-all",
+      "url": "https://github.com/RobotWebTools/rosbridge_suite/security/advisories/GHSA-mj33-2wx4-c32v",
+      "item_type": "vuln",
+      "published": "2026-12-04",
+      "evidence_score": 66,
+      "known_exploited": false,
+      "line": "Empty advertisement globs fail to block all services, allowing unauthorized access to physical robots."
+    }
+  ],
+  "history": {
+    "ghsa:GHSA-58x7-8g6g-mpp8": "2026-12-26",
+    "ghsa:GHSA-mj33-2wx4-c32v": "2026-12-26",
+    "ghsa:GHSA-vx4x-38rc-27w8": "2026-12-26"
+  }
+}
