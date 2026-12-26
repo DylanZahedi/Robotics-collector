@@ -20,7 +20,7 @@ const SEVERITIES = ['Critical', 'High', 'Medium', 'Low', 'Unscored'];
 const EMPTY = { q: '', type: '', platforms: '', severity: '', risks: '', source: '', exploited: false, poc: false, kinetic: false };
 const PAGE_SIZE = 12;
 const BOOT_DURATION = 520;
-const THEMES = { graphite: 'Graphite', silver: 'Silver', indigo: 'Indigo' };
+const THEMES = { graphite: 'Graphite', silver: 'Silver', indigo: 'Indigo', titanium: 'Titanium', ocean: 'Ocean', dusk: 'Dusk' };
 const THEME_KEY = 'kinetic-theme';
 
 function readTheme() {

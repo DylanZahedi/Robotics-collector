@@ -62,6 +62,19 @@ export default function Robot({ booting = false }) {
   return (
     <svg ref={robot} className={booting ? 'robot robot-booting' : 'robot'} viewBox="0 0 142 110"
       fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="robot-metal" gradientUnits="userSpaceOnUse" x1="20" y1="8" x2="105" y2="100">
+          <stop offset="0" stopColor="#e0e5e9" />
+          <stop offset=".36" stopColor="#88949e" />
+          <stop offset=".58" stopColor="#d2dbe1" />
+          <stop offset="1" stopColor="#929da6" />
+        </linearGradient>
+        <linearGradient id="robot-eye-metal" gradientUnits="userSpaceOnUse" x1="0" y1="37" x2="0" y2="43">
+          <stop offset="0" stopColor="#d8e0e6" />
+          <stop offset=".45" stopColor="#f0f3f5" />
+          <stop offset="1" stopColor="#a1adb7" />
+        </linearGradient>
+      </defs>
       <g className="robot-body" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round">
         <path d="M66 65v15m17-18v15c0 3-4 5-9 5-4 0-8-1-8-2" />
         <path d="M39 101c5-14 16-21 27-22m17-2c17 3 28 11 31 24M79 101c4-8 9-13 18-17M21 101h111" />
