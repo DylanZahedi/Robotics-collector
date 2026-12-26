@@ -1,128 +1,503 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ArrowDown, ArrowDownUp, ArrowUp, ChevronDown, ChevronLeft, ChevronRight, Palette, Search, SlidersHorizontal, X } from 'lucide-react';
 import { loadItems, label } from './data';
+import Robot from './Robot';
 
-const FACETS = [['risks', 'Risk category'], ['platforms', 'Platform'], ['source', 'Source']];
-const FLAGS = [['severe', 'Critical severity (CVSS 9+)'], ['exploited', 'Known exploited'], ['poc', 'Has public PoC'], ['kinetic', 'Possible physical impact']];
-const EMPTY = { q: '', type: '', risks: '', platforms: '', source: '', severe: false, poc: false, kinetic: false, exploited: false };
-const PAGE = 40;
+const FACETS = [
+  ['platforms', 'Platform'],
+  ['severity', 'Severity'],
+  ['risks', 'Risk category'],
+  ['source', 'Source'],
+];
+const FLAGS = [
+  ['exploited', 'Known exploited'],
+  ['poc', 'Has public PoC'],
+  ['kinetic', 'Possible physical impact'],
+];
+const TYPE_ORDER = ['Vulnerabilities', 'Research', 'News and issues', 'Code', 'Exploits'];
+const TYPE_LABELS = { Vulnerabilities: 'Vulnerability', Exploits: 'Exploit', 'News and issues': 'News & issues' };
+const SEVERITIES = ['Critical', 'High', 'Medium', 'Low', 'Unscored'];
+const EMPTY = { q: '', type: '', platforms: '', severity: '', risks: '', source: '', exploited: false, poc: false, kinetic: false };
+const PAGE_SIZE = 12;
+const BOOT_DURATION = 520;
+const THEMES = { classic: 'Classic', graphite: 'Graphite', silver: 'Silver', indigo: 'Indigo', titanium: 'Titanium', ocean: 'Ocean', dusk: 'Dusk' };
+const THEME_KEY = 'kinetic-theme';
+const SORT_OPTIONS = [
+  ['date', 'Newest first'],
+  ['date-asc', 'Oldest first'],
+  ['cvss', 'Highest CVSS'],
+  ['cvss-asc', 'Lowest CVSS'],
+  ['platform-asc', 'Platform A–Z'],
+  ['platform-desc', 'Platform Z–A'],
+  ['score', 'Highest evidence score'],
+];
 
-function matches(item, f, skip) {
-  if (f.q && !`${item.title} ${item.summary} ${item.id}`.toLowerCase().includes(f.q.toLowerCase())) return false;
-  if (skip !== 'type' && f.type && item.type !== f.type) return false;
-  for (const [key] of FACETS)
-    if (skip !== key && f[key] && ![item[key]].flat().includes(f[key])) return false;
-  return FLAGS.every(([key]) => key === skip || !f[key] || item[key]);
+function readTheme() {
+  try {
+    const saved = window.localStorage.getItem(THEME_KEY);
+    if (Object.hasOwn(THEMES, saved)) return saved;
+  } catch {
+    // The theme can still be changed when browser storage is unavailable.
+  }
+  return 'graphite';
 }
 
-// Options always come from the data, so new backend values appear on their own.
-function count(items, f, key) {
-  const n = new Map();
-  for (const item of items) {
-    const ok = matches(item, f, key);
-    for (const v of [item[key]].flat()) n.set(v, (n.get(v) ?? 0) + (ok ? 1 : 0));
+const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+function facetValues(item, key) {
+  const value = item[key];
+  return Array.isArray(value) ? value : [value];
+}
+
+function matches(item, filters, skip) {
+  if (filters.q && !item.search.includes(filters.q.trim().toLowerCase())) return false;
+  if (skip !== 'type' && filters.type && item.type !== filters.type) return false;
+
+  for (const [key] of FACETS) {
+    if (skip !== key && filters[key] && !facetValues(item, key).includes(filters[key])) return false;
   }
-  return [...n].sort((a, b) => b[1] - a[1]);
+
+  return FLAGS.every(([key]) => !filters[key] || item[key]);
+}
+
+function counts(items, filters, key) {
+  const totals = new Map();
+  for (const item of items) {
+    const matchesOtherFilters = matches(item, filters, key);
+    for (const value of facetValues(item, key)) {
+      totals.set(value, (totals.get(value) ?? 0) + Number(matchesOtherFilters));
+    }
+  }
+  return totals;
+}
+
+function facetOptions(items, filters, key) {
+  const options = counts(items, filters, key);
+  if (key === 'severity') return SEVERITIES.map((value) => [value, options.get(value) ?? 0]);
+  return [...options].sort(([a, first], [b, second]) => second - first || label(a).localeCompare(label(b)));
+}
+
+function formatDate(value) {
+  if (!value) return '—';
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isNaN(date.getTime()) ? value : dateFormat.format(date);
+}
+
+function visiblePlatforms(item) {
+  return item.platforms.filter((platform) => platform !== 'general');
+}
+
+function compareAvailable(a, b, compare) {
+  if (a == null || b == null) return Number(a == null) - Number(b == null);
+  return compare(a, b);
+}
+
+function compareDate(a, b, ascending = false) {
+  return compareAvailable(a.date || null, b.date || null,
+    (first, second) => ascending ? first.localeCompare(second) : second.localeCompare(first));
+}
+
+function compareRecords(a, b, sort) {
+  if (sort === 'score') return b.score - a.score || compareDate(a, b);
+  if (sort === 'cvss' || sort === 'cvss-asc') {
+    return compareAvailable(a.cvss > 0 ? a.cvss : null, b.cvss > 0 ? b.cvss : null,
+      (first, second) => sort === 'cvss-asc' ? first - second : second - first) || compareDate(a, b);
+  }
+  if (sort === 'platform-asc' || sort === 'platform-desc') {
+    const first = visiblePlatforms(a)[0];
+    const second = visiblePlatforms(b)[0];
+    return compareAvailable(first ? label(first) : null, second ? label(second) : null,
+      (left, right) => (sort === 'platform-asc' ? 1 : -1) * left.localeCompare(right, 'en', { sensitivity: 'base' }))
+      || compareDate(a, b);
+  }
+  return compareDate(a, b, sort === 'date-asc');
+}
+
+function SortHeading({ name, ascending, descending, initial = descending, sort, onSort, disabled, className }) {
+  const direction = sort === ascending ? 'ascending' : sort === descending ? 'descending' : undefined;
+  const next = direction === 'ascending' ? descending : direction === 'descending' ? ascending : initial;
+  const Icon = direction === 'ascending' ? ArrowUp : direction === 'descending' ? ArrowDown : ArrowDownUp;
+  return (
+    <th scope="col" className={className} aria-sort={direction}>
+      <button type="button" className="column-sort" disabled={disabled}
+        aria-label={`Sort by ${name}`} title={`Sort by ${name} (${next === ascending ? 'ascending' : 'descending'})`}
+        onClick={() => onSort(next)}>
+        {name}<Icon size={12} aria-hidden="true" />
+      </button>
+      <span className="column-sort-mobile">{name}</span>
+    </th>
+  );
+}
+
+function pageNumbers(current, total) {
+  const nearby = [1, current - 1, current, current + 1, total];
+  return [...new Set(nearby)].filter((page) => page >= 1 && page <= total).sort((a, b) => a - b);
+}
+
+function Facet({ field, name, items, filters, onChange, compact = false }) {
+  return (
+    <label className={compact ? 'control facet facet-compact' : 'facet'}>
+      <span className={compact ? 'sr-only' : undefined}>{name}</span>
+      <span className="select-shell">
+        <select aria-label={name} value={filters[field]} onChange={(event) => onChange({ [field]: event.target.value })}>
+          <option value="">{compact ? name : 'All'}</option>
+          {facetOptions(items, filters, field).map(([value, n]) => (
+            <option key={value} value={value}>{label(value)} ({n})</option>
+          ))}
+        </select>
+        <ChevronDown size={14} aria-hidden="true" />
+      </span>
+    </label>
+  );
+}
+
+function LoadingRows() {
+  return (
+    <tbody className="boot-placeholders" aria-hidden="true">
+      {['wide', 'short', 'medium'].map((width) => (
+        <tr key={width} className={`boot-row boot-row-${width}`}>
+          <td colSpan={5}>
+            <span className="boot-line" />
+            <span className="boot-meta" />
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  );
+}
+
+function Record({ item, expanded, onToggle, detailId }) {
+  const platforms = visiblePlatforms(item);
+  const tags = [...new Set([...item.risks, ...platforms])].filter((tag) => tag !== 'UNMAPPED');
+  return (
+    <>
+      <tr className="record-row" onClick={(event) => {
+        if (event.target.closest('a, button')) return;
+        const selection = window.getSelection();
+        if (selection && !selection.isCollapsed &&
+          (event.currentTarget.contains(selection.anchorNode) || event.currentTarget.contains(selection.focusNode))) return;
+        onToggle();
+      }}>
+        <td className="record-main">
+          {item.url ? (
+            <a className="record-title record-link" href={item.url} target="_blank" rel="noopener noreferrer">
+              {item.title}<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ) : <span className="record-title">{item.title}</span>}
+          <div className="record-meta">
+            <span className="record-type">{TYPE_LABELS[item.type] ?? item.type}</span>
+            {item.cve && <><span className="separator" aria-hidden="true" /><span>{item.cve}</span></>}
+            <span className="separator" aria-hidden="true" />
+            <span>{item.source}</span>
+          </div>
+          {item.summary && <p className="record-excerpt">{item.summary}</p>}
+        </td>
+        <td className="platform-cell">
+          {platforms.length ? (
+            <span title={platforms.map(label).join(', ')}>
+              {label(platforms[0])}{platforms.length > 1 && <span className="extra-platforms"> +{platforms.length - 1}</span>}
+            </span>
+          ) : '—'}
+        </td>
+        <td className="date-cell"><time dateTime={item.date || undefined}>{formatDate(item.date)}</time></td>
+        <td className="cvss-cell">
+          {item.cvss > 0 ? (
+            <span className={`cvss severity-${item.severity.toLowerCase()}`} title={`CVSS ${item.cvss.toFixed(1)} · ${item.severity}`}>
+              <span className="severity-dot" aria-hidden="true" />
+              <span>{item.cvss.toFixed(1)}</span>
+              <span className="sr-only"> {item.severity} severity</span>
+            </span>
+          ) : <span className="muted" aria-label="CVSS unavailable">—</span>}
+        </td>
+        <td className="details-cell">
+          <button type="button" className="record-toggle" aria-expanded={expanded}
+            aria-label={`Details for ${item.title}`}
+            aria-controls={expanded ? detailId : undefined} onClick={onToggle}>
+            Details <ChevronDown className="record-chevron" size={14} aria-hidden="true" />
+          </button>
+        </td>
+      </tr>
+      {expanded && (
+        <tr className="record-details" id={detailId}>
+          <td colSpan={5}>
+            <div className="details-inner">
+              {item.summary && <p>{item.summary}</p>}
+              <ul className="record-tags">
+                <li>Evidence score <b>{item.score}</b></li>
+                {FLAGS.filter(([key]) => item[key]).map(([key, name]) => <li key={key}>{name}</li>)}
+                {tags.map((tag) => <li key={tag}>{label(tag)}</li>)}
+              </ul>
+            </div>
+          </td>
+        </tr>
+      )}
+    </>
+  );
 }
 
 export default function App() {
   const [state, setState] = useState({ items: [], status: 'loading', skipped: 0 });
-  const [f, setF] = useState(EMPTY);
+  const [filters, setFilters] = useState(EMPTY);
+  const [theme, setTheme] = useState(readTheme);
   const [sort, setSort] = useState('date');
-  const [limit, setLimit] = useState(PAGE);
+  const [page, setPage] = useState(1);
+  const [openRecord, setOpenRecord] = useState(null);
+  const [moreFilters, setMoreFilters] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const search = useRef(null);
+  const tableTop = useRef(null);
+  const { items, status, skipped } = state;
+  const loading = status === 'loading';
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.dataset.theme = theme;
+    const background = window.getComputedStyle(root).getPropertyValue('--bg').trim();
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background);
+    try {
+      window.localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // The selected theme remains active until the page is reloaded.
+    }
+  }, [theme]);
 
   useEffect(() => {
-    loadItems()
-      .then((r) => setState({ ...r, status: 'ready' }))
-      .catch(() => setState({ items: [], status: 'error', skipped: 0 }));
+    const controller = new AbortController();
+    const started = performance.now();
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer;
+
+    function display(result) {
+      if (!controller.signal.aborted) setState({ ...result, status: 'ready', reveal: !reducedMotion });
+    }
+
+    loadItems(controller.signal)
+      .then((result) => {
+        if (controller.signal.aborted) return;
+        const remaining = BOOT_DURATION - (performance.now() - started);
+        if (!reducedMotion && remaining > 0) timer = window.setTimeout(() => display(result), remaining);
+        else display(result);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setState({ items: [], status: 'error', skipped: 0 });
+      });
+
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+    };
+  }, [attempt]);
+
+  useEffect(() => {
+    function focusShortcut(event) {
+      const field = event.target;
+      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented) return;
+      if (field instanceof HTMLElement && (field.matches('input, textarea, select') || field.isContentEditable)) return;
+      event.preventDefault();
+      search.current?.focus();
+    }
+    window.addEventListener('keydown', focusShortcut);
+    return () => window.removeEventListener('keydown', focusShortcut);
   }, []);
 
-  const set = (patch) => { setF((old) => ({ ...old, ...patch })); setLimit(PAGE); };
-  const { items, status, skipped } = state;
-  const shown = useMemo(
-    () => items.filter((i) => matches(i, f)).sort((a, b) =>
-      sort === 'score' ? b.score - a.score : b.date.localeCompare(a.date)),
-    [items, f, sort]);
-  const types = count(items, f, 'type');
+  const results = useMemo(() => items.filter((item) => matches(item, filters))
+    .sort((a, b) => compareRecords(a, b, sort)), [items, filters, sort]);
+  const types = useMemo(() => {
+    const totals = counts(items, filters, 'type');
+    const choices = [...TYPE_ORDER, ...[...totals.keys()].filter((value) => !TYPE_ORDER.includes(value))];
+    return [['', 'All records', [...totals.values()].reduce((sum, n) => sum + n, 0)],
+      ...choices.map((value) => [value, value === 'News and issues' ? 'News & issues' : value, totals.get(value) ?? 0])];
+  }, [items, filters]);
+
+  const pages = Math.ceil(results.length / PAGE_SIZE);
+  const start = (page - 1) * PAGE_SIZE;
+  const activeFilters = Object.entries(filters).filter(([key, value]) => key !== 'type' && Boolean(value)).length;
+  const advancedCount = Number(Boolean(filters.risks)) + Number(Boolean(filters.source)) + FLAGS.filter(([key]) => filters[key]).length;
+
+  function updateFilters(patch) {
+    setFilters((previous) => ({ ...previous, ...patch }));
+    setPage(1);
+    setOpenRecord(null);
+  }
+
+  function updateSort(next) {
+    setSort(next);
+    setPage(1);
+    setOpenRecord(null);
+  }
+
+  function goToPage(next) {
+    setPage(next);
+    setOpenRecord(null);
+    tableTop.current?.focus({ preventScroll: true });
+    tableTop.current?.scrollIntoView({ block: 'nearest' });
+  }
 
   return (
-    <div className="page">
-      <header>
-        <div className="wrap">
-          <div>
-            <h1>Robotics threat intelligence</h1>
-            <p>Vulnerabilities, exploits and research on robots and physical AI.</p>
-          </div>
-          <input type="search" aria-label="Search records" placeholder="Search by CVE, vendor or keyword"
-            value={f.q} onChange={(e) => set({ q: e.target.value })} />
+    <>
+      <header className="topbar">
+        <div className="wrap topbar-inner">
+          <a className="brand" href={import.meta.env.BASE_URL} aria-label="Kinetic home">
+            <img src={`${import.meta.env.BASE_URL}favicon.svg`} width="24" height="24" alt="" />
+            <span>Kinetic</span>
+          </a>
+          <span className="topbar-divider" aria-hidden="true" />
+          <span className="product">Robotics security index</span>
+          <label className="theme-picker">
+            <Palette size={15} aria-hidden="true" />
+            <span>Theme</span>
+            <span className="select-shell">
+              <select aria-label="Theme" value={theme} onChange={(event) => setTheme(event.target.value)}>
+                {Object.entries(THEMES).map(([value, name]) => <option key={value} value={value}>{name}</option>)}
+              </select>
+              <ChevronDown size={14} aria-hidden="true" />
+            </span>
+          </label>
         </div>
       </header>
 
-      <div className="wrap">
-      <section className="overview" aria-label="Priority filters">
-        {FLAGS.filter(([key]) => items.some((i) => i[key])).map(([key, name]) => (
-          <button key={key} aria-pressed={f[key]} onClick={() => set({ [key]: !f[key] })}>
-            <b>{items.filter((i) => i[key] && matches(i, f, key)).length}</b>
-            {name}
-          </button>
-        ))}
-      </section>
-
-      <nav aria-label="Record type">
-        {[['', items.filter((i) => matches(i, f, 'type')).length], ...types].map(([v, n]) => (
-          <button key={v} aria-pressed={f.type === v} onClick={() => set({ type: v })}>
-            {v || 'All'} <span>{n}</span>
-          </button>
-        ))}
-      </nav>
-
-      <div className="layout">
-        <aside>
-          {FACETS.map(([key, name]) => (
-            <label key={key}>{name}
-              <select value={f[key]} onChange={(e) => set({ [key]: e.target.value })}>
-                <option value="">All</option>
-                {count(items, f, key).map(([v, n]) => <option key={v} value={v}>{label(v)} ({n})</option>)}
-              </select>
-            </label>
-          ))}
-          <button className="plain" onClick={() => set(EMPTY)}>Clear filters</button>
-        </aside>
-
-        <main>
-          <div className="bar">
-            <span role="status">{status === 'loading' ? 'Loading records…' : `${shown.length} of ${items.length} records`}</span>
-            <select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value)}>
-              <option value="date">Newest first</option>
-              <option value="score">Highest evidence score</option>
-            </select>
+      <main className="wrap">
+        <section className="hero" aria-labelledby="page-title">
+          <div>
+            <h1 id="page-title">Robotics threat intelligence</h1>
+            <p>Security advisories and research on robotics and physical AI.</p>
           </div>
-          {status === 'error' && <p className="note">The data file could not be loaded. Reload the page to try again.</p>}
-          {skipped > 0 && <p className="note">{skipped} unreadable records were skipped.</p>}
-          {status === 'ready' && !shown.length && <p className="note">No records match. Clear a filter or change the search.</p>}
+          <Robot booting={loading} />
+        </section>
 
-          {shown.slice(0, limit).map((i) => (
-            <article key={i.id} className={i.exploited || i.severe ? 'critical' : i.cvss >= 7 || i.poc ? 'high' : ''}>
-              <div className="meta">
-                <span className="type">{i.type}</span>
-                <span>{i.source}</span>
-                <time>{i.date || 'No date'}</time>
-                <span className="score">Evidence score <b>{i.score}</b></span>
-              </div>
-              <h2>{i.url ? <a href={i.url} target="_blank" rel="noreferrer">{i.title}</a> : i.title}</h2>
-              {i.summary && <p>{i.summary}</p>}
-              <ul>
-                {i.cvss > 0 && <li className="sev">CVSS {i.cvss.toFixed(1)}</li>}
-                {FLAGS.filter(([key]) => key !== 'severe' && i[key]).map(([key, name]) => <li key={key} className="sev">{name}</li>)}
-                {[...i.risks, ...i.platforms]
-                  .filter((v) => v !== 'general' && v !== 'UNMAPPED')
-                  .map((v) => <li key={v}>{label(v)}</li>)}
-              </ul>
-            </article>
+        <nav className="type-tabs" aria-label="Record type">
+          {types.map(([value, name, total]) => (
+            <button type="button" key={value} aria-pressed={filters.type === value} onClick={() => updateFilters({ type: value })}>
+              {name}{status === 'ready' && <span className="tab-count">{total.toLocaleString('en-US')}</span>}
+            </button>
           ))}
-          {shown.length > limit && <button className="more" onClick={() => setLimit(limit + PAGE)}>Show more records</button>}
-        </main>
-      </div>
-      </div>
-    </div>
+        </nav>
+
+        <div className="toolbar">
+          <div className="search-field">
+            <Search size={17} aria-hidden="true" />
+            <input ref={search} type="search" aria-label="Search records" placeholder="Search by CVE, vendor or keyword"
+              value={filters.q} onChange={(event) => updateFilters({ q: event.target.value })} />
+            {filters.q && (
+              <button type="button" aria-label="Clear search" onClick={() => { updateFilters({ q: '' }); search.current?.focus(); }}>
+                <X size={15} aria-hidden="true" />
+              </button>
+            )}
+          </div>
+          <Facet field="platforms" name="Platform" items={items} filters={filters} onChange={updateFilters} compact />
+          <Facet field="severity" name="Severity" items={items} filters={filters} onChange={updateFilters} compact />
+          <button type="button" className="control advanced-toggle" aria-expanded={moreFilters} aria-controls="advanced-filters"
+            onClick={() => setMoreFilters((open) => !open)}>
+            <SlidersHorizontal size={16} aria-hidden="true" />
+            <span>More filters</span>{advancedCount > 0 && <span className="active-count">{advancedCount}</span>}
+          </button>
+          {activeFilters > 0 && (
+            <button type="button" className="reset" onClick={() => updateFilters({ ...EMPTY, type: filters.type })}>Clear filters</button>
+          )}
+          <label className="control sort">
+            <span className="sr-only">Sort by</span>
+            <ArrowDownUp size={14} aria-hidden="true" />
+            <span className="select-shell">
+              <select aria-label="Sort by" value={sort} onChange={(event) => updateSort(event.target.value)}>
+                {SORT_OPTIONS.map(([value, name]) => <option key={value} value={value}>{name}</option>)}
+              </select>
+              <ChevronDown size={14} aria-hidden="true" />
+            </span>
+          </label>
+        </div>
+
+        <section id="advanced-filters" className="advanced-filters" aria-label="More filters" hidden={!moreFilters}>
+          <Facet field="risks" name="Risk category" items={items} filters={filters} onChange={updateFilters} />
+          <Facet field="source" name="Source" items={items} filters={filters} onChange={updateFilters} />
+          <div className="flag-filters">
+            {FLAGS.map(([key, name]) => (
+              <label key={key}>
+                <input type="checkbox" checked={filters[key]} onChange={(event) => updateFilters({ [key]: event.target.checked })} />
+                {name}
+              </label>
+            ))}
+          </div>
+        </section>
+
+        <section className="results" aria-labelledby="records-heading">
+          <h2 className="sr-only" id="records-heading">Records</h2>
+          {loading && <p className="boot-status" role="status">Loading records</p>}
+          {status === 'error' && (
+            <div className="notice" role="alert">
+              <h3>Records couldn’t be loaded</h3>
+              <p>Try fetching the index again.</p>
+              <button type="button" className="quiet-button" onClick={() => {
+                setState({ items: [], status: 'loading', skipped: 0 });
+                setAttempt((value) => value + 1);
+              }}>Retry</button>
+            </div>
+          )}
+          {!!skipped && <p className="warning">{skipped} unreadable records were skipped.</p>}
+          {status === 'ready' && !results.length && (
+            <div className="notice" role="status">
+              <h3>No matching records</h3>
+              <p>Change your search or clear the filters.</p>
+              <button type="button" className="quiet-button" onClick={() => updateFilters(EMPTY)}>Reset filters</button>
+            </div>
+          )}
+          {(loading || (status === 'ready' && results.length > 0)) && (
+            <>
+              <div ref={tableTop} className="table-start" tabIndex={-1} aria-label={`Results, page ${page}`} />
+              <table className={loading ? 'records-table records-loading' : 'records-table'} role="table"
+                aria-label="Threat intelligence records" aria-busy={loading}>
+                <colgroup><col /><col className="platform-column" /><col className="date-column" /><col className="cvss-column" /><col className="details-column" /></colgroup>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col">Record</th>
+                    <SortHeading name="Platform" ascending="platform-asc" descending="platform-desc" initial="platform-asc"
+                      sort={sort} onSort={updateSort} disabled={loading} />
+                    <SortHeading name="Published" ascending="date-asc" descending="date"
+                      sort={sort} onSort={updateSort} disabled={loading} />
+                    <SortHeading name="CVSS" ascending="cvss-asc" descending="cvss" className="cvss-heading"
+                      sort={sort} onSort={updateSort} disabled={loading} />
+                    <th scope="col"><span className="sr-only">Details</span></th>
+                  </tr>
+                </thead>
+                {loading ? <LoadingRows /> : (
+                  <tbody role="rowgroup" className={state.reveal ? 'records-revealing' : undefined}
+                    onAnimationEnd={(event) => {
+                      if (event.target === event.currentTarget && event.animationName === 'records-reveal') {
+                        setState((previous) => ({ ...previous, reveal: false }));
+                      }
+                    }}>
+                    {results.slice(start, start + PAGE_SIZE).map((item, index) => (
+                      <Record key={item.key} item={item} detailId={`record-details-${start + index}`}
+                        expanded={openRecord === item.key} onToggle={() => setOpenRecord((open) => open === item.key ? null : item.key)} />
+                    ))}
+                  </tbody>
+                )}
+              </table>
+            </>
+          )}
+          {status === 'ready' && results.length > 0 && (
+              <div className="results-footer">
+                <p role="status">Showing {start + 1}–{Math.min(start + PAGE_SIZE, results.length)} of {results.length.toLocaleString('en-US')}</p>
+                {pages > 1 && (
+                  <nav className="pagination" aria-label="Results pages">
+                    <button type="button" aria-label="Previous page" disabled={page === 1} onClick={() => goToPage(page - 1)}>
+                      <ChevronLeft size={16} aria-hidden="true" />
+                    </button>
+                    {pageNumbers(page, pages).map((number, index, numbers) => (
+                      <Fragment key={number}>
+                        {index > 0 && number - numbers[index - 1] > 1 && <span aria-hidden="true">…</span>}
+                        <button type="button" aria-label={`Page ${number}`} aria-current={page === number ? 'page' : undefined}
+                          onClick={() => goToPage(number)}>{number}</button>
+                      </Fragment>
+                    ))}
+                    <button type="button" aria-label="Next page" disabled={page === pages} onClick={() => goToPage(page + 1)}>
+                      <ChevronRight size={16} aria-hidden="true" />
+                    </button>
+                  </nav>
+                )}
+              </div>
+          )}
+        </section>
+      </main>
+    </>
   );
 }

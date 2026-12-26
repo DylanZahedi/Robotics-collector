@@ -22,29 +22,50 @@ const text = (v) => (typeof v === 'string' ? v : '');
 const list = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
 const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
 
+function severityFor(cvss) {
+  if (cvss >= 9) return 'Critical';
+  if (cvss >= 7) return 'High';
+  if (cvss >= 4) return 'Medium';
+  if (cvss > 0) return 'Low';
+  return 'Unscored';
+}
+
 export function normalize(r, i) {
-  const url = text(r.url);
+  if (r === null || typeof r !== 'object' || Array.isArray(r)) throw new TypeError('Invalid record');
+  const url = text(r.url).trim();
+  const id = text(r.id) || `row-${i}`;
+  const cve = text(r.cve_id).toUpperCase() || (/^cve-\d{4}-\d+$/i.test(id) ? id.toUpperCase() : '');
+  const title = text(r.title) || 'Untitled record';
+  const summary = text(r.summary);
+  const source = text(r.source) || 'unknown';
+  const risks = [...new Set(list(r.categories))];
+  const platforms = [...new Set(list(r.segments))];
+  const cvss = num(r.cvss_score);
   return {
-    id: text(r.id) || `row-${i}`,
-    title: text(r.title) || 'Untitled record',
-    summary: text(r.summary),
+    id,
+    key: `${id}:${i}`,
+    cve,
+    title,
+    summary,
     url: /^https?:\/\//i.test(url) ? url : undefined,
     date: text(r.published).slice(0, 10),
-    source: text(r.source) || 'unknown',
+    source,
     type: TYPES[r.item_type] ?? (text(r.item_type) || 'Other'),
-    risks: list(r.categories),
-    platforms: list(r.segments),
-    cvss: num(r.cvss_score),
-    severe: num(r.cvss_score) >= 9,
+    risks,
+    platforms,
+    cvss,
+    severity: severityFor(cvss),
     score: num(r.evidence_score),
     poc: r.has_poc === true,
     kinetic: r.kinetic_impact === true,
     exploited: r.known_exploited === true,
+    search: [title, summary, url, id, cve, source, text(r.vendor), ...risks.map(label), ...platforms.map(label)]
+      .join(' ').toLowerCase(),
   };
 }
 
-export async function loadItems() {
-  const res = await fetch(dataUrl);
+export async function loadItems(signal) {
+  const res = await fetch(dataUrl, { signal });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const items = [];
   let skipped = 0;
