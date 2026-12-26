@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26T22:11+00:00",
+ "checked": "2026-12-26T22:23+00:00",
  "errors": [],
  "products": {
   "ROS 2 / Fast DDS": "Robots running ROS 2 with Fast DDS middleware",
@@ -243,8 +243,8 @@
    "condition": "",
    "exploit": "",
    "possible": [],
-   "level": "alert",
-   "banner": true
+   "level": "warn",
+   "banner": false
   },
   {
    "id": "GHSA-w7c6-86jx-xr89",
@@ -655,8 +655,8 @@
      "source": "https://turtlebot.github.io/turtlebot4-user-manual/software/turtlebot4_setup.html"
     }
    ],
-   "level": "alert",
-   "banner": true
+   "level": "warn",
+   "banner": false
   },
   {
    "id": "GHSA-vx4x-38rc-27w8",
@@ -1036,8 +1036,8 @@
      "source": "https://turtlebot.github.io/turtlebot4-user-manual/software/turtlebot4_setup.html"
     }
    ],
-   "level": "alert",
-   "banner": true
+   "level": "warn",
+   "banner": false
   },
   {
    "id": "GHSA-f5r5-m785-f5wg",
@@ -1071,8 +1071,8 @@
      "source": "https://turtlebot.github.io/turtlebot4-user-manual/software/turtlebot4_setup.html"
     }
    ],
-   "level": "alert",
-   "banner": true
+   "level": "warn",
+   "banner": false
   },
   {
    "id": "GHSA-33xc-m88x-3cp8",
@@ -1421,8 +1421,8 @@
      "source": "https://turtlebot.github.io/turtlebot4-user-manual/software/turtlebot4_setup.html"
     }
    ],
-   "level": "alert",
-   "banner": true
+   "level": "warn",
+   "banner": false
   },
   {
    "id": "CVE-2026-49862",
@@ -2138,8 +2138,8 @@
      "source": "https://turtlebot.github.io/turtlebot4-user-manual/software/turtlebot4_setup.html"
     }
    ],
-   "level": "alert",
-   "banner": true
+   "level": "warn",
+   "banner": false
   },
   {
    "id": "CVE-2026-22591",
