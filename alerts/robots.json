@@ -1,0 +1,11 @@
+{
+ "confirmed": [
+  {"cve":"CVE-2025-35027","product":"Unitree",
+   "models":["Unitree Go2 (firmware <= 1.1.8)","Unitree B2 (<= 1.1.8)","Unitree G1 (<= 1.4.4)","Unitree H1 (<= 1.4.4)"],
+   "condition":"Attacker within Bluetooth range","exploit":"https://github.com/Bin4ry/UniPwn"}
+ ],
+ "possible": [
+  {"robot":"TurtleBot 4","component":"ROS 2 / Fast DDS","when":"Humble or Jazzy with the default Fast DDS",
+   "source":"https://turtlebot.github.io/turtlebot4-user-manual/software/turtlebot4_setup.html"}
+ ]
+}

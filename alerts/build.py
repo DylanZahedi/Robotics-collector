@@ -1,5 +1,5 @@
 """Builds data/alerts.json from GitHub advisories and NVD. No AI: versions and severity come from the sources."""
-import datetime as dt, json, os, time, urllib.parse, urllib.request
+import datetime as dt, json, os, re, time, urllib.parse, urllib.request
 
 NOW = dt.datetime.now(dt.timezone.utc)
 OUT = 'data/alerts.json'
@@ -10,14 +10,19 @@ def get(url, headers={}):
     with urllib.request.urlopen(req, timeout=60) as res:
         return json.load(res)
 
-def level(vector, score, severity, exploited):
-    m = dict(p.split(':', 1) for p in (vector or '').split('/') if ':' in p)
-    remote = m.get('AV') in ('N', 'A')  # A = same network, e.g. the robot's Wi-Fi
-    if exploited or (remote and m.get('PR') == 'N' and m.get('UI') == 'N' and (score or 0) >= 9):
-        return 'critical'
-    if (score or 0) >= 7 or severity in ('high', 'critical'):
-        return 'high'
-    return 'other'
+KEV = 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json'
+POC = re.compile(r'proof[- ]of[- ]concept|\bPoC\b|exploit (is|has been)( made)? (public|disclosed|released)', re.I)
+
+def classify(r):
+    """alert: exploit evidence + reachable over a network or radio + attacker can read or change things."""
+    m = dict(p.split(':', 1) for p in (r['vector'] or '').split('/') if ':' in p)
+    if not r['evidence']:
+        return 'info'
+    if r['exploited']:
+        return 'alert'
+    if m.get('AV') not in ('N', 'A'):
+        return 'warn' if not m else 'info'
+    return 'alert' if 'H' in (m.get('C'), m.get('I'), m.get('VC'), m.get('VI')) else 'warn'
 
 def from_github(repo):
     auth = {'Authorization': 'Bearer ' + os.environ['GITHUB_TOKEN']} if os.environ.get('GITHUB_TOKEN') else {}
@@ -28,14 +33,17 @@ def from_github(repo):
         yield {'id': a.get('cve_id') or a['ghsa_id'], 'title': a['summary'], 'url': a['html_url'],
                'published': a['published_at'][:10], 'vector': cvss.get('vector_string'), 'score': cvss.get('score'),
                'severity': a.get('severity'), 'exploited': False,
+               'evidence': ['advisory has a PoC'] if POC.search(a.get('description') or '') else [],
                'versions': [{'affected': v.get('vulnerable_version_range') or '?', 'fixed': v.get('patched_versions') or ''}
                             for v in a.get('vulnerabilities') or []]}
 
-def from_nvd(keyword):
+def from_nvd(keyword=None, cve=None):
     # NVD limits a publication window to 120 days.
     q = urllib.parse.urlencode({'keywordSearch': keyword, 'keywordExactMatch': '', 'resultsPerPage': 2000,
         'pubStartDate': (NOW - dt.timedelta(days=119)).strftime('%Y-%m-%dT00:00:00.000Z'),
         'pubEndDate': NOW.strftime('%Y-%m-%dT%H:%M:%S.000Z')}).replace('keywordExactMatch=&', 'keywordExactMatch&')
+    if cve:
+        q = 'cveId=' + cve
     for w in get('https://services.nvd.nist.gov/rest/json/cves/2.0?' + q)['vulnerabilities']:
         c = w['cve']
         if c.get('vulnStatus') == 'Rejected':
@@ -56,7 +64,10 @@ def from_nvd(keyword):
                                    ('versionEndIncluding', '<='), ('versionEndExcluding', '<')) if k in p)
                     versions.append({'affected': f'{bits[4]} {rng or bits[5]}', 'fixed': ''})
         text = next(d['value'] for d in c['descriptions'] if d['lang'] == 'en')
-        yield {'id': c['id'], 'title': text[:200], 'url': 'https://nvd.nist.gov/vuln/detail/' + c['id'],
+        evidence = ['exploit reference in NVD'] if any('Exploit' in x.get('tags', []) for x in c.get('references', [])) else []
+        if POC.search(text):
+            evidence.append('public exploit or PoC reported')
+        yield {'evidence': evidence, 'id': c['id'], 'title': text[:200], 'url': 'https://nvd.nist.gov/vuln/detail/' + c['id'],
                'published': c['published'][:10], 'vector': metric.get('vectorString'), 'score': metric.get('baseScore'),
                'severity': (metric.get('baseSeverity') or '').lower(), 'exploited': 'cisaExploitAdd' in c,
                'versions': versions}
@@ -69,6 +80,8 @@ def main():
         old = []
     with open('alerts/watch.json') as f:
         watch = json.load(f)
+    with open('alerts/robots.json') as f:
+        robots = json.load(f)
     records, errors = {}, []
 
     def add(r, name):
@@ -76,6 +89,7 @@ def main():
         if cur is not r:
             cur['exploited'] = cur['exploited'] or r['exploited']
             cur['versions'] = cur['versions'] or r['versions']
+            cur['evidence'] = sorted(set(cur['evidence'] + r['evidence']))
             if cur['score'] is None:
                 cur['score'], cur['vector'] = r['score'], r['vector']
         if name not in cur['products']:
@@ -93,8 +107,36 @@ def main():
                 for r in old:
                     if p['name'] in r['products']:
                         add(r, p['name'])
+    for c in robots['confirmed']:  # fetched by ID, so old but exploitable CVEs stay visible
+        try:
+            for r in list(from_nvd(cve=c['cve'])):
+                add(r, c['product'])
+        except Exception as e:
+            errors.append(f"{c['cve']}: {e}")
+            for r in old:
+                if r['id'] == c['cve']:
+                    add(r, c['product'])
+    try:
+        kev = {v['cveID'] for v in get(KEV)['vulnerabilities']}
+    except Exception as e:
+        errors.append(f'CISA KEV: {e}')
+        kev = {r['id'] for r in old if r.get('exploited')}
+    pinned = {c['cve']: c for c in robots['confirmed']}
     for r in records.values():
-        r['level'] = level(r['vector'], r['score'], r['severity'], r['exploited'])
+        pin = pinned.get(r['id'])
+        r['confirmed'] = pin['models'] if pin else []
+        r['condition'] = pin['condition'] if pin else ''
+        r['exploit'] = pin['exploit'] if pin else ''
+        if pin:
+            r['evidence'] = sorted(set(r['evidence'] + ['public exploit']))
+        if r['id'] in kev:
+            r['exploited'] = True
+        if r['exploited']:
+            r['evidence'] = sorted(set(r['evidence'] + ['actively exploited (CISA KEV)']))
+        r['possible'] = [x for x in robots['possible'] if x['component'] in r['products']]
+        r['level'] = classify(r)
+        recent = (NOW.date() - dt.date.fromisoformat(r['published'])).days <= 365
+        r['banner'] = r['level'] == 'alert' and (recent or r['exploited'] or bool(pin))
     result = {'checked': NOW.isoformat(timespec='minutes'), 'errors': errors,
               'products': {p['name']: p['exposed'] for p in watch},
               'records': sorted(records.values(), key=lambda r: r['published'], reverse=True)}

@@ -12,19 +12,24 @@ export function useAlerts() {
 }
 
 const days = (date) => (Date.now() - Date.parse(date)) / 86400000;
-export const urgent = (data) => data?.records.filter((r) => r.level === 'critical' && (r.exploited || days(r.published) <= 30)) ?? [];
+const order = { alert: 0, warn: 1, info: 2 };
+export const urgent = (data) => data?.records.filter((r) => r.banner)
+  .sort((a, b) => b.exploited - a.exploited || b.confirmed.length - a.confirmed.length) ?? [];
 
 function load() {
   try { return JSON.parse(localStorage.getItem('stack')) || []; } catch { return []; }
 }
 
-function Entry({ r, products }) {
+function Entry({ r }) {
   return (
     <li>
       <a href={r.url} target="_blank" rel="noreferrer">{r.id}: {r.title}</a>
-      <p>{r.exploited ? 'ACTIVELY EXPLOITED · ' : ''}{r.level} · CVSS {r.score ?? 'not rated'} · {r.published}</p>
-      {r.products.map((p) => <p key={p}>Exposed: {products[p]}</p>)}
+      <p>{r.evidence?.join(' · ') || 'No exploit evidence found'} · CVSS {r.score ?? 'not rated'}</p>
+      {r.confirmed?.length > 0 && <p><strong>Confirmed robots:</strong> {r.confirmed.join(', ')}</p>}
+      {r.possible?.map((x) => <p key={x.robot}><strong>Possibly:</strong> {x.robot}, {x.when} (<a href={x.source} target="_blank" rel="noreferrer">source</a>)</p>)}
+      {r.condition && <p>Condition: {r.condition}</p>}
       {r.versions.map((v, i) => <p key={i}>Affected: {v.affected}{v.fixed && ` · Fixed: ${v.fixed}`}</p>)}
+      {r.exploit && <p><a href={r.exploit} target="_blank" rel="noreferrer">Exploit evidence</a></p>}
     </li>
   );
 }
@@ -38,15 +43,16 @@ export default function Alerts({ data }) {
     try { localStorage.setItem('stack', JSON.stringify(next)); } catch { /* private mode */ }
   };
   const critical = urgent(data);
-  const mine = data.records.filter((r) => r.products.some((p) => stack.includes(p)));
+  const mine = data.records.filter((r) => r.products.some((p) => stack.includes(p)))
+    .sort((a, b) => order[a.level] - order[b.level]);
   const stale = days(data.checked) > 0.5;
   return (
     <>
       {critical.length > 0 && (
         <section className="alarm" role="alert">
-          <h2>⚠ Critical robotics vulnerability: act now ({critical.length})</h2>
-          <ul>{critical.map((r) => <Entry key={r.id} r={r} products={data.products} />)}</ul>
-          <p>Update to a fixed version. If you can’t, take the robot off untrusted networks and read the advisory.</p>
+          <h2>⚠ Exploitable robotics vulnerability ({critical.length})</h2>
+          <ul>{critical.map((r) => <Entry key={r.id} r={r} />)}</ul>
+          <p>Read the conditions, update if a fix exists, and otherwise take the robot off untrusted networks.</p>
         </section>
       )}
       <section className="mystack">
@@ -55,10 +61,10 @@ export default function Alerts({ data }) {
           <button type="button" key={name} aria-pressed={stack.includes(name)} onClick={() => toggle(name)}>{name}</button>
         ))}
         {stack.length > 0 && (mine.length
-          ? <ul>{mine.map((r) => <Entry key={r.id} r={r} products={data.products} />)}</ul>
+          ? <ul>{mine.map((r) => <Entry key={r.id} r={r} />)}</ul>
           : <p>No matching record found. This does not mean you are safe.</p>)}
         <p>
-          Checked {new Date(data.checked).toLocaleString()}. Compare your version yourself; NVD results cover the last 120 days.
+          Checked {new Date(data.checked).toLocaleString()}. Compare your version yourself; NVD keyword results cover the last 120 days.
           {(stale || data.errors.length > 0) && <strong> Data may be incomplete: {data.errors.join('; ') || 'not updated for 12 hours'}</strong>}
         </p>
       </section>

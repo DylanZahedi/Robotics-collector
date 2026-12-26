@@ -29,10 +29,9 @@ jobs:
           git push
       - name: Open an issue for each new critical alert
         run: |
-          since=$(date -u -d '14 days ago' +%F)
-          jq -r --arg s "$since" '.records[] | select(.level=="critical" and .published >= $s) | [.id, .url] | @tsv' data/alerts.json |
+          jq -r '[.records[] | select(.banner)][:10][] | [.id, .url] | @tsv' data/alerts.json |
           while IFS=$'\t' read -r id url; do
             found=$(gh issue list --state all --search "\"$id\" in:title" --json number --jq length)
-            [ "$found" = 0 ] && gh issue create --title "CRITICAL: $id" --body "$url"
+            [ "$found" = 0 ] && gh issue create --title "EXPLOITABLE: $id" --body "$url"
             true
           done
