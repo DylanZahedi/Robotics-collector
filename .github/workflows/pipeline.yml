@@ -39,32 +39,11 @@ jobs:
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
         run: go run . -db "$GITHUB_WORKSPACE/$DATA_DIR/items.jsonl"
 
-      - name: Cache model
-        uses: actions/cache@v4
-        with:
-          path: ~/.ollama/models
-          key: ollama-qwen3.5-4b
-
-      # The brief is optional: a failure here must not lose the collected data.
-      - name: AI brief
-        continue-on-error: true
-        timeout-minutes: 30
-        working-directory: ${{ env.COLLECTOR_DIR }}
-        env:
-          OLLAMA_MODELS: /home/runner/.ollama/models
-        run: |
-          curl -fsSL https://ollama.com/install.sh | sh
-          sudo systemctl stop ollama || true
-          nohup ollama serve > /tmp/ollama.log 2>&1 &
-          timeout 60 bash -c 'until curl -sf http://127.0.0.1:11434/api/version; do sleep 1; done'
-          ollama pull qwen3.5:4b
-          go run ./brief -db "$GITHUB_WORKSPACE/$DATA_DIR/items.jsonl" -out "$GITHUB_WORKSPACE/$DATA_DIR/ai_brief.json"
-
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$DATA_DIR"
+          git add "$DATA_DIR"/*.jsonl
           if git diff --cached --quiet; then
             echo "Nothing new."
             exit 0

@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ["frontend/**", "data/**", ".github/workflows/deploy.yml"]
   workflow_run:                       # rebuild after the daily collection committed new data
-    workflows: ["Daily collection"]
+    workflows: ["Daily collection", "AI brief"]
     types: [completed]
   workflow_dispatch:
 
@@ -14,13 +14,13 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
 jobs:
   deploy:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    # Job level, so a skipped run cannot cancel a deploy in progress.
+    concurrency:
+      group: pages
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     environment:
       name: github-pages
