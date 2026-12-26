@@ -24,6 +24,25 @@
   accent-color: var(--mint);
 }
 
+:root[data-theme="classic"] {
+  --bg: #101215;
+  --surface: #15181c;
+  --raised: #1b2024;
+  --text: #eef0ef;
+  --muted: #a4adb1;
+  --soft: #869094;
+  --line: #2b3034;
+  --edge: #3a4246;
+  --mint: #a2e8ce;
+  --mint-quiet: #192b25;
+  --accent-edge: #5b8675;
+  --robot-ink: #a9b5b7;
+  --danger: #ff777c;
+  --high: #f7a16b;
+  --medium: #b0baf1;
+  --low: #89d3b6;
+}
+
 :root[data-theme="silver"] {
   color-scheme: light;
   --bg: #e5e9e9;
@@ -434,7 +453,7 @@ th[aria-sort] .column-sort { color: var(--mint); }
 .column-sort-mobile { display: none; }
 
 .records-table td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; }
-.record-row { position: relative; }
+.record-row { cursor: pointer; }
 .record-row:hover,
 .record-row:focus-within,
 .record-row:has([aria-expanded="true"]) { background-color: var(--surface); }
@@ -447,7 +466,6 @@ th[aria-sort] .column-sort { color: var(--mint); }
   letter-spacing: -.01em;
   overflow-wrap: anywhere;
 }
-.record-link::after { content: ""; position: absolute; inset: 0; }
 .record-link:hover, .record-link:focus-visible { color: var(--mint); text-decoration: underline; }
 .record-excerpt {
   overflow: hidden;
@@ -459,8 +477,6 @@ th[aria-sort] .column-sort { color: var(--mint); }
 }
 .records-table .details-cell { text-align: right; }
 .record-toggle {
-  position: relative;
-  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -610,6 +626,14 @@ th[aria-sort] .column-sort { color: var(--mint); }
   43% { transform: translateY(1.3px) scale(.8, .57); }
 }
 @keyframes records-reveal { from { opacity: .42; } to { opacity: 1; } }
+
+:root[data-theme="classic"] .record-row:hover,
+:root[data-theme="classic"] .record-row:focus-within,
+:root[data-theme="classic"] .record-row:has([aria-expanded="true"]),
+:root[data-theme="classic"] .record-details td { background-color: #161a1e; }
+:root[data-theme="classic"] .search-field:focus-within { box-shadow: 0 0 0 2px #a2e8ce1d; }
+:root[data-theme="classic"] .boot-line { background: #394447; }
+:root[data-theme="classic"] .boot-meta { background: #273033; }
 
 :root[data-theme="titanium"] .theme-picker .select-shell select {
   border-color: transparent;

@@ -20,7 +20,7 @@ const SEVERITIES = ['Critical', 'High', 'Medium', 'Low', 'Unscored'];
 const EMPTY = { q: '', type: '', platforms: '', severity: '', risks: '', source: '', exploited: false, poc: false, kinetic: false };
 const PAGE_SIZE = 12;
 const BOOT_DURATION = 520;
-const THEMES = { graphite: 'Graphite', silver: 'Silver', indigo: 'Indigo', titanium: 'Titanium', ocean: 'Ocean', dusk: 'Dusk' };
+const THEMES = { classic: 'Classic', graphite: 'Graphite', silver: 'Silver', indigo: 'Indigo', titanium: 'Titanium', ocean: 'Ocean', dusk: 'Dusk' };
 const THEME_KEY = 'kinetic-theme';
 const SORT_OPTIONS = [
   ['date', 'Newest first'],
@@ -171,7 +171,13 @@ function Record({ item, expanded, onToggle, detailId }) {
   const tags = [...new Set([...item.risks, ...platforms])].filter((tag) => tag !== 'UNMAPPED');
   return (
     <>
-      <tr className="record-row">
+      <tr className="record-row" onClick={(event) => {
+        if (event.target.closest('a, button')) return;
+        const selection = window.getSelection();
+        if (selection && !selection.isCollapsed &&
+          (event.currentTarget.contains(selection.anchorNode) || event.currentTarget.contains(selection.focusNode))) return;
+        onToggle();
+      }}>
         <td className="record-main">
           {item.url ? (
             <a className="record-title record-link" href={item.url} target="_blank" rel="noopener noreferrer">
