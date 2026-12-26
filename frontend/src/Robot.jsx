@@ -23,7 +23,7 @@ function nextBlinkDelay() {
   return 4000 + Math.random() * 4000;
 }
 
-export default function Robot({ booting = false }) {
+export default function Robot({ booting = false, mood }) {
   const robot = useRef(null);
   const reactionIndex = useRef(0);
   const reactionTimer = useRef(0);
@@ -143,6 +143,7 @@ export default function Robot({ booting = false }) {
       onClick={reactToClick} disabled={booting}>
       <svg ref={robot} className={booting ? 'robot robot-booting' : 'robot'} viewBox="0 0 142 110"
         fill="none" aria-hidden="true" data-reaction={booting ? undefined : reaction || undefined}
+        data-mood={booting ? undefined : mood}
         data-blinking={!booting && !reaction && blinking ? "true" : undefined}>
         <defs>
           <linearGradient id="robot-metal" gradientUnits="userSpaceOnUse" x1="20" y1="8" x2="105" y2="100">
@@ -170,6 +171,7 @@ export default function Robot({ booting = false }) {
             <path className="robot-shell" d="M127 28c6-1 10 3 9 10l-1 6c-1 6-7 9-12 6l2-19c0-2 1-3 2-3Z"
               stroke="currentColor" strokeWidth="1.5" />
             <path d="M128 32c3 0 5 2 4 6l-1 6c-1 3-3 4-5 4" stroke="currentColor" strokeWidth="1.05" />
+            <path className="robot-brows" d="M38 31l14-5m19 0 14 5" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
             <g className="robot-eyelids">
               <path className="robot-eye" d="M39 40h13m19 0h13" stroke="currentColor" strokeWidth="5.6" strokeLinecap="round" />
               <path className="robot-smile robot-face" d="M39 42q6.5-9 13 0m19 0q6.5-9 13 0" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />

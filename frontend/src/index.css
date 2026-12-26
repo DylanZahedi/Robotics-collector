@@ -794,3 +794,15 @@ th[aria-sort] .column-sort { color: var(--mint); }
   .robot:is([data-reaction="scan"], [data-reaction="curious"], [data-reaction="double-blink"]) .robot-eye { visibility: hidden; }
   .robot:is([data-reaction="scan"], [data-reaction="curious"], [data-reaction="double-blink"]) .robot-smile { visibility: visible; }
 }
+
+/* Robot's daily brief: a speech bubble under the robot */
+.brief { position: relative; margin: 0 0 22px auto; max-width: 560px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow-wrap: anywhere; }
+.brief::before { content: ""; position: absolute; top: -7px; right: 46px; width: 12px; height: 12px; background: inherit; border: solid var(--line); border-width: 1px 0 0 1px; transform: rotate(45deg); }
+.brief-head { font-size: .78rem; color: var(--soft); margin-bottom: 6px; }
+.brief a { color: var(--text); font-weight: 560; }
+.brief div p { margin-top: 5px; color: var(--muted); font-size: .9rem; }
+.brief-ai { font-size: .7rem; color: var(--soft); }
+.brief button { margin-top: 10px; color: var(--mint); font-size: .82rem; }
+.brief-alert, .brief-alert::before { border-color: var(--danger); }
+.robot-brows { display: none; color: var(--danger); }
+.robot[data-mood="worried"]:not([data-reaction]) .robot-brows { display: inline; }

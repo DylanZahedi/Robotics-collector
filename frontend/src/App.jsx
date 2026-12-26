@@ -2,6 +2,7 @@ import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 
 import { ArrowDown, ArrowDownUp, ArrowUp, ChevronDown, ChevronLeft, ChevronRight, Palette, Search, SlidersHorizontal, X } from 'lucide-react';
 import { loadItems, label } from './data';
 import Robot from './Robot';
+import Brief, { useBrief } from './Brief';
 
 const FACETS = [
   ['platforms', 'Platform'],
@@ -244,6 +245,7 @@ export default function App() {
   const [openRecord, setOpenRecord] = useState(null);
   const [moreFilters, setMoreFilters] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const brief = useBrief();
   const search = useRef(null);
   const tableTop = useRef(null);
   const { items, status, skipped } = state;
@@ -362,8 +364,10 @@ export default function App() {
             <h1 id="page-title">Robotics threat intelligence</h1>
             <p>Security advisories and research on robotics and physical AI.</p>
           </div>
-          <Robot booting={loading} />
+          <Robot booting={loading} mood={brief?.alert ? 'worried' : undefined} />
         </section>
+
+        {!loading && <Brief brief={brief} />}
 
         <nav className="type-tabs" aria-label="Record type">
           {types.map(([value, name, total]) => (
