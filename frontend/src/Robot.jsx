@@ -4,8 +4,19 @@ const EYE_TRAVEL_X = 4;
 const EYE_TRAVEL_Y = 2.5;
 const HEAD_TILT = 6;
 const HEAD_NOD = 0.035;
-const REACTIONS = ['greet', 'scan', 'curious', 'double-blink'];
+const REACTIONS = ['greet', 'scan', 'curious', 'double-blink', 'wink', 'surprise'];
 const REACTION_DURATION = 900;
+const RAPID_CLICK_INTERVAL = 750;
+const ESCALATION_DURATION = 1400;
+const RECOVERY_DURATION = 2300;
+
+function escalatedReaction(count) {
+  if (count >= 10) return 'knockout';
+  if (count >= 8) return 'cry';
+  if (count >= 6) return 'furious';
+  if (count >= 4) return 'angry';
+  return '';
+}
 const BLINK_DURATION = 180;
 
 function nextBlinkDelay() {
@@ -16,15 +27,31 @@ export default function Robot({ booting = false }) {
   const robot = useRef(null);
   const reactionIndex = useRef(0);
   const reactionTimer = useRef(0);
+  const clicks = useRef({ count: 0, last: 0, recovering: false });
   const [reaction, setReaction] = useState('');
   const [blinking, setBlinking] = useState(false);
 
   function reactToClick() {
+    const streak = clicks.current;
+    if (streak.recovering) return;
     window.clearTimeout(reactionTimer.current);
-    const expression = REACTIONS[reactionIndex.current];
-    reactionIndex.current = (reactionIndex.current + 1) % REACTIONS.length;
+    const now = performance.now();
+    streak.count = now - streak.last <= RAPID_CLICK_INTERVAL ? streak.count + 1 : 1;
+    streak.last = now;
+
+    const escalation = escalatedReaction(streak.count);
+    let expression = escalation;
+    if (!expression) {
+      expression = REACTIONS[reactionIndex.current];
+      reactionIndex.current = (reactionIndex.current + 1) % REACTIONS.length;
+    }
+    streak.recovering = expression === 'knockout';
     setReaction(expression);
-    reactionTimer.current = window.setTimeout(() => setReaction(''), REACTION_DURATION);
+    const duration = streak.recovering ? RECOVERY_DURATION : escalation ? ESCALATION_DURATION : REACTION_DURATION;
+    reactionTimer.current = window.setTimeout(() => {
+      clicks.current = { count: 0, last: 0, recovering: false };
+      setReaction('');
+    }, duration);
   }
 
   useEffect(() => () => window.clearTimeout(reactionTimer.current), []);
@@ -145,7 +172,16 @@ export default function Robot({ booting = false }) {
             <path d="M128 32c3 0 5 2 4 6l-1 6c-1 3-3 4-5 4" stroke="currentColor" strokeWidth="1.05" />
             <g className="robot-eyelids">
               <path className="robot-eye" d="M39 40h13m19 0h13" stroke="currentColor" strokeWidth="5.6" strokeLinecap="round" />
-              <path className="robot-smile" d="M39 42q6.5-9 13 0m19 0q6.5-9 13 0" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+              <path className="robot-smile robot-face" d="M39 42q6.5-9 13 0m19 0q6.5-9 13 0" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+              <path className="robot-face robot-wink" d="M39 41q6.5-7 13 0m19-1h13" stroke="currentColor" strokeWidth="3.7" strokeLinecap="round" />
+              <path className="robot-face robot-surprise" d="M45.5 35v10m32-10v10" stroke="currentColor" strokeWidth="5.6" strokeLinecap="round" />
+              <path className="robot-face robot-angry" d="M39 36l13 6m19 0 13-6" stroke="currentColor" strokeWidth="4.3" strokeLinecap="round" />
+              <path className="robot-face robot-furious" d="M38 34l14 10m19 0 14-10M38 45l10-1m27 0 10 1" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+              <path className="robot-face robot-cry" d="M39 38q6.5 8 13 0m19 0q6.5 8 13 0" stroke="currentColor" strokeWidth="3.7" strokeLinecap="round" />
+              <path className="robot-face robot-knockout" d="M40 34l11 12m0-12-11 12m32-12 11 12m0-12-11 12" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+              <g className="robot-tears" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                <path d="M43 46v5m4-2v5m28-8v5m4-2v5" />
+              </g>
             </g>
           </g>
         </g>

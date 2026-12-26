@@ -218,7 +218,7 @@ button:disabled { cursor: default; }
 .robot-trigger { display: block; width: 120px; flex: none; border-radius: 6px; }
 .robot { display: block; width: 100%; height: auto; color: var(--robot-ink); overflow: visible; }
 .robot-shell { fill: var(--bg); }
-.robot-eye, .robot-smile {
+.robot-eye, .robot-face, .robot-tears {
   color: var(--mint);
   transform: translate(var(--look-x, 0), var(--look-y, 0));
   transition: transform 230ms cubic-bezier(.2, .75, .3, 1);
@@ -239,7 +239,7 @@ button:disabled { cursor: default; }
   transform-box: view-box;
   transform-origin: 62px 40px;
 }
-.robot-smile { visibility: hidden; }
+.robot-face, .robot-tears { visibility: hidden; }
 .robot[data-blinking="true"] .robot-eyelids { animation: robot-blink 180ms ease-in-out; }
 .robot[data-reaction="greet"] .robot-expression { animation: robot-greet 850ms ease-in-out; }
 .robot[data-reaction="greet"] .robot-eye { visibility: hidden; }
@@ -250,6 +250,60 @@ button:disabled { cursor: default; }
 .robot[data-reaction="curious"] .robot-eyelids { animation: robot-squint 850ms ease-in-out; }
 .robot[data-reaction="double-blink"] .robot-eyelids { animation: robot-double-blink 850ms ease-in-out; }
 .robot[data-reaction="double-blink"] .robot-expression { animation: robot-greet 850ms ease-in-out; }
+
+.robot:is([data-reaction="wink"], [data-reaction="surprise"], [data-reaction="angry"],
+  [data-reaction="furious"], [data-reaction="cry"], [data-reaction="knockout"]) .robot-eye { visibility: hidden; }
+.robot[data-reaction="wink"] .robot-wink,
+.robot[data-reaction="surprise"] .robot-surprise,
+.robot[data-reaction="angry"] .robot-angry,
+.robot[data-reaction="furious"] .robot-furious,
+.robot[data-reaction="cry"] .robot-cry,
+.robot[data-reaction="cry"] .robot-tears,
+.robot[data-reaction="knockout"] .robot-knockout { visibility: visible; }
+.robot[data-reaction="wink"] .robot-expression { animation: robot-wink 850ms ease-in-out; }
+.robot[data-reaction="surprise"] .robot-expression { animation: robot-surprise 850ms ease-in-out; }
+.robot[data-reaction="angry"] .robot-expression { animation: robot-annoyed 430ms ease-out both; }
+.robot[data-reaction="furious"] .robot-expression { animation: robot-furious 520ms ease-in-out both; }
+.robot[data-reaction="cry"] .robot-expression { animation: robot-sad 540ms ease-out both; }
+.robot[data-reaction="cry"] .robot-tears {
+  color: var(--medium);
+  animation: robot-tears 850ms ease-in-out 2;
+}
+.robot[data-reaction="knockout"] .robot-expression { animation: robot-knockout 600ms ease-out both; }
+.robot .robot-angry, .robot .robot-furious { color: var(--danger); }
+
+@keyframes robot-wink {
+  0%, 100% { transform: rotate(0); }
+  30%, 60% { transform: rotate(-4deg); }
+}
+@keyframes robot-surprise {
+  0%, 100% { transform: scaleY(1); }
+  22%, 55% { transform: scaleY(1.055); }
+}
+@keyframes robot-annoyed {
+  0% { transform: rotate(0); }
+  40% { transform: rotate(-3deg) scaleY(.97); }
+  100% { transform: rotate(-1.5deg); }
+}
+@keyframes robot-furious {
+  0%, 100% { transform: rotate(0) scaleY(1); }
+  20%, 60% { transform: rotate(-3deg) scaleY(.97); }
+  40%, 80% { transform: rotate(3deg) scaleY(.97); }
+}
+@keyframes robot-sad {
+  from { transform: rotate(0) scaleY(1); }
+  to { transform: rotate(3deg) scaleY(.96); }
+}
+@keyframes robot-tears {
+  0% { opacity: .8; }
+  45% { opacity: 1; }
+  100% { opacity: .4; }
+}
+@keyframes robot-knockout {
+  0% { transform: rotate(0) scaleY(1); }
+  33% { transform: rotate(-2deg) scaleY(.97); }
+  100% { transform: rotate(4deg) scaleY(.94); }
+}
 
 @keyframes robot-blink {
   0%, 100% { transform: scaleY(1); }
@@ -651,7 +705,9 @@ th[aria-sort] .column-sort { color: var(--mint); }
   stroke: url(#robot-metal);
 }
 :root[data-theme="titanium"] .robot-eye,
-:root[data-theme="titanium"] .robot-smile { stroke: url(#robot-eye-metal); }
+:root[data-theme="titanium"] .robot-face { stroke: url(#robot-eye-metal); }
+:root[data-theme="titanium"] .robot-angry,
+:root[data-theme="titanium"] .robot-furious { stroke: var(--danger); }
 :root[data-theme="titanium"] .boot-status::before,
 :root[data-theme="titanium"] .boot-line::after { background: var(--metal); }
 :root[data-theme="titanium"] .pagination button[aria-current="page"] {
@@ -733,7 +789,8 @@ th[aria-sort] .column-sort { color: var(--mint); }
   .boot-line::after { display: none; }
   .robot[data-reaction] .robot-expression,
   .robot[data-reaction] .robot-eyelids,
+  .robot[data-reaction] .robot-tears,
   .robot[data-blinking="true"] .robot-eyelids { animation: none; }
-  .robot[data-reaction] .robot-eye { visibility: hidden; }
-  .robot[data-reaction] .robot-smile { visibility: visible; }
+  .robot:is([data-reaction="scan"], [data-reaction="curious"], [data-reaction="double-blink"]) .robot-eye { visibility: hidden; }
+  .robot:is([data-reaction="scan"], [data-reaction="curious"], [data-reaction="double-blink"]) .robot-smile { visibility: visible; }
 }
