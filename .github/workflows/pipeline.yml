@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  COLLECTOR_DIR: collector  # folder that holds go.mod; use "." if it is the repository root
+  COLLECTOR_DIR: backend  # folder that holds go.mod; use "." if it is the repository root
   DATA_DIR: data
 
 jobs:
@@ -37,7 +37,7 @@ jobs:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           S2_API_KEY: ${{ secrets.S2_API_KEY }}
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
-        run: go run . -days 7 -skip dblp,doaj -db "$GITHUB_WORKSPACE/$DATA_DIR/items.jsonl"
+        run: go run . -days 7 -db "$GITHUB_WORKSPACE/$DATA_DIR/items.jsonl"
 
       - name: Commit results
         run: |
