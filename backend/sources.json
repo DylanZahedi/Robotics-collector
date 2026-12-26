@@ -48,7 +48,13 @@
     "nav2",
     "gazebo",
     "openpilot",
-    "teleoperation"
+    "teleoperation",
+    "isaac lab",
+    "NVIDIA Isaac",
+    "openvla",
+    "quadruped",
+    "ros 2",
+    "autonomous vehicle"
   ],
   "arxiv_queries": [
     "cat:cs.RO AND (all:security OR all:cybersecurity OR all:vulnerability OR all:attack OR all:spoofing OR all:jailbreak OR all:backdoor OR all:poisoning)",
@@ -56,17 +62,20 @@
     "(all:\"robot policy\" OR all:\"robot learning\" OR all:\"robotic manipulation\" OR all:\"LLM-controlled robot\" OR all:humanoid) AND (all:attack OR all:jailbreak OR all:backdoor OR all:adversarial)",
     "cat:cs.CR AND (all:robot OR all:robotics OR all:drone OR all:UAV OR all:\"autonomous driving\" OR all:embodied)",
     "(all:\"autonomous driving\" OR all:\"self-driving\") AND (all:\"adversarial attack\" OR all:spoofing OR all:backdoor OR all:jailbreak)",
-    "(all:ROS OR all:\"Robot Operating System\" OR all:MAVLink OR all:DDS) AND (all:vulnerability OR all:exploit OR all:fuzzing)"
+    "(all:ROS OR all:\"Robot Operating System\" OR all:MAVLink OR all:DDS) AND (all:vulnerability OR all:exploit OR all:fuzzing)",
+    "(cat:cs.RO OR all:\"robot foundation model\" OR all:\"embodied AI\" OR all:\"vision-language-action\") AND (all:\"prompt injection\" OR all:\"red teaming\" OR all:\"data poisoning\" OR all:\"adversarial attack\" OR all:\"backdoor attack\")"
   ],
   "openalex_queries": [
     "(robot OR robotics OR humanoid OR drone) AND (cybersecurity OR vulnerability OR spoofing OR \"adversarial attack\")",
     "(\"vision-language-action\" OR \"embodied AI\" OR \"embodied agent\" OR \"physical AI\") AND (attack OR jailbreak OR backdoor OR security)",
-    "(\"robot learning\" OR \"robot policy\" OR \"robotic manipulation\") AND (attack OR backdoor OR poisoning)"
+    "(\"robot learning\" OR \"robot policy\" OR \"robotic manipulation\") AND (attack OR backdoor OR poisoning)",
+    "(\"autonomous driving\" OR \"autonomous vehicle\") AND (\"adversarial attack\" OR spoofing OR cybersecurity)"
   ],
   "semanticscholar_queries": [
     "(robot | robotics | humanoid) + (cybersecurity | vulnerability | attack | jailbreak | backdoor)",
     "(\"vision-language-action\" | \"embodied AI\" | \"physical AI\" | \"embodied agent\") + (attack | jailbreak | backdoor | security)",
-    "(\"autonomous driving\" | drone | UAV) + (spoofing | \"adversarial attack\" | cybersecurity)"
+    "(\"autonomous driving\" | drone | UAV) + (spoofing | \"adversarial attack\" | cybersecurity)",
+    "(\"robot policy\" | \"robotic manipulation\" | \"robot foundation model\") + (backdoor | poisoning | jailbreak | \"adversarial attack\")"
   ],
   "crossref_queries": [
     "robot cybersecurity vulnerability",
@@ -94,7 +103,12 @@
     "robot fuzzing",
     "ROS2 security",
     "mavlink security",
-    "physical AI attack"
+    "physical AI attack",
+    "embodied AI attack",
+    "VLA jailbreak",
+    "robot prompt injection",
+    "vision-language-action backdoor",
+    "LLM robot safety attack"
   ],
   "github_advisory_packages": [
     "lerobot",
@@ -115,7 +129,8 @@
     "foxglove-websocket",
     "mcap",
     "ultralytics",
-    "stable-baselines3"
+    "stable-baselines3",
+    "mavsdk"
   ],
   "osv_packages": [
     {
@@ -169,6 +184,10 @@
     {
       "ecosystem": "PyPI",
       "name": "rerun-sdk"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "mavsdk"
     }
   ],
   "github_watch_repos": [
@@ -215,7 +234,9 @@
     "robot exploit",
     "drone vulnerability",
     "robot CVE",
-    "physical AI security"
+    "physical AI security",
+    "embodied AI",
+    "drone exploit"
   ],
   "feeds": [
     {
@@ -261,19 +282,19 @@
     },
     {
       "name": "googlenews",
-      "url": "https://news.google.com/rss/search?q=humanoid+robot+security+vulnerability&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://news.google.com/rss/search?q=humanoid+robot+security+vulnerability+when%3A{days}d&hl=en-US&gl=US&ceid=US:en"
     },
     {
       "name": "googlenews",
-      "url": "https://news.google.com/rss/search?q=%22physical+AI%22+security+attack&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://news.google.com/rss/search?q=%22physical+AI%22+security+attack+when%3A{days}d&hl=en-US&gl=US&ceid=US:en"
     },
     {
       "name": "googlenews",
-      "url": "https://news.google.com/rss/search?q=robot+hacked+OR+jailbreak&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://news.google.com/rss/search?q=robot+hacked+OR+jailbreak+when%3A{days}d&hl=en-US&gl=US&ceid=US:en"
     },
     {
       "name": "googlenews",
-      "url": "https://news.google.com/rss/search?q=%22vision-language-action%22+attack&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://news.google.com/rss/search?q=%22vision-language-action%22+attack+when%3A{days}d&hl=en-US&gl=US&ceid=US:en"
     },
     {
       "name": "rss",
@@ -332,23 +353,47 @@
     },
     {
       "name": "googlenews",
-      "url": "https://news.google.com/rss/search?q=robot+exploit+CVE&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://news.google.com/rss/search?q=robot+exploit+CVE+when%3A{days}d&hl=en-US&gl=US&ceid=US:en"
     },
     {
       "name": "googlenews",
-      "url": "https://news.google.com/rss/search?q=unitree+vulnerability&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://news.google.com/rss/search?q=unitree+vulnerability+when%3A{days}d&hl=en-US&gl=US&ceid=US:en"
     },
     {
       "name": "googlenews",
-      "url": "https://news.google.com/rss/search?q=drone+exploit+vulnerability&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://news.google.com/rss/search?q=drone+exploit+vulnerability+when%3A{days}d&hl=en-US&gl=US&ceid=US:en"
     },
     {
       "name": "googlenews",
-      "url": "https://news.google.com/rss/search?q=%22robot+vacuum%22+hack&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://news.google.com/rss/search?q=%22robot+vacuum%22+hack+when%3A{days}d&hl=en-US&gl=US&ceid=US:en"
     },
     {
       "name": "googlenews",
-      "url": "https://news.google.com/rss/search?q=industrial+robot+cyberattack&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://news.google.com/rss/search?q=industrial+robot+cyberattack+when%3A{days}d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "googlenews",
+      "url": "https://news.google.com/rss/search?q=robot+cybersecurity+vulnerability+when%3A{days}d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "googlenews",
+      "url": "https://news.google.com/rss/search?q=humanoid+robot+hack+when%3A{days}d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "googlenews",
+      "url": "https://news.google.com/rss/search?q=%22embodied+AI%22+attack+when%3A{days}d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "googlenews",
+      "url": "https://news.google.com/rss/search?q=robot+prompt+injection+jailbreak+when%3A{days}d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "googlenews",
+      "url": "https://news.google.com/rss/search?q=drone+firmware+vulnerability+when%3A{days}d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "googlenews",
+      "url": "https://news.google.com/rss/search?q=autonomous+vehicle+spoofing+attack+when%3A{days}d&hl=en-US&gl=US&ceid=US:en"
     }
   ],
   "github_exploit_queries": [

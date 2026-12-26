@@ -236,3 +236,31 @@ func TestProgress(t *testing.T) {
 		t.Fatal(s)
 	}
 }
+
+// Titles the previous generation of the collector was meant to find.
+func TestRecallFromPreviousVersion(t *testing.T) {
+	for _, title := range []string{
+		"Gemini Robotics security vulnerability",
+		"AgiBot remote code execution",
+		"UBTech backdoor",
+		"Figure AI robot hacked",
+		"Apptronik cyberattack",
+		"Tesla Optimus hijacked",
+		"Booster Robotics vulnerability",
+		"Robotaxis spoofing attack",
+		"MuJoCo deserialization vulnerability",
+		"robosuite command injection",
+		"pymavlink buffer overflow",
+		"MAVSDK denial of service",
+		"roslibpy unauthenticated",
+		"NVIDIA Isaac vulnerability",
+		"Model poisoning in embodied agents",
+		"Adversarial inputs for robot policies",
+		"LLM-powered drones jailbreak",
+	} {
+		it := EvidenceItem{Source: "googlenews", ItemType: "news", Title: title}
+		if !EvaluateAndEnrich(&it, nil, false) {
+			t.Errorf("dropped: %s", title)
+		}
+	}
+}

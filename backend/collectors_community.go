@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/url"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -201,7 +202,9 @@ func parseFeed(data []byte, feed Feed, start time.Time) ([]Candidate, error) {
 
 func collectFeeds(ctx context.Context, env *Env) ([]Candidate, error) {
 	return each(ctx, env.Cfg.Feeds, func(feed Feed) ([]Candidate, error) {
-		body, _, err := env.F.Do(ctx, http.MethodGet, feed.URL, nil, nil)
+		// Google News ranks by relevance, so the window has to be part of the query.
+		days := int(env.End.Sub(env.Start).Hours()/24 + 0.5)
+		body, _, err := env.F.Do(ctx, http.MethodGet, strings.ReplaceAll(feed.URL, "{days}", strconv.Itoa(days)), nil, nil)
 		if err != nil {
 			return nil, err
 		}

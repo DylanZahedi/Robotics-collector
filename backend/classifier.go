@@ -44,6 +44,8 @@ var (
 		`mobile industrial robots`, `kuka`, `fanuc`, `yaskawa`, `robotstudio`, `robotware`,
 		`ecovacs`, `deebot`, `roomba`, `roborock`, `yarbo`, `ghost robotics`, `packbot`, `reachy`,
 		`lerobot`, `dynamixel`, `boston dynamics`, `agility robotics`,
+		`agi-?bot`, `ubtech`, `figure ai`, `apptronik`, `tesla optimus`, `booster robotics`, `gemini robotics`,
+		`robotaxis?`, `mujoco`, `robosuite`, `pymavlink`, `mavsdk`, `roslibpy`, `nvidia isaac`,
 	}, "|") + `)\b`)
 
 	// Physical AI: embodied agents, VLA policies, robot learning stacks, autonomous driving.
@@ -66,9 +68,9 @@ var (
 		`privilege escalation`, `path traversal`, `backdoor(?:s|ed|ing)?`, `trojan\w*`, `ransomware`, `malware`,
 		`cyber[\s-]?security`, `cyber[\s-]?attacks?`, `security\s+(?:risks?|threats?|flaws?|analysis|audit|bugs?|holes?)`,
 		`vulnerabilit(?:y|ies)`, `attack surfaces?`, `red[\s-]?team\w*`,
-		`adversarial\s+(?:attacks?|patch(?:es)?|perturbations?|examples?|instructions?|prompts?|textures?|objects?)`,
+		`adversarial\s+(?:attacks?|patch(?:es)?|perturbations?|examples?|inputs?|instructions?|prompts?|textures?|objects?)`,
 		`(?:physical|black[\s-]box|stealthy|universal|injection|poisoning|spoofing|hijacking|transferable)\s+attacks?`,
-		`attacks?\s+(?:on|against)`, `data poisoning`, `poisoned`, `hijack(?:s|ed|ing)?`,
+		`attacks?\s+(?:on|against)`, `(?:data|model)[\s-]poisoning`, `poisoned`, `hijack(?:s|ed|ing)?`,
 		`prompt[\s-]injections?`, `jailbr(?:eak\w*|oken)`, `(?:sensor|gps|gnss|lidar|camera|radar|imu)\s+(?:spoof\w*|jamming)`,
 		`spoofing`, `man-in-the-middle`, `mitm`, `unencrypted`, `cleartext`, `firmware\s+tamper\w*`,
 		`hack(?:s|ed|ers?|ing)`, `zero[\s-]day`,
