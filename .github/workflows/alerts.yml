@@ -1,0 +1,38 @@
+name: Alerts
+on:
+  schedule:
+    - cron: "41 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: alerts
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 alerts/build.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/alerts.json
+          git diff --cached --quiet && exit 0
+          git commit -m "data: security alerts"
+          git pull --rebase
+          git push
+      - name: Open an issue for each new critical alert
+        run: |
+          since=$(date -u -d '14 days ago' +%F)
+          jq -r --arg s "$since" '.records[] | select(.level=="critical" and .published >= $s) | [.id, .url] | @tsv' data/alerts.json |
+          while IFS=$'\t' read -r id url; do
+            found=$(gh issue list --state all --search "\"$id\" in:title" --json number --jq length)
+            [ "$found" = 0 ] && gh issue create --title "CRITICAL: $id" --body "$url"
+            true
+          done

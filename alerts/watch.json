@@ -1,0 +1,10 @@
+[
+ {"name":"ROS 2 / Fast DDS","repo":"eProsima/Fast-DDS","keyword":"Fast DDS","exposed":"Robots running ROS 2 with Fast DDS middleware"},
+ {"name":"Cyclone DDS","repo":"eclipse-cyclonedds/cyclonedds","keyword":"Cyclone DDS","exposed":"Systems using Cyclone DDS, including ROS 2 setups"},
+ {"name":"rosbridge","repo":"RobotWebTools/rosbridge_suite","keyword":"rosbridge","exposed":"Robots running rosbridge_server"},
+ {"name":"PX4","repo":"PX4/PX4-Autopilot","keyword":"PX4","exposed":"Drones and vehicles running PX4"},
+ {"name":"ArduPilot","repo":"ArduPilot/ardupilot","keyword":"ArduPilot","exposed":"Drones, rovers and boats running ArduPilot"},
+ {"name":"Unitree","keyword":"Unitree","exposed":"Unitree robots; check the advisory for models"},
+ {"name":"Universal Robots","keyword":"Universal Robots","exposed":"Universal Robots arms; check the advisory for models"},
+ {"name":"Robot vacuums","keyword":"robot vacuum","exposed":"Robot vacuums; check the advisory for models"}
+]

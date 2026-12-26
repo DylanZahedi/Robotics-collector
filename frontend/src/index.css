@@ -806,3 +806,14 @@ th[aria-sort] .column-sort { color: var(--mint); }
 .brief-alert, .brief-alert::before { border-color: var(--danger); }
 .robot-brows { display: none; color: var(--danger); }
 .robot[data-mood="worried"]:not([data-reaction]) .robot-brows { display: inline; }
+
+.alarm, .mystack { margin: 0 0 22px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-wrap: anywhere; }
+.alarm { border: 3px solid var(--danger); animation: alarm 1.4s ease-in-out 5; }
+.alarm h2 { color: var(--danger); }
+.alarm ul, .mystack ul { max-height: 320px; overflow: auto; padding-left: 18px; }
+.alarm li, .mystack li { margin-top: 10px; }
+.alarm li p, .mystack p { color: var(--muted); font-size: .85rem; }
+.mystack button { margin: 8px 6px 0 0; padding: 4px 10px; border: 1px solid var(--line); border-radius: 99px; }
+.mystack button[aria-pressed="true"] { border-color: var(--mint); color: var(--mint); }
+@keyframes alarm { 50% { box-shadow: 0 0 0 8px rgb(255 70 70 / .3); } }
+@media (prefers-reduced-motion: reduce) { .alarm { animation: none; } }

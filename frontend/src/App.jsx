@@ -3,6 +3,7 @@ import { ArrowDown, ArrowDownUp, ArrowUp, ChevronDown, ChevronLeft, ChevronRight
 import { loadItems, label } from './data';
 import Robot from './Robot';
 import Brief, { useBrief } from './Brief';
+import Alerts, { useAlerts, urgent } from './Alerts';
 
 const FACETS = [
   ['platforms', 'Platform'],
@@ -246,6 +247,7 @@ export default function App() {
   const [moreFilters, setMoreFilters] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const brief = useBrief();
+  const alerts = useAlerts();
   const search = useRef(null);
   const tableTop = useRef(null);
   const { items, status, skipped } = state;
@@ -364,9 +366,10 @@ export default function App() {
             <h1 id="page-title">Robotics threat intelligence</h1>
             <p>Security advisories and research on robotics and physical AI.</p>
           </div>
-          <Robot booting={loading} mood={brief?.alert ? 'worried' : undefined} />
+          <Robot booting={loading} mood={brief?.alert || urgent(alerts).length ? 'worried' : undefined} />
         </section>
 
+        {!loading && <Alerts data={alerts} />}
         {!loading && <Brief brief={brief} />}
 
         <nav className="type-tabs" aria-label="Record type">
