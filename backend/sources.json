@@ -1,0 +1,416 @@
+{
+  "nvd_keywords": [
+    "ros",
+    "ros2",
+    "cyclonedds",
+    "fastrtps",
+    "fast-dds",
+    "micro-ros",
+    "rosbridge",
+    "unitree",
+    "universal robots",
+    "kuka",
+    "fanuc",
+    "yaskawa",
+    "ecovacs",
+    "roborock",
+    "mavlink",
+    "px4",
+    "ardupilot",
+    "robot",
+    "robotics",
+    "robot controller",
+    "autonomous mobile robot",
+    "cobot",
+    "surgical robot",
+    "robotic arm",
+    "humanoid",
+    "drone",
+    "lerobot",
+    "isaac sim",
+    "vision-language-action",
+    "autonomous driving",
+    "abb robot",
+    "agilebot",
+    "dobot",
+    "ufactory",
+    "franka",
+    "boston dynamics",
+    "agility robotics",
+    "deep robotics",
+    "dji",
+    "autel",
+    "softbank robotics",
+    "pudu",
+    "keenon",
+    "mobile industrial robots",
+    "moveit",
+    "nav2",
+    "gazebo",
+    "openpilot",
+    "teleoperation"
+  ],
+  "arxiv_queries": [
+    "cat:cs.RO AND (all:security OR all:cybersecurity OR all:vulnerability OR all:attack OR all:spoofing OR all:jailbreak OR all:backdoor OR all:poisoning)",
+    "(all:\"vision-language-action\" OR all:\"embodied agent\" OR all:\"embodied AI\" OR all:\"physical AI\") AND (all:attack OR all:jailbreak OR all:backdoor OR all:security OR all:poisoning)",
+    "(all:\"robot policy\" OR all:\"robot learning\" OR all:\"robotic manipulation\" OR all:\"LLM-controlled robot\" OR all:humanoid) AND (all:attack OR all:jailbreak OR all:backdoor OR all:adversarial)",
+    "cat:cs.CR AND (all:robot OR all:robotics OR all:drone OR all:UAV OR all:\"autonomous driving\" OR all:embodied)",
+    "(all:\"autonomous driving\" OR all:\"self-driving\") AND (all:\"adversarial attack\" OR all:spoofing OR all:backdoor OR all:jailbreak)",
+    "(all:ROS OR all:\"Robot Operating System\" OR all:MAVLink OR all:DDS) AND (all:vulnerability OR all:exploit OR all:fuzzing)"
+  ],
+  "openalex_queries": [
+    "(robot OR robotics OR humanoid OR drone) AND (cybersecurity OR vulnerability OR spoofing OR \"adversarial attack\")",
+    "(\"vision-language-action\" OR \"embodied AI\" OR \"embodied agent\" OR \"physical AI\") AND (attack OR jailbreak OR backdoor OR security)",
+    "(\"robot learning\" OR \"robot policy\" OR \"robotic manipulation\") AND (attack OR backdoor OR poisoning)"
+  ],
+  "semanticscholar_queries": [
+    "(robot | robotics | humanoid) + (cybersecurity | vulnerability | attack | jailbreak | backdoor)",
+    "(\"vision-language-action\" | \"embodied AI\" | \"physical AI\" | \"embodied agent\") + (attack | jailbreak | backdoor | security)",
+    "(\"autonomous driving\" | drone | UAV) + (spoofing | \"adversarial attack\" | cybersecurity)"
+  ],
+  "crossref_queries": [
+    "robot cybersecurity vulnerability",
+    "vision-language-action adversarial attack",
+    "embodied AI jailbreak security"
+  ],
+  "huggingface_queries": [
+    "vision-language-action attack",
+    "robot jailbreak",
+    "embodied agent security",
+    "robot policy backdoor"
+  ],
+  "github_repo_queries": [
+    "robotics security",
+    "ROS exploit",
+    "drone vulnerability",
+    "humanoid hack",
+    "robotics penetration testing",
+    "VLA attack",
+    "vision-language-action adversarial",
+    "embodied AI security",
+    "robot jailbreak",
+    "unitree exploit",
+    "lerobot CVE",
+    "robot fuzzing",
+    "ROS2 security",
+    "mavlink security",
+    "physical AI attack"
+  ],
+  "github_advisory_packages": [
+    "lerobot",
+    "isaaclab",
+    "isaacsim",
+    "rosbridge-library",
+    "roslibpy",
+    "pymavlink",
+    "mavproxy",
+    "rerun-sdk",
+    "gymnasium",
+    "mujoco",
+    "openpi",
+    "robosuite",
+    "habitat-sim",
+    "pybullet",
+    "dora-rs",
+    "foxglove-websocket",
+    "mcap",
+    "ultralytics",
+    "stable-baselines3"
+  ],
+  "osv_packages": [
+    {
+      "ecosystem": "PyPI",
+      "name": "lerobot"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "isaaclab"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "pymavlink"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "mavproxy"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "roslibpy"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "mujoco"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "roslib"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "robosuite"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "ultralytics"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "stable-baselines3"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "gymnasium"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "dora-rs"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "rerun-sdk"
+    }
+  ],
+  "github_watch_repos": [
+    "huggingface/lerobot",
+    "NVIDIA/Isaac-GR00T",
+    "isaac-sim/IsaacLab",
+    "openvla/openvla",
+    "Physical-Intelligence/openpi",
+    "ros2/rclcpp",
+    "ros2/rmw_fastrtps",
+    "eclipse-cyclonedds/cyclonedds",
+    "eProsima/Fast-DDS",
+    "moveit/moveit2",
+    "ros-navigation/navigation2",
+    "RobotWebTools/rosbridge_suite",
+    "PX4/PX4-Autopilot",
+    "ArduPilot/ardupilot",
+    "mavlink/mavlink",
+    "unitreerobotics/unitree_sdk2",
+    "ros/ros_comm",
+    "ros2/ros2",
+    "ros2/sros2",
+    "gazebosim/gz-sim",
+    "dora-rs/dora",
+    "foxglove/ws-protocol",
+    "mavlink/qgroundcontrol",
+    "commaai/openpilot",
+    "autowarefoundation/autoware",
+    "ApolloAuto/apollo",
+    "UniversalRobots/Universal_Robots_ROS2_Driver",
+    "frankarobotics/libfranka",
+    "unitreerobotics/unitree_ros2",
+    "google-deepmind/mujoco",
+    "ARISE-Initiative/robosuite"
+  ],
+  "hackernews_queries": [
+    "robot hack",
+    "robot vulnerability",
+    "humanoid security",
+    "drone hijack",
+    "robot jailbreak",
+    "robot vacuum privacy",
+    "unitree",
+    "robot exploit",
+    "drone vulnerability",
+    "robot CVE",
+    "physical AI security"
+  ],
+  "feeds": [
+    {
+      "name": "rss",
+      "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss"
+    },
+    {
+      "name": "rss",
+      "url": "https://robohub.org/feed/"
+    },
+    {
+      "name": "rss",
+      "url": "https://dronelife.com/feed/"
+    },
+    {
+      "name": "rss",
+      "url": "https://news.aliasrobotics.com/rss/"
+    },
+    {
+      "name": "rss",
+      "url": "https://www.securityweek.com/feed/"
+    },
+    {
+      "name": "rss",
+      "url": "https://feeds.feedburner.com/TheHackersNews"
+    },
+    {
+      "name": "rss",
+      "url": "https://www.bleepingcomputer.com/feed/"
+    },
+    {
+      "name": "rss",
+      "url": "https://therecord.media/feed"
+    },
+    {
+      "name": "rss",
+      "url": "https://www.darkreading.com/rss.xml"
+    },
+    {
+      "name": "zdi",
+      "url": "https://www.zerodayinitiative.com/rss/published/",
+      "type": "advisory"
+    },
+    {
+      "name": "googlenews",
+      "url": "https://news.google.com/rss/search?q=humanoid+robot+security+vulnerability&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "googlenews",
+      "url": "https://news.google.com/rss/search?q=%22physical+AI%22+security+attack&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "googlenews",
+      "url": "https://news.google.com/rss/search?q=robot+hacked+OR+jailbreak&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "googlenews",
+      "url": "https://news.google.com/rss/search?q=%22vision-language-action%22+attack&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "rss",
+      "url": "https://seclists.org/rss/fulldisclosure.rss",
+      "type": "advisory"
+    },
+    {
+      "name": "rss",
+      "url": "https://seclists.org/rss/oss-sec.rss",
+      "type": "advisory"
+    },
+    {
+      "name": "rss",
+      "url": "https://www.kb.cert.org/vuls/atomfeed/",
+      "type": "advisory"
+    },
+    {
+      "name": "rss",
+      "url": "https://blog.talosintelligence.com/rss/"
+    },
+    {
+      "name": "rss",
+      "url": "https://blog.trailofbits.com/index.xml"
+    },
+    {
+      "name": "rss",
+      "url": "https://unit42.paloaltonetworks.com/feed/"
+    },
+    {
+      "name": "rss",
+      "url": "https://googleprojectzero.blogspot.com/feeds/posts/default"
+    },
+    {
+      "name": "rss",
+      "url": "https://hackaday.com/blog/feed/"
+    },
+    {
+      "name": "rss",
+      "url": "https://www.theregister.com/security/headlines.atom"
+    },
+    {
+      "name": "rss",
+      "url": "https://www.schneier.com/feed/atom/"
+    },
+    {
+      "name": "rss",
+      "url": "https://portswigger.net/research/rss"
+    },
+    {
+      "name": "rss",
+      "url": "https://www.reddit.com/search.rss?q=robot+exploit&sort=new"
+    },
+    {
+      "name": "rss",
+      "url": "https://www.reddit.com/search.rss?q=unitree+OR+humanoid+hack&sort=new"
+    },
+    {
+      "name": "googlenews",
+      "url": "https://news.google.com/rss/search?q=robot+exploit+CVE&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "googlenews",
+      "url": "https://news.google.com/rss/search?q=unitree+vulnerability&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "googlenews",
+      "url": "https://news.google.com/rss/search?q=drone+exploit+vulnerability&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "googlenews",
+      "url": "https://news.google.com/rss/search?q=%22robot+vacuum%22+hack&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "googlenews",
+      "url": "https://news.google.com/rss/search?q=industrial+robot+cyberattack&hl=en-US&gl=US&ceid=US:en"
+    }
+  ],
+  "github_exploit_queries": [
+    "unitree exploit",
+    "unitree jailbreak",
+    "ros exploit",
+    "ros2 exploit",
+    "mavlink exploit",
+    "ardupilot exploit",
+    "px4 exploit",
+    "dji exploit",
+    "drone hijack exploit",
+    "universal robots exploit",
+    "kuka exploit",
+    "robot vacuum exploit",
+    "ecovacs exploit",
+    "roborock root",
+    "lerobot exploit",
+    "robot CVE poc",
+    "VLA jailbreak attack",
+    "LLM robot jailbreak",
+    "VLA backdoor"
+  ],
+  "github_issue_queries": [
+    "robot security vulnerability",
+    "lerobot security vulnerability",
+    "ros2 security vulnerability",
+    "unitree vulnerability",
+    "mavlink vulnerability"
+  ],
+  "euvd_queries": [
+    "robot",
+    "robotics",
+    "humanoid",
+    "drone",
+    "unitree",
+    "universal robots",
+    "kuka",
+    "ros2",
+    "lerobot",
+    "mavlink",
+    "ecovacs"
+  ],
+  "dblp_queries": [
+    "robot attack",
+    "vision-language-action attack",
+    "embodied jailbreak",
+    "drone spoofing",
+    "robot security"
+  ],
+  "europepmc_queries": [
+    "(robot OR robotic) AND (cybersecurity OR \"cyber attack\")",
+    "\"surgical robot\" AND (security OR hacking)"
+  ],
+  "zenodo_queries": [
+    "robot cybersecurity",
+    "vision-language-action attack",
+    "ROS security"
+  ],
+  "doaj_queries": [
+    "robot cybersecurity",
+    "drone spoofing attack",
+    "embodied AI security"
+  ]
+}

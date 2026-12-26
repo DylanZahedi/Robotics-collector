@@ -1,0 +1,53 @@
+name: Daily collection
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # UTC; 06:47 in Tehran
+  workflow_dispatch:        # "Run workflow" button for manual runs
+
+permissions:
+  contents: write           # needed to commit the results
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+env:
+  COLLECTOR_DIR: collector  # folder that holds go.mod; use "." if it is the repository root
+  DATA_DIR: data
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Collect
+        working-directory: ${{ env.COLLECTOR_DIR }}
+        env:
+          # GitHub provides github.token by itself; a GH_PAT secret overrides it.
+          GITHUB_TOKEN: ${{ secrets.GH_PAT || github.token }}
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          S2_API_KEY: ${{ secrets.S2_API_KEY }}
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+        run: go run . -days 7 -skip dblp,doaj -db "$GITHUB_WORKSPACE/$DATA_DIR/items.jsonl"
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DATA_DIR"/*.jsonl
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git commit -m "data: collection $(date -u +%F)"
+          git pull --rebase
+          git push
