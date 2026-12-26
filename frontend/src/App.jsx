@@ -1,5 +1,5 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDownUp, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Search, SlidersHorizontal, X } from 'lucide-react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ArrowDownUp, ChevronDown, ChevronLeft, ChevronRight, Palette, Search, SlidersHorizontal, X } from 'lucide-react';
 import { loadItems, label } from './data';
 import Robot from './Robot';
 
@@ -20,6 +20,19 @@ const SEVERITIES = ['Critical', 'High', 'Medium', 'Low', 'Unscored'];
 const EMPTY = { q: '', type: '', platforms: '', severity: '', risks: '', source: '', exploited: false, poc: false, kinetic: false };
 const PAGE_SIZE = 12;
 const BOOT_DURATION = 520;
+const THEMES = { graphite: 'Graphite', silver: 'Silver', indigo: 'Indigo' };
+const THEME_KEY = 'kinetic-theme';
+
+function readTheme() {
+  try {
+    const saved = window.localStorage.getItem(THEME_KEY);
+    if (Object.hasOwn(THEMES, saved)) return saved;
+  } catch {
+    // The theme can still be changed when browser storage is unavailable.
+  }
+  return 'graphite';
+}
+
 const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 function facetValues(item, key) {
@@ -88,7 +101,7 @@ function LoadingRows() {
     <tbody className="boot-placeholders" aria-hidden="true">
       {['wide', 'short', 'medium'].map((width) => (
         <tr key={width} className={`boot-row boot-row-${width}`}>
-          <td colSpan={4}>
+          <td colSpan={5}>
             <span className="boot-line" />
             <span className="boot-meta" />
           </td>
@@ -105,17 +118,18 @@ function Record({ item, expanded, onToggle, detailId }) {
     <>
       <tr className="record-row">
         <td className="record-main">
-          <button type="button" className="record-toggle" aria-expanded={expanded}
-            aria-controls={expanded ? detailId : undefined} onClick={onToggle}>
-            <span>{item.title}</span>
-            <ChevronRight className="record-chevron" size={15} aria-hidden="true" />
-          </button>
+          {item.url ? (
+            <a className="record-title record-link" href={item.url} target="_blank" rel="noopener noreferrer">
+              {item.title}<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ) : <span className="record-title">{item.title}</span>}
           <div className="record-meta">
             <span className="record-type">{TYPE_LABELS[item.type] ?? item.type}</span>
             {item.cve && <><span className="separator" aria-hidden="true" /><span>{item.cve}</span></>}
             <span className="separator" aria-hidden="true" />
             <span>{item.source}</span>
           </div>
+          {item.summary && <p className="record-excerpt">{item.summary}</p>}
         </td>
         <td className="platform-cell">
           {platforms.length ? (
@@ -134,10 +148,17 @@ function Record({ item, expanded, onToggle, detailId }) {
             </span>
           ) : <span className="muted" aria-label="CVSS unavailable">—</span>}
         </td>
+        <td className="details-cell">
+          <button type="button" className="record-toggle" aria-expanded={expanded}
+            aria-label={`Details for ${item.title}`}
+            aria-controls={expanded ? detailId : undefined} onClick={onToggle}>
+            Details <ChevronDown className="record-chevron" size={14} aria-hidden="true" />
+          </button>
+        </td>
       </tr>
       {expanded && (
         <tr className="record-details" id={detailId}>
-          <td colSpan={4}>
+          <td colSpan={5}>
             <div className="details-inner">
               {item.summary && <p>{item.summary}</p>}
               <ul className="record-tags">
@@ -145,12 +166,6 @@ function Record({ item, expanded, onToggle, detailId }) {
                 {FLAGS.filter(([key]) => item[key]).map(([key, name]) => <li key={key}>{name}</li>)}
                 {tags.map((tag) => <li key={tag}>{label(tag)}</li>)}
               </ul>
-              {item.url && (
-                <a className="source-link" href={item.url} target="_blank" rel="noopener noreferrer">
-                  Open source <ExternalLink size={14} aria-hidden="true" />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              )}
             </div>
           </td>
         </tr>
@@ -162,6 +177,7 @@ function Record({ item, expanded, onToggle, detailId }) {
 export default function App() {
   const [state, setState] = useState({ items: [], status: 'loading', skipped: 0 });
   const [filters, setFilters] = useState(EMPTY);
+  const [theme, setTheme] = useState(readTheme);
   const [sort, setSort] = useState('date');
   const [page, setPage] = useState(1);
   const [openRecord, setOpenRecord] = useState(null);
@@ -171,6 +187,18 @@ export default function App() {
   const tableTop = useRef(null);
   const { items, status, skipped } = state;
   const loading = status === 'loading';
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.dataset.theme = theme;
+    const background = window.getComputedStyle(root).getPropertyValue('--bg').trim();
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background);
+    try {
+      window.localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // The selected theme remains active until the page is reloaded.
+    }
+  }, [theme]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -251,9 +279,16 @@ export default function App() {
           </a>
           <span className="topbar-divider" aria-hidden="true" />
           <span className="product">Robotics security index</span>
-          <button className="top-search" type="button" onClick={() => search.current?.focus()}>
-            <Search size={16} aria-hidden="true" /><span>Search records</span><kbd aria-hidden="true">/</kbd>
-          </button>
+          <label className="theme-picker">
+            <Palette size={15} aria-hidden="true" />
+            <span>Theme</span>
+            <span className="select-shell">
+              <select aria-label="Theme" value={theme} onChange={(event) => setTheme(event.target.value)}>
+                {Object.entries(THEMES).map(([value, name]) => <option key={value} value={value}>{name}</option>)}
+              </select>
+              <ChevronDown size={14} aria-hidden="true" />
+            </span>
+          </label>
         </div>
       </header>
 
@@ -269,7 +304,7 @@ export default function App() {
         <nav className="type-tabs" aria-label="Record type">
           {types.map(([value, name, total]) => (
             <button type="button" key={value} aria-pressed={filters.type === value} onClick={() => updateFilters({ type: value })}>
-              {name}{filters.type === value && status === 'ready' && <span>{total}</span>}
+              {name}{status === 'ready' && <span className="tab-count">{total.toLocaleString('en-US')}</span>}
             </button>
           ))}
         </nav>
@@ -348,13 +383,14 @@ export default function App() {
               <div ref={tableTop} className="table-start" tabIndex={-1} aria-label={`Results, page ${page}`} />
               <table className={loading ? 'records-table records-loading' : 'records-table'} role="table"
                 aria-label="Threat intelligence records" aria-busy={loading}>
-                <colgroup><col /><col className="platform-column" /><col className="date-column" /><col className="cvss-column" /></colgroup>
+                <colgroup><col /><col className="platform-column" /><col className="date-column" /><col className="cvss-column" /><col className="details-column" /></colgroup>
                 <thead role="rowgroup">
                   <tr role="row">
                     <th scope="col">Record</th>
                     <th scope="col">Platform</th>
                     <th scope="col">Published</th>
                     <th scope="col" className="cvss-heading">CVSS</th>
+                    <th scope="col"><span className="sr-only">Details</span></th>
                   </tr>
                 </thead>
                 {loading ? <LoadingRows /> : (
