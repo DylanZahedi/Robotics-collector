@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDownUp, ChevronDown, ChevronLeft, ChevronRight, Palette, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowDown, ArrowDownUp, ArrowUp, ChevronDown, ChevronLeft, ChevronRight, Palette, Search, SlidersHorizontal, X } from 'lucide-react';
 import { loadItems, label } from './data';
 import Robot from './Robot';
 
@@ -22,6 +22,15 @@ const PAGE_SIZE = 12;
 const BOOT_DURATION = 520;
 const THEMES = { graphite: 'Graphite', silver: 'Silver', indigo: 'Indigo', titanium: 'Titanium', ocean: 'Ocean', dusk: 'Dusk' };
 const THEME_KEY = 'kinetic-theme';
+const SORT_OPTIONS = [
+  ['date', 'Newest first'],
+  ['date-asc', 'Oldest first'],
+  ['cvss', 'Highest CVSS'],
+  ['cvss-asc', 'Lowest CVSS'],
+  ['platform-asc', 'Platform A–Z'],
+  ['platform-desc', 'Platform Z–A'],
+  ['score', 'Highest evidence score'],
+];
 
 function readTheme() {
   try {
@@ -74,6 +83,52 @@ function formatDate(value) {
   return Number.isNaN(date.getTime()) ? value : dateFormat.format(date);
 }
 
+function visiblePlatforms(item) {
+  return item.platforms.filter((platform) => platform !== 'general');
+}
+
+function compareAvailable(a, b, compare) {
+  if (a == null || b == null) return Number(a == null) - Number(b == null);
+  return compare(a, b);
+}
+
+function compareDate(a, b, ascending = false) {
+  return compareAvailable(a.date || null, b.date || null,
+    (first, second) => ascending ? first.localeCompare(second) : second.localeCompare(first));
+}
+
+function compareRecords(a, b, sort) {
+  if (sort === 'score') return b.score - a.score || compareDate(a, b);
+  if (sort === 'cvss' || sort === 'cvss-asc') {
+    return compareAvailable(a.cvss > 0 ? a.cvss : null, b.cvss > 0 ? b.cvss : null,
+      (first, second) => sort === 'cvss-asc' ? first - second : second - first) || compareDate(a, b);
+  }
+  if (sort === 'platform-asc' || sort === 'platform-desc') {
+    const first = visiblePlatforms(a)[0];
+    const second = visiblePlatforms(b)[0];
+    return compareAvailable(first ? label(first) : null, second ? label(second) : null,
+      (left, right) => (sort === 'platform-asc' ? 1 : -1) * left.localeCompare(right, 'en', { sensitivity: 'base' }))
+      || compareDate(a, b);
+  }
+  return compareDate(a, b, sort === 'date-asc');
+}
+
+function SortHeading({ name, ascending, descending, initial = descending, sort, onSort, disabled, className }) {
+  const direction = sort === ascending ? 'ascending' : sort === descending ? 'descending' : undefined;
+  const next = direction === 'ascending' ? descending : direction === 'descending' ? ascending : initial;
+  const Icon = direction === 'ascending' ? ArrowUp : direction === 'descending' ? ArrowDown : ArrowDownUp;
+  return (
+    <th scope="col" className={className} aria-sort={direction}>
+      <button type="button" className="column-sort" disabled={disabled}
+        aria-label={`Sort by ${name}`} title={`Sort by ${name} (${next === ascending ? 'ascending' : 'descending'})`}
+        onClick={() => onSort(next)}>
+        {name}<Icon size={12} aria-hidden="true" />
+      </button>
+      <span className="column-sort-mobile">{name}</span>
+    </th>
+  );
+}
+
 function pageNumbers(current, total) {
   const nearby = [1, current - 1, current, current + 1, total];
   return [...new Set(nearby)].filter((page) => page >= 1 && page <= total).sort((a, b) => a - b);
@@ -112,7 +167,7 @@ function LoadingRows() {
 }
 
 function Record({ item, expanded, onToggle, detailId }) {
-  const platforms = item.platforms.filter((platform) => platform !== 'general');
+  const platforms = visiblePlatforms(item);
   const tags = [...new Set([...item.risks, ...platforms])].filter((tag) => tag !== 'UNMAPPED');
   return (
     <>
@@ -239,11 +294,8 @@ export default function App() {
     return () => window.removeEventListener('keydown', focusShortcut);
   }, []);
 
-  const results = useMemo(() => items.filter((item) => matches(item, filters)).sort((a, b) => {
-    if (sort === 'score') return b.score - a.score || b.date.localeCompare(a.date);
-    if (sort === 'cvss') return b.cvss - a.cvss || b.date.localeCompare(a.date);
-    return b.date.localeCompare(a.date);
-  }), [items, filters, sort]);
+  const results = useMemo(() => items.filter((item) => matches(item, filters))
+    .sort((a, b) => compareRecords(a, b, sort)), [items, filters, sort]);
   const types = useMemo(() => {
     const totals = counts(items, filters, 'type');
     const choices = [...TYPE_ORDER, ...[...totals.keys()].filter((value) => !TYPE_ORDER.includes(value))];
@@ -258,6 +310,12 @@ export default function App() {
 
   function updateFilters(patch) {
     setFilters((previous) => ({ ...previous, ...patch }));
+    setPage(1);
+    setOpenRecord(null);
+  }
+
+  function updateSort(next) {
+    setSort(next);
     setPage(1);
     setOpenRecord(null);
   }
@@ -334,10 +392,8 @@ export default function App() {
             <span className="sr-only">Sort by</span>
             <ArrowDownUp size={14} aria-hidden="true" />
             <span className="select-shell">
-              <select aria-label="Sort by" value={sort} onChange={(event) => { setSort(event.target.value); setPage(1); setOpenRecord(null); }}>
-                <option value="date">Newest first</option>
-                <option value="cvss">Highest CVSS</option>
-                <option value="score">Highest evidence score</option>
+              <select aria-label="Sort by" value={sort} onChange={(event) => updateSort(event.target.value)}>
+                {SORT_OPTIONS.map(([value, name]) => <option key={value} value={value}>{name}</option>)}
               </select>
               <ChevronDown size={14} aria-hidden="true" />
             </span>
@@ -387,9 +443,12 @@ export default function App() {
                 <thead role="rowgroup">
                   <tr role="row">
                     <th scope="col">Record</th>
-                    <th scope="col">Platform</th>
-                    <th scope="col">Published</th>
-                    <th scope="col" className="cvss-heading">CVSS</th>
+                    <SortHeading name="Platform" ascending="platform-asc" descending="platform-desc" initial="platform-asc"
+                      sort={sort} onSort={updateSort} disabled={loading} />
+                    <SortHeading name="Published" ascending="date-asc" descending="date"
+                      sort={sort} onSort={updateSort} disabled={loading} />
+                    <SortHeading name="CVSS" ascending="cvss-asc" descending="cvss" className="cvss-heading"
+                      sort={sort} onSort={updateSort} disabled={loading} />
                     <th scope="col"><span className="sr-only">Details</span></th>
                   </tr>
                 </thead>
