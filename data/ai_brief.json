@@ -11,17 +11,7 @@
       "published": "2026-11-30",
       "evidence_score": 72,
       "known_exploited": false,
-      "line": "Fast-DDS allows attackers to spoof RTCP BIND locators, causing permanent denial of service for legitimate peers."
-    },
-    {
-      "id": "ghsa:GHSA-vx4x-38rc-27w8",
-      "title": "eProsima/Fast-DDS: RFC2253 subject collision allows an unlisted participant to inherit another identity's DDS permissions",
-      "url": "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-vx4x-38rc-27w8",
-      "item_type": "vuln",
-      "published": "2026-11-30",
-      "evidence_score": 67,
-      "known_exploited": false,
-      "line": "An unlisted participant inherited permissions via a subject collision flaw in eProsima Fast DDS."
+      "line": "eProsima/Fast-DDS RTCP BIND locator spoofing allows attackers to permanently reject legitimate peers by registering channels under arbitrary transport locators."
     },
     {
       "id": "ghsa:GHSA-mj33-2wx4-c32v",
@@ -31,12 +21,23 @@
       "published": "2026-12-04",
       "evidence_score": 66,
       "known_exploited": false,
-      "line": "Empty advertisement globs fail to block all services, allowing unauthorized access to physical robots."
+      "line": "Empty advertisement globs in rosbridge_suite fail to enforce deny-all, allowing Mallory to advertise actions or services under /rosapi/*."
+    },
+    {
+      "id": "nvd:CVE-2026-155258",
+      "title": "CVE-2026-155258: Affected Tapo robot vacuums contain an OS command injection vulnerability in the voice package configuration functionality",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155258",
+      "item_type": "cve",
+      "published": "2026-12-23",
+      "evidence_score": 55,
+      "known_exploited": false,
+      "line": "Improper validation of user-controlled parameters in Tapo robot vacuums can allow authenticated attackers to execute arbitrary OS commands with root privileges."
     }
   ],
   "history": {
     "ghsa:GHSA-58x7-8g6g-mpp8": "2026-12-26",
     "ghsa:GHSA-mj33-2wx4-c32v": "2026-12-26",
-    "ghsa:GHSA-vx4x-38rc-27w8": "2026-12-26"
+    "ghsa:GHSA-vx4x-38rc-27w8": "2026-12-26",
+    "nvd:CVE-2026-155258": "2026-12-26"
   }
 }
