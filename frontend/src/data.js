@@ -35,6 +35,7 @@ export function normalize(r, i) {
     risks: list(r.categories),
     platforms: list(r.segments),
     cvss: num(r.cvss_score),
+    severe: num(r.cvss_score) >= 9,
     score: num(r.evidence_score),
     poc: r.has_poc === true,
     kinetic: r.kinetic_impact === true,

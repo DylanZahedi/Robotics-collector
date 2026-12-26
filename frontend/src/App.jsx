@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { loadItems, label } from './data';
 
 const FACETS = [['risks', 'Risk category'], ['platforms', 'Platform'], ['source', 'Source']];
-const FLAGS = [['exploited', 'Known exploited'], ['poc', 'Has public PoC'], ['kinetic', 'Possible physical impact']];
-const EMPTY = { q: '', type: '', risks: '', platforms: '', source: '', poc: false, kinetic: false, exploited: false };
+const FLAGS = [['severe', 'Critical severity (CVSS 9+)'], ['exploited', 'Known exploited'], ['poc', 'Has public PoC'], ['kinetic', 'Possible physical impact']];
+const EMPTY = { q: '', type: '', risks: '', platforms: '', source: '', severe: false, poc: false, kinetic: false, exploited: false };
 const PAGE = 40;
 
 function matches(item, f, skip) {
@@ -11,7 +11,7 @@ function matches(item, f, skip) {
   if (skip !== 'type' && f.type && item.type !== f.type) return false;
   for (const [key] of FACETS)
     if (skip !== key && f[key] && ![item[key]].flat().includes(f[key])) return false;
-  return FLAGS.every(([key]) => !f[key] || item[key]);
+  return FLAGS.every(([key]) => key === skip || !f[key] || item[key]);
 }
 
 // Options always come from the data, so new backend values appear on their own.
@@ -47,11 +47,25 @@ export default function App() {
   return (
     <div className="page">
       <header>
-        <h1>Robotics threat intelligence</h1>
-        <p>Vulnerabilities, exploits and research on robots and physical AI.</p>
-        <input type="search" aria-label="Search records" placeholder="Search by CVE, vendor or keyword"
-          value={f.q} onChange={(e) => set({ q: e.target.value })} />
+        <div className="wrap">
+          <div>
+            <h1>Robotics threat intelligence</h1>
+            <p>Vulnerabilities, exploits and research on robots and physical AI.</p>
+          </div>
+          <input type="search" aria-label="Search records" placeholder="Search by CVE, vendor or keyword"
+            value={f.q} onChange={(e) => set({ q: e.target.value })} />
+        </div>
       </header>
+
+      <div className="wrap">
+      <section className="overview" aria-label="Priority filters">
+        {FLAGS.filter(([key]) => items.some((i) => i[key])).map(([key, name]) => (
+          <button key={key} aria-pressed={f[key]} onClick={() => set({ [key]: !f[key] })}>
+            <b>{items.filter((i) => i[key] && matches(i, f, key)).length}</b>
+            {name}
+          </button>
+        ))}
+      </section>
 
       <nav aria-label="Record type">
         {[['', items.filter((i) => matches(i, f, 'type')).length], ...types].map(([v, n]) => (
@@ -71,12 +85,6 @@ export default function App() {
               </select>
             </label>
           ))}
-          {FLAGS.filter(([key]) => items.some((i) => i[key])).map(([key, name]) => (
-            <label key={key} className="check">
-              <input type="checkbox" checked={f[key]} onChange={(e) => set({ [key]: e.target.checked })} />
-              {name}
-            </label>
-          ))}
           <button className="plain" onClick={() => set(EMPTY)}>Clear filters</button>
         </aside>
 
@@ -93,22 +101,27 @@ export default function App() {
           {status === 'ready' && !shown.length && <p className="note">No records match. Clear a filter or change the search.</p>}
 
           {shown.slice(0, limit).map((i) => (
-            <article key={i.id} className={i.exploited || i.cvss >= 9 ? 'critical' : i.cvss >= 7 || i.poc ? 'high' : ''}>
-              <h2>{i.url ? <a href={i.url} target="_blank" rel="noreferrer">{i.title}</a> : i.title}</h2>
+            <article key={i.id} className={i.exploited || i.severe ? 'critical' : i.cvss >= 7 || i.poc ? 'high' : ''}>
               <div className="meta">
-                <time>{i.date || 'No date'}</time>
+                <span className="type">{i.type}</span>
                 <span>{i.source}</span>
-                {i.cvss > 0 && <strong>CVSS {i.cvss}</strong>}
-                {FLAGS.filter(([key]) => i[key]).map(([key, name]) => <strong key={key}>{name}</strong>)}
+                <time>{i.date || 'No date'}</time>
+                <span className="score">Evidence score <b>{i.score}</b></span>
               </div>
+              <h2>{i.url ? <a href={i.url} target="_blank" rel="noreferrer">{i.title}</a> : i.title}</h2>
               {i.summary && <p>{i.summary}</p>}
-              <ul>{[...i.risks, ...i.platforms]
-                .filter((v) => v !== 'general' && v !== 'UNMAPPED')
-                .map((v) => <li key={v}>{label(v)}</li>)}</ul>
+              <ul>
+                {i.cvss > 0 && <li className="sev">CVSS {i.cvss.toFixed(1)}</li>}
+                {FLAGS.filter(([key]) => key !== 'severe' && i[key]).map(([key, name]) => <li key={key} className="sev">{name}</li>)}
+                {[...i.risks, ...i.platforms]
+                  .filter((v) => v !== 'general' && v !== 'UNMAPPED')
+                  .map((v) => <li key={v}>{label(v)}</li>)}
+              </ul>
             </article>
           ))}
           {shown.length > limit && <button className="more" onClick={() => setLimit(limit + PAGE)}>Show more records</button>}
         </main>
+      </div>
       </div>
     </div>
   );
