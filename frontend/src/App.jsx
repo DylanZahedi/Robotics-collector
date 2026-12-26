@@ -70,7 +70,7 @@ function Facet({ field, name, items, filters, onChange, compact = false }) {
     <label className={compact ? 'control facet facet-compact' : 'facet'}>
       <span className={compact ? 'sr-only' : undefined}>{name}</span>
       <span className="select-shell">
-        <select value={filters[field]} onChange={(event) => onChange({ [field]: event.target.value })}>
+        <select aria-label={name} value={filters[field]} onChange={(event) => onChange({ [field]: event.target.value })}>
           <option value="">{compact ? name : 'All'}</option>
           {facetOptions(items, filters, field).map(([value, n]) => (
             <option key={value} value={value}>{label(value)} ({n})</option>
@@ -268,7 +268,7 @@ export default function App() {
             <span className="sr-only">Sort by</span>
             <ArrowDownUp size={14} aria-hidden="true" />
             <span className="select-shell">
-              <select value={sort} onChange={(event) => { setSort(event.target.value); setPage(1); setOpenRecord(null); }}>
+              <select aria-label="Sort by" value={sort} onChange={(event) => { setSort(event.target.value); setPage(1); setOpenRecord(null); }}>
                 <option value="date">Newest first</option>
                 <option value="cvss">Highest CVSS</option>
                 <option value="score">Highest evidence score</option>
