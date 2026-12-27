@@ -88,6 +88,28 @@ class Triage(unittest.TestCase):
         x = item(cve_id='CVE-2025-35027', known_exploited=True)
         self.assertFalse(triage.decide(x, answer(impact='denial_of_service')))
 
+    def test_parallel_parts_are_merged_and_nothing_is_lost(self):
+        base = triage.empty()
+        triage.ingest(base, [item(cve_id=f'CVE-{i}', id=f'nvd:CVE-{i}') for i in range(25)])
+        shards = triage.split(base)
+        self.assertEqual((len(shards), sum(map(len, shards))), (3, 25))
+        part = triage.empty()
+        part['queue'] = {k: base['queue'][k] for k in shards[0]}
+        triage.run(part, TODAY, model=lambda t: answer(), fix_of=lambda r, m: '')
+        triage.merge(base, shards[0], part)  # the other two jobs never reported
+        self.assertEqual((len(base['alerts']), len(base['queue'])), (len(shards[0]), 25 - len(shards[0])))
+
+    def test_review_removes_but_keeps_the_record(self):
+        s = triage.empty()
+        triage.ingest(s, [item()])
+        triage.run(s, TODAY, model=lambda t: answer(), fix_of=lambda r, m: '')
+        def down(t):
+            raise OSError('down')
+        triage.review(s, model=down)
+        self.assertIn('CVE-1', s['alerts'])
+        triage.review(s, model=lambda t: {'urgent': False, 'why': 'only a crash'})
+        self.assertEqual((s['alerts'], s['rejected']['CVE-1']['review']), ({}, 'only a crash'))
+
     def test_only_records_with_exploit_evidence_are_queued(self):
         s = state()
         triage.ingest(s, [item(has_poc=False, summary='A bug.'), item(item_type='paper')])

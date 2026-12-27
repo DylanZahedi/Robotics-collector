@@ -17,36 +17,77 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  triage:
+  plan:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 240
-    env:
-      GITHUB_TOKEN: ${{ github.token }}
-      GH_TOKEN: ${{ github.token }}
-      PYTHONUNBUFFERED: '1'   # show each log line at once
+    timeout-minutes: 15
+    outputs:
+      count: ${{ steps.split.outputs.count }}
+      shards: ${{ steps.split.outputs.shards }}
     steps:
       - uses: actions/checkout@v6
         with:
           ref: ${{ github.event.repository.default_branch }}
       - run: python3 -m unittest discover -s ai
-      - name: Add swap (the model needs about 14 GB of the runner's 16)
-        run: |
-          sudo fallocate -l 8G /mnt/model.swap && sudo chmod 600 /mnt/model.swap \
-            && sudo mkswap /mnt/model.swap && sudo swapon /mnt/model.swap || echo "no extra swap"
+      - id: split
+        run: python3 ai/triage.py plan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan
+          path: work/plan.json
 
-      - name: Install and start Ollama
-        env:
-          OLLAMA_MODELS: /home/runner/.ollama/models
-        run: |
-          curl -fsSL https://ollama.com/install.sh | sh
-          sudo systemctl stop ollama || true
-          nohup ollama serve > /tmp/ollama.log 2>&1 &
-          timeout 60 bash -c 'until curl -sf http://127.0.0.1:11434/api/version; do sleep 1; done'
-      - name: Download the model (about 13 GB)
-        run: ollama pull gpt-oss:20b
-      - name: Triage (progress and time left are in this log)
-        run: python3 ai/triage.py
+  judge:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false          # one broken job must not stop the others
+      max-parallel: 20
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'     # show each log line at once
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan
+          path: work
+      - uses: ./.github/actions/ollama
+      - name: Judge this part (progress and time left are in this log)
+        run: python3 ai/triage.py judge ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-${{ matrix.shard }}
+          path: work/part-${{ matrix.shard }}.json
+          if-no-files-found: ignore
+
+  finish:
+    needs: [plan, judge]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '{plan,part-*}'
+          merge-multiple: true
+          path: work
+      - uses: ./.github/actions/ollama
+      - name: Merge the parts and choose the alerts
+        run: python3 ai/triage.py finish
       - name: Commit
         if: always()          # keep what was judged even if the job ran out of time
         run: |
