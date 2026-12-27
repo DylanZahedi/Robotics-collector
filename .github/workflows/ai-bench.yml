@@ -1,0 +1,38 @@
+name: AI model test
+on:
+  workflow_dispatch:
+    inputs:
+      records:
+        description: How many records to judge
+        default: "12"
+permissions:
+  contents: read
+jobs:
+  bench:
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ["qwen3.5:4b", "qwen3.5:9b"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MODEL: ${{ matrix.model }}
+      RECORDS: ${{ inputs.records }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Runner before the model
+        run: nproc; free -h; df -h /
+      - name: Install and pull
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          timeout 60 bash -c 'until curl -sf http://127.0.0.1:11434/api/version; do sleep 1; done'
+          time ollama pull "$MODEL"
+      - name: Judge the sample
+        run: python3 -u ai/bench.py
+      - name: Runner after the model
+        if: always()
+        run: |
+          ollama ps
+          free -h
+          df -h /
+          journalctl -u ollama --no-pager | tail -40

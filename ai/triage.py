@@ -153,17 +153,21 @@ def run(state, confirmed, today, model=ask, fix_of=find_fix, budget=BUDGET):
     order = sorted(state['queue'], reverse=True, key=lambda k: (k in confirmed, bool(state['queue'][k].get('known_exploited')),
                                                               state['queue'][k].get('published') or ''))
     failures = 0
-    for k in order:
+    for i, k in enumerate(order, 1):
         if time.monotonic() > stop or failures >= 5:
             break
         x = state['queue'][k]
+        started = time.monotonic()
+        print(f'[{i}/{len(order)}] judging {k}', flush=True)
         try:
             a = model((x['title'] + '\n' + x['summary'])[:6000])
         except Exception as e:  # stays in the queue for the next run
             print(f'model failed: {k}: {e}')
             failures += 1
             continue
-        if decide(x, a, confirmed):
+        verdict = decide(x, a, confirmed)
+        print(f'    alert={verdict} in {time.monotonic() - started:.0f}s: {a.get("reason", "")}', flush=True)
+        if verdict:
             r = record(x, a, confirmed)
             try:
                 fix = fix_of(r, model)
