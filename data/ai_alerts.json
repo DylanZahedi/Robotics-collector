@@ -1,0 +1,2145 @@
+{
+ "queue": {
+  "CVE-2017-7184": {
+   "id": "rvd:2564",
+   "cve_id": "CVE-2017-7184",
+   "item_type": "vuln",
+   "title": "RVD#2564: The xfrm_replay_verify_len function does not validate certain size data after an XFRM_MSG_NEWAE update, which allows local users to obtain root privileges or cause a DoS",
+   "url": "https://github.com/aliasrobotics/RVD/issues/2564",
+   "published": "2020-06-24",
+   "summary": "```yaml id: 2564 title: 'RVD#2564: The xfrm_replay_verify_len function does not validate certain size data after an XFRM_MSG_NEWAE update, which allows local users to obtain root privileges or cause a DoS' type: vulnerability description: The xfrm_replay_verify_len function in net/xfrm/xfrm_user.c in the Linux kernel through 4.10.6 does not validate certain size data after an XFRM_MSG_NEWAE update, which allows local users to obtain root privileges or cause a denial of service (heap-based out-of-bounds access) by leveraging the CAP_NET_ADMIN capability, as demonstrated during a Pwn2Own competition at CanSecWest 2017 for the Ubuntu 16.10 linux-image-* package 4.8.0.41.52. cwe: CWE-20 cve: CVE-2017-7184 keywords: - MiR100, MiR200, MiR500, MiR250, MiR1000, ER200, ER-Lite, ER-Flex, ER-One, UVD system: MiR100:v2.8.1.1 and before, MiR200, MiR250, MiR500, MiR1000, ER200, ER-Lite, ER-Flex, ER-One, UVD vendor: Mobile Industrial Robots A/S, EasyRobotics, Enabled Robotics, UVD Robots severity: rvss-score: 8.3 rvss-vector: RVSS:1.0/AV:L/AC:L/PR:L/UI:N/Y:T/S:U/C:H/I:H/A:H/H:U/ severity-description: High cvss-score: 7.8 cvss-vector: CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H links: - https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-7184 - https://github.com/aliasrobotics/RVD/issues/2564 flaw: phase: runtime-operation specificity: general issue architectural-location: plataform code application: Linux subsystem: Kernel package: linux-image-generic 4.4.0.62.65 amd64 languages: C d...",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/b1nhack/CVE-2017-7184",
+    "https://github.com/Grish-Pradhan/CVE-2017-7184",
+    "https://github.com/shakyanayann/CVE-2017-7184"
+   ]
+  },
+  "CVE-2023-1495": {
+   "id": "euvd:EUVD-2023-23743",
+   "cve_id": "CVE-2023-1495",
+   "item_type": "cve",
+   "title": "CVE-2023-1495: A vulnerability classified as critical was found in Rebuild up to 3.2.3",
+   "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2023-23743",
+   "published": "2023-03-18",
+   "summary": "A vulnerability classified as critical was found in Rebuild up to 3.2.3. Affected by this vulnerability is the function queryListOfConfig of the file /admin/robot/approval/list. The manipulation of the argument q leads to sql injection. The attack can be launched remotely. The exploit has been disclosed to the public and may be used. The identifier of the patch is c9474f84e5f376dd2ade2078e3039961a9425da7. It is recommended to apply a patch to fix this issue. The identifier VDB-223381 was assigned to this vulnerability.",
+   "cvss_score": 6.3,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+   "has_poc": false,
+   "known_exploited": null,
+   "exploits": null
+  },
+  "CVE-2024-8866": {
+   "id": "euvd:EUVD-2024-49439",
+   "cve_id": "CVE-2024-8866",
+   "item_type": "cve",
+   "title": "CVE-2024-8866: A vulnerability was found in AutoCMS 5.4",
+   "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2024-49439",
+   "published": "2024-09-15",
+   "summary": "A vulnerability was found in AutoCMS 5.4. It has been classified as problematic. This affects an unknown part of the file /admin/robot.php. The manipulation of the argument sidebar leads to cross site scripting. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used.",
+   "cvss_score": 6.9,
+   "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+   "has_poc": false,
+   "known_exploited": null,
+   "exploits": null
+  },
+  "CVE-2012-0904": {
+   "id": "exploit-db:18309",
+   "cve_id": "CVE-2012-0904",
+   "item_type": "exploit",
+   "title": "VideoLAN VLC Media Player 1.1.11 - '.amr' Buffer Overflow Crash (PoC)",
+   "url": "https://www.exploit-db.com/exploits/18309",
+   "published": "2012-01-04",
+   "summary": "",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": null
+  },
+  "24344": {
+   "id": "exploit-db:24344",
+   "cve_id": null,
+   "item_type": "exploit",
+   "title": "U.S. Robotics USR808054 Wireless Access Point - Web Administration Buffer Overflow Crash (PoC)",
+   "url": "https://www.exploit-db.com/exploits/24344",
+   "published": "2004-08-02",
+   "summary": "",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": null
+  },
+  "34018": {
+   "id": "exploit-db:34018",
+   "cve_id": null,
+   "item_type": "exploit",
+   "title": "U.S.Robotics USR5463 0.06 Firmware - 'setup_ddns.exe' HTML Injection",
+   "url": "https://www.exploit-db.com/exploits/34018",
+   "published": "2010-05-20",
+   "summary": "",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": null
+  },
+  "CVE-2014-9348": {
+   "id": "exploit-db:35344",
+   "cve_id": "CVE-2014-9348",
+   "item_type": "exploit",
+   "title": "RobotStats 1.0 - 'robot' Unauthenticated SQL Injection (SQLi)",
+   "url": "https://www.exploit-db.com/exploits/35344",
+   "published": "2014-11-24",
+   "summary": "",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": null
+  },
+  "CVE-2017-9347": {
+   "id": "nvd:CVE-2017-9347",
+   "cve_id": "CVE-2017-9347",
+   "item_type": "cve",
+   "title": "CVE-2017-9347: In Wireshark 2.2.0 to 2.2.6, the ROS dissector could crash with a NULL pointer dereference",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-9347",
+   "published": "2017-06-02",
+   "summary": "In Wireshark 2.2.0 to 2.2.6, the ROS dissector could crash with a NULL pointer dereference. This was addressed in epan/dissectors/asn1/ros/packet-ros-template.c by validating an OID.",
+   "cvss_score": 7.5,
+   "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://www.exploit-db.com/exploits/42124/",
+    "https://www.exploit-db.com/exploits/42124/",
+    "https://www.exploit-db.com/exploits/42124"
+   ]
+  },
+  "CVE-2019-1124": {
+   "id": "exploit-db:47103",
+   "cve_id": "CVE-2019-1124",
+   "item_type": "exploit",
+   "title": "Microsoft DirectWrite/AFDKO - OpenType Font Handling Empty ROS Strings Heap-Based Out-of-Bounds Read/Write Crash (PoC)",
+   "url": "https://www.exploit-db.com/exploits/47103",
+   "published": "2019-07-10",
+   "summary": "",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": null
+  },
+  "CVE-2008-0175": {
+   "id": "rvd:870",
+   "cve_id": "CVE-2008-0175",
+   "item_type": "vuln",
+   "title": "RVD#870: file with an executable extension to the main virtual directory.",
+   "url": "https://github.com/aliasrobotics/RVD/issues/870",
+   "published": "2019-11-27",
+   "summary": "```yaml { \"id\": 870, \"title\": \"RVD#870: file with an executable extension to the main virtual directory.\", \"type\": \"vulnerability\", \"description\": \"Unrestricted file upload vulnerability in GE Fanuc Proficy Real-Time Information Portal 2.6 and earlier allows remote attackers to execute arbitrary code by uploading a file with an executable extension to the main virtual directory.\", \"cwe\": \"None\", \"cve\": \"CVE-2008-0175\", \"keywords\": \"\", \"system\": \"\", \"vendor\": \"Fanuc\", \"severity\": { \"rvss-score\": 0, \"rvss-vector\": \"\", \"severity-description\": \"\", \"cvss-score\": 7.5, \"cvss-vector\": \"CVSS:3.0/AV:N/AC:L/Au:N/C:P/I:P/A:P\" }, \"links\": [ \"https://vulners.com/cve/CVE-2008-0175\", \"https://github.com/aliasrobotics/RVD/issues/870\" ], \"flaw\": { \"phase\": \"unknown\", \"specificity\": \"N/A\", \"architectural-location\": \"N/A\", \"application\": \"N/A\", \"subsystem\": \"N/A\", \"package\": \"N/A\", \"languages\": \"None\", \"date-detected\": \"\", \"detected-by\": \"\", \"detected-by-method\": \"N/A\", \"date-reported\": \"2008-01-29\", \"reported-by\": \"\", \"reported-by-relationship\": \"N/A\", \"issue\": \"https://github.com/aliasrobotics/RVD/issues/870\", \"reproducibility\": \"\", \"trace\": \"\", \"reproduction\": \"\", \"reproduction-image\": \"\" }, \"exploitation\": { \"description\": \"\", \"exploitation-image\": \"\", \"exploitation-vector\": \"\" }, \"mitigation\": { \"description\": \"\", \"pull-request\": \"\", \"date-mitigation\": null } } ```",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://www.exploit-db.com/exploits/6921"
+   ]
+  },
+  "0bc2664593b203": {
+   "id": "gh-repo:0bc2664593b203",
+   "cve_id": null,
+   "item_type": "exploit",
+   "title": "Melasmar-711/Research-Track-assignment_1",
+   "url": "https://github.com/Melasmar-711/Research-Track-assignment_1",
+   "published": "2024-11-12",
+   "summary": "In this repository we exploit some basic ROS tools to manipulate 2-turtles in turtlesim.",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": null
+  },
+  "221463c3cb3814": {
+   "id": "gh-repo:221463c3cb3814",
+   "cve_id": null,
+   "item_type": "exploit",
+   "title": "Mike02096-creator/Robot-Operating-System-project-ROS-",
+   "url": "https://github.com/Mike02096-creator/Robot-Operating-System-project-ROS-",
+   "published": "2020-06-12",
+   "summary": "In this project, you I control a simulated Turtlebot 3 burger1 mobile robot in various environments, so as to make it navigate from one starting position to a goal position depending on the task to solve. The navigation will successively exploit: \u2022 an image obtained from a simulated camera to detect and follow a line, \u2022 a laser scan obtained from a simulated LDS to detected and avoid some obstacles, \u2022 and finally both of them to navigate in some challenging environment where both sensors are required",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": null
+  },
+  "444ef11c9d3232": {
+   "id": "gh-repo:444ef11c9d3232",
+   "cve_id": null,
+   "item_type": "exploit",
+   "title": "CunningLogic/DUMLRacer",
+   "url": "https://github.com/CunningLogic/DUMLRacer",
+   "published": "2018-01-01",
+   "summary": "Root Exploit for DJI Drones and Controllers (up to and including v01.04.0200)",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": null
+  },
+  "a16ca216c02788": {
+   "id": "gh-repo:a16ca216c02788",
+   "cve_id": null,
+   "item_type": "exploit",
+   "title": "mahaloz/DISARM",
+   "url": "https://github.com/mahaloz/DISARM",
+   "published": "2019-04-12",
+   "summary": "A POC Exploit to disarm open-source drones in your area docker mitm px4 sik-radio",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": null
+  },
+  "c45f7b9d44b8fb": {
+   "id": "gh-repo:c45f7b9d44b8fb",
+   "cve_id": null,
+   "item_type": "exploit",
+   "title": "aws-robotics/ROS2-SecTest",
+   "url": "https://github.com/aws-robotics/ROS2-SecTest",
+   "published": "2019-05-17",
+   "summary": "ROS2 package that demonstrates ways to exploit vulnerabilities in ROS systems.",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": null
+  },
+  "cc14e20c0e34ee": {
+   "id": "gh-repo:cc14e20c0e34ee",
+   "cve_id": null,
+   "item_type": "exploit",
+   "title": "moayyad57/dronize-exploit",
+   "url": "https://github.com/moayyad57/dronize-exploit",
+   "published": "2023-01-17",
+   "summary": "MavLink Protocol Drone Exploiting Tool",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": null
+  },
+  "f8f1dab1358ace": {
+   "id": "gh-repo:f8f1dab1358ace",
+   "cve_id": null,
+   "item_type": "exploit",
+   "title": "polling-repo-continua/dronize-exploit",
+   "url": "https://github.com/polling-repo-continua/dronize-exploit",
+   "published": "2022-02-25",
+   "summary": "MavLink Protocol Drone Exploiting Tool",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": null
+  },
+  "CVE-2023-50257": {
+   "id": "ghsa:GHSA-v5r6-8mvh-cp98",
+   "cve_id": "CVE-2023-50257",
+   "item_type": "vuln",
+   "title": "eProsima/Fast-DDS: Disconnect Vulnerability in RTPS Packets Used by SROS2",
+   "url": "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-v5r6-8mvh-cp98",
+   "published": "2024-02-19",
+   "summary": "FastDDS, RMW - FastDDS FastDDS, RMW - FastDDS FastDDS, RMW - FastDDS FastDDS, RMW - FastDDS . # 1. Summary - Even with the application of SROS2, due to the issue where the data (p[UD]) and guid values used to disconnect between nodes are not encrypted, a vulnerability has been discovered where a malicious attacker can forcibly disconnect a Subscriber and can deny a Subscriber attempting to connect. - Afterwards, if the attacker sends the packet for disconnecting, which is data(p[UD]), to the Global Data Space (239.255.0.1:7400) using the said Publisher ID, all the Subscribers (Listeners) connected to the Publisher (Talker) will not receive any data and their connection will be disconnected. Moreover, if this disconnection packet is sent continuously, the Subscribers (Listeners) trying to connect will not be able to do so. # 2. Details - ### **Subscriber Function Analysis** #### 1. ROS2 IRON Source Code Build - colcon build --symlink-install --cmake-args -DBUILD_TESTING:=OFF -DCMAKE_CXX_FLAGS:=-pg -DCMAKE_EXE_LINKER_FLAGS=-pg -DCMAKE_SHARED_LINKER_FLAGS=-pg -DCMAKE_BUILD_TYPE=RelWithDebInfo -DSECURITY=ON #### 2. Uftrace - https://github.com/namhyung/uftrace/pulls - uftrace is a function call graph tracing program for C, C++, Rust, and Python programs. - uftrace record -a ~/ros2_iron/build/demo_nodes_cpp/listener --ros-args --enclave /talker_listener/listener - uftrace replay -N ^std > sub[listener]_fastrtps_attack_replay.txt - I put the related uftrace file on our github. [LIN...",
+   "cvss_score": 9.6,
+   "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/Jminis/CVE-2023-50257"
+   ]
+  },
+  "CVE-2023-39948": {
+   "id": "ghsa:GHSA-x9pj-vrgf-f68f",
+   "cve_id": "CVE-2023-39948",
+   "item_type": "vuln",
+   "title": "eProsima/Fast-DDS: Uncaught fastcdr exception (Unexpected CDR type received) crashing fastdds",
+   "url": "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-x9pj-vrgf-f68f",
+   "published": "2023-08-11",
+   "summary": "Fast-DDS. ### Summary This was reported as #3422. Opening an advisory for CVE assignment as per the request of Miguel. ### Details `BadParamException` thrown by Fast CDR is not caught in Fast DDS, crashing Fast DDS processes. ### PoC 1. Run a subscriber process 2. My endpoint goes through PDP and EDP with the subscriber 3. When writers/readers and topic are matched, my endpoint sends the following DATA submessage to the matched subscriber: ``` submessageId: DATA (0x15) Flags: 0x05, Data present, Endianness bit octetsToNextHeader: 48 0000 0000 0000 0000 = Extra flags: 0x0000 Octets to inline QoS: 16 readerEntityId: 0x00000104 (Application-defined reader (no key): 0x000001) writerEntityId: 0x00000103 (Application-defined writer (no key): 0x000001) [Topic Information (from Discovery)] writerSeqNumber: 1 serializedData encapsulation kind: Unknown (0x00ff) encapsulation options: 0x0000 serializedData: 000000000d0000004d65737361676520697320310000000 ``` Note: encapsulation kind is 0xff (should have been 0x01). Fast DDS crashes: ``` $ ./DDSSecureHelloWorldExample subscriber Starting Waiting for Data, press Enter to stop the DataReader. Subscriber matched. terminate called after throwing an instance of 'eprosima::fastcdr::exception::BadParamException' what(): Unexpected CDR type received in Cdr::read_encapsulation [1] 1931236 abort ./DDSSecureHelloWorldExample subscriber ``` Please refer to the attached tcpdump [fastdds-assert.pcap.zip](https://github.com/eProsima/Fast-DDS/files/1111...",
+   "cvss_score": 7.5,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+   "has_poc": false,
+   "known_exploited": null,
+   "exploits": null
+  },
+  "CVE-2018-18426": {
+   "id": "nvd:CVE-2018-18426",
+   "cve_id": "CVE-2018-18426",
+   "item_type": "cve",
+   "title": "CVE-2018-18426: s-cms 3.0 allows remote attackers to execute arbitrary PHP code by placing this code in a crafted User-agent Disallow value in the robots.ph",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-18426",
+   "published": "2018-10-17",
+   "summary": "s-cms 3.0 allows remote attackers to execute arbitrary PHP code by placing this code in a crafted User-agent Disallow value in the robots.php txt parameter.",
+   "cvss_score": 8.8,
+   "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "http://www.ttk7.cn/post-93.html",
+    "http://www.ttk7.cn/post-93.html"
+   ]
+  },
+  "CVE-2018-6545": {
+   "id": "nvd:CVE-2018-6545",
+   "cve_id": "CVE-2018-6545",
+   "item_type": "cve",
+   "title": "CVE-2018-6545: Ipswitch MoveIt v8.1 is vulnerable to a Stored Cross-Site Scripting (XSS) vulnerability, as demonstrated by human.aspx",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-6545",
+   "published": "2018-02-02",
+   "summary": "Ipswitch MoveIt v8.1 is vulnerable to a Stored Cross-Site Scripting (XSS) vulnerability, as demonstrated by human.aspx. Attackers can leverage this vulnerability to send malicious messages to other users in order to steal session cookies and launch client-side attacks.",
+   "cvss_score": 6.1,
+   "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://crowdshield.com/blog.php?name=ipswitch-moveit-stored-xss",
+    "https://crowdshield.com/blog.php?name=ipswitch-moveit-stored-xss"
+   ]
+  },
+  "CVE-2019-13445": {
+   "id": "nvd:CVE-2019-13445",
+   "cve_id": "CVE-2019-13445",
+   "item_type": "cve",
+   "title": "CVE-2019-13445: An issue was discovered in the ROS communications-related packages (aka ros_comm or ros-melodic-ros-comm) through 1.14.3",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-13445",
+   "published": "2019-12-30",
+   "summary": "An issue was discovered in the ROS communications-related packages (aka ros_comm or ros-melodic-ros-comm) through 1.14.3. parseOptions() in tools/rosbag/src/record.cpp has an integer overflow when a crafted split option can be entered on the command line.",
+   "cvss_score": 9.8,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/ros/ros_comm/blob/melodic-devel/tools/rosbag/src/record.cpp#L129",
+    "https://github.com/ros/ros_comm/issues/1738",
+    "https://github.com/ros/ros_comm/blob/melodic-devel/tools/rosbag/src/record.cpp#L129",
+    "https://github.com/ros/ros_comm/issues/1738"
+   ]
+  },
+  "CVE-2019-13584": {
+   "id": "nvd:CVE-2019-13584",
+   "cve_id": "CVE-2019-13584",
+   "item_type": "cve",
+   "title": "CVE-2019-13584: The remote admin webserver on FANUC Robotics Virtual Robot Controller 8.23 allows Directory Traversal via a forged HTTP request.",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-13584",
+   "published": "2019-07-17",
+   "summary": "The remote admin webserver on FANUC Robotics Virtual Robot Controller 8.23 allows Directory Traversal via a forged HTTP request.",
+   "cvss_score": 5.3,
+   "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "http://packetstormsecurity.com/files/153672/FANUC-Robotics-Virtual-Robot-Controller-8.23-Path-Traversal.html",
+    "https://seclists.org/bugtraq/2019/Jul/23",
+    "http://packetstormsecurity.com/files/153672/FANUC-Robotics-Virtual-Robot-Controller-8.23-Path-Traversal.html",
+    "https://seclists.org/bugtraq/2019/Jul/23"
+   ]
+  },
+  "CVE-2019-13585": {
+   "id": "nvd:CVE-2019-13585",
+   "cve_id": "CVE-2019-13585",
+   "item_type": "cve",
+   "title": "CVE-2019-13585: The remote admin webserver on FANUC Robotics Virtual Robot Controller 8.23 has a Buffer Overflow via a forged HTTP request.",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-13585",
+   "published": "2019-07-17",
+   "summary": "The remote admin webserver on FANUC Robotics Virtual Robot Controller 8.23 has a Buffer Overflow via a forged HTTP request.",
+   "cvss_score": 9.8,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "http://packetstormsecurity.com/files/153671/FANUC-Robotics-Virtual-Robot-Controller-8.23-Buffer-Overflow.html",
+    "https://seclists.org/bugtraq/2019/Jul/24",
+    "https://www.syss.de/fileadmin/dokumente/Publikationen/Advisories/SYSS-2019-024.txt",
+    "http://packetstormsecurity.com/files/153671/FANUC-Robotics-Virtual-Robot-Controller-8.23-Buffer-Overflow.html",
+    "https://seclists.org/bugtraq/2019/Jul/24",
+    "https://www.syss.de/fileadmin/dokumente/Publikationen/Advisories/SYSS-2019-024.txt"
+   ]
+  },
+  "CVE-2019-19625": {
+   "id": "nvd:CVE-2019-19625",
+   "cve_id": "CVE-2019-19625",
+   "item_type": "cve",
+   "title": "CVE-2019-19625: SROS 2 0.8.1 (which provides the tools that generate and distribute keys for Robot Operating System 2 and uses the underlying security plugi",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-19625",
+   "published": "2019-12-06",
+   "summary": "SROS 2 0.8.1 (which provides the tools that generate and distribute keys for Robot Operating System 2 and uses the underlying security plugins of DDS from ROS 2) leaks node information due to a leaky default configuration as indicated in the policy/defaults/dds/governance.xml document.",
+   "cvss_score": 5.3,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/aliasrobotics/RVD/issues/922",
+    "https://github.com/aliasrobotics/RVD/issues/922"
+   ]
+  },
+  "CVE-2019-19627": {
+   "id": "nvd:CVE-2019-19627",
+   "cve_id": "CVE-2019-19627",
+   "item_type": "cve",
+   "title": "CVE-2019-19627: SROS 2 0.8.1 (after CVE-2019-19625 is mitigated) leaks ROS 2 node-related information regardless of the rtps_protection_kind configuration",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-19627",
+   "published": "2019-12-06",
+   "summary": "SROS 2 0.8.1 (after CVE-2019-19625 is mitigated) leaks ROS 2 node-related information regardless of the rtps_protection_kind configuration. (SROS2 provides the tools to generate and distribute keys for Robot Operating System 2 and uses the underlying security plugins of DDS from ROS 2.)",
+   "cvss_score": 5.3,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/aliasrobotics/RVD/issues/922",
+    "https://github.com/aliasrobotics/RVD/issues/922"
+   ]
+  },
+  "CVE-2020-10267": {
+   "id": "nvd:CVE-2020-10267",
+   "cve_id": "CVE-2020-10267",
+   "item_type": "cve",
+   "title": "CVE-2020-10267: Universal Robots control box CB 3.1 across firmware versions (tested on 1.12.1, 1.12, 1.11 and 1.10) does not encrypt or protect in any way",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-10267",
+   "published": "2020-04-06",
+   "summary": "Universal Robots control box CB 3.1 across firmware versions (tested on 1.12.1, 1.12, 1.11 and 1.10) does not encrypt or protect in any way the intellectual property artifacts installed from the UR+ platform of hardware and software components (URCaps). These files (*.urcaps) are stored under '/root/.urcaps' as plain zip files containing all the logic to add functionality to the UR3, UR5 and UR10 robots. This flaw allows attackers with access to the robot or the robot network (while in combination with other flaws) to retrieve and easily exfiltrate all installed intellectual property.",
+   "cvss_score": 7.5,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/aliasrobotics/RVD/issues/1489",
+    "https://github.com/aliasrobotics/RVD/issues/1489"
+   ]
+  },
+  "CVE-2020-10270": {
+   "id": "nvd:CVE-2020-10270",
+   "cve_id": "CVE-2020-10270",
+   "item_type": "cve",
+   "title": "CVE-2020-10270: Out of the wired and wireless interfaces within MiR100, MiR200 and other vehicles from the MiR fleet, it's possible to access the Control Da",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-10270",
+   "published": "2020-06-24",
+   "summary": "Out of the wired and wireless interfaces within MiR100, MiR200 and other vehicles from the MiR fleet, it's possible to access the Control Dashboard on a hardcoded IP address. Credentials to such wireless interface default to well known and widely spread users (omitted) and passwords (omitted). This information is also available in past User Guides and manuals which the vendor distributed. This flaw allows cyber attackers to take control of the robot remotely and make use of the default user interfaces MiR has created, lowering the complexity of attacks and making them available to entry-level attackers. More elaborated attacks can also be established by clearing authentication and sending network requests directly. We have confirmed this flaw in MiR100 and MiR200 but according to the vendor, it might also apply to MiR250, MiR500 and MiR1000.",
+   "cvss_score": 9.8,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/aliasrobotics/RVD/issues/2557",
+    "https://github.com/aliasrobotics/RVD/issues/2557"
+   ]
+  },
+  "CVE-2020-10271": {
+   "id": "nvd:CVE-2020-10271",
+   "cve_id": "CVE-2020-10271",
+   "item_type": "cve",
+   "title": "CVE-2020-10271: MiR100, MiR200 and other MiR robots use the Robot Operating System (ROS) default packages exposing the computational graph to all network in",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-10271",
+   "published": "2020-06-24",
+   "summary": "MiR100, MiR200 and other MiR robots use the Robot Operating System (ROS) default packages exposing the computational graph to all network interfaces, wireless and wired. This is the result of a bad set up and can be mitigated by appropriately configuring ROS and/or applying custom patches as appropriate. Currently, the ROS computational graph can be accessed fully from the wired exposed ports. In combination with other flaws such as CVE-2020-10269, the computation graph can also be fetched and interacted from wireless networks. This allows a malicious operator to take control of the ROS logic and correspondingly, the complete robot given that MiR's operations are centered around the framework (ROS).",
+   "cvss_score": 9.8,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/aliasrobotics/RVD/issues/2555",
+    "https://github.com/aliasrobotics/RVD/issues/2555"
+   ]
+  },
+  "CVE-2020-10272": {
+   "id": "nvd:CVE-2020-10272",
+   "cve_id": "CVE-2020-10272",
+   "item_type": "cve",
+   "title": "CVE-2020-10272: MiR100, MiR200 and other MiR robots use the Robot Operating System (ROS) default packages exposing the computational graph without any sort",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-10272",
+   "published": "2020-06-24",
+   "summary": "MiR100, MiR200 and other MiR robots use the Robot Operating System (ROS) default packages exposing the computational graph without any sort of authentication. This allows attackers with access to the internal wireless and wired networks to take control of the robot seamlessly. In combination with CVE-2020-10269 and CVE-2020-10271, this flaw allows malicious actors to command the robot at desire.",
+   "cvss_score": 9.8,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/aliasrobotics/RVD/issues/2554",
+    "https://github.com/aliasrobotics/RVD/issues/2554"
+   ]
+  },
+  "CVE-2020-10283": {
+   "id": "nvd:CVE-2020-10283",
+   "cve_id": "CVE-2020-10283",
+   "item_type": "cve",
+   "title": "CVE-2020-10283: The Micro Air Vehicle Link (MAVLink) protocol presents authentication mechanisms on its version 2.0 however according to its documentation,",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-10283",
+   "published": "2020-08-20",
+   "summary": "The Micro Air Vehicle Link (MAVLink) protocol presents authentication mechanisms on its version 2.0 however according to its documentation, in order to maintain backwards compatibility, GCS and autopilot negotiate the version via the AUTOPILOT_VERSION message. Since this negotiation depends on the answer, an attacker may craft packages in a way that hints the autopilot to adopt version 1.0 of MAVLink for the communication. Given the lack of authentication capabilities in such version of MAVLink (refer to CVE-2020-10282), attackers may use this method to bypass authentication capabilities and interact with the autopilot directly.",
+   "cvss_score": 9.8,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/aliasrobotics/RVD/issues/3316",
+    "https://github.com/aliasrobotics/RVD/issues/3316"
+   ]
+  },
+  "CVE-2020-10290": {
+   "id": "nvd:CVE-2020-10290",
+   "cve_id": "CVE-2020-10290",
+   "item_type": "cve",
+   "title": "CVE-2020-10290: Universal Robots controller execute URCaps (zip files containing Java-powered applications) without any permission restrictions and a wide A",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-10290",
+   "published": "2020-08-21",
+   "summary": "Universal Robots controller execute URCaps (zip files containing Java-powered applications) without any permission restrictions and a wide API that presents many primitives that can compromise the overall robot operations as demonstrated in our video. In our PoC we demonstrate how a malicious actor could 'cook' a custom URCap that when deployed by the user (intendedly or unintendedly) compromises the system",
+   "cvss_score": 6.8,
+   "cvss_vector": "CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "has_poc": false,
+   "known_exploited": null,
+   "exploits": null
+  },
+  "CVE-2020-16170": {
+   "id": "nvd:CVE-2020-16170",
+   "cve_id": "CVE-2020-16170",
+   "item_type": "cve",
+   "title": "CVE-2020-16170: Use of Hard-coded Credentials in temi Robox OS prior to 120, temi Android app up to 1.3.7931 allows remote attackers to listen in on any ong",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-16170",
+   "published": "2020-08-11",
+   "summary": "Use of Hard-coded Credentials in temi Robox OS prior to 120, temi Android app up to 1.3.7931 allows remote attackers to listen in on any ongoing calls between temi robots and their users if they can brute-force/guess a six-digit value via unspecified vectors.",
+   "cvss_score": 7.5,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/call-an-exorcist-my-robots-possessed/",
+    "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/call-an-exorcist-my-robots-possessed/"
+   ]
+  },
+  "CVE-2021-34125": {
+   "id": "nvd:CVE-2021-34125",
+   "cve_id": "CVE-2021-34125",
+   "item_type": "cve",
+   "title": "CVE-2021-34125: An issue discovered in Yuneec Mantis Q and PX4-Autopilot v 1.11.3 and below allow attacker to gain access to sensitive information via vario",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-34125",
+   "published": "2023-03-09",
+   "summary": "An issue discovered in Yuneec Mantis Q and PX4-Autopilot v 1.11.3 and below allow attacker to gain access to sensitive information via various nuttx commands.",
+   "cvss_score": 7.5,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://gist.github.com/swkim101/f473b9a60e6d4635268402a2cd2025ac",
+    "https://github.com/PX4/PX4-Autopilot/issues/17062",
+    "https://gist.github.com/swkim101/f473b9a60e6d4635268402a2cd2025ac",
+    "https://github.com/PX4/PX4-Autopilot/issues/17062"
+   ]
+  },
+  "CVE-2021-4305": {
+   "id": "nvd:CVE-2021-4305",
+   "cve_id": "CVE-2021-4305",
+   "item_type": "cve",
+   "title": "CVE-2021-4305: A vulnerability was found in Woorank robots-txt-guard",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-4305",
+   "published": "2023-01-05",
+   "summary": "A vulnerability was found in Woorank robots-txt-guard. It has been rated as problematic. Affected by this issue is the function makePathPattern of the file lib/patterns.js. The manipulation of the argument pattern leads to inefficient regular expression complexity. The exploit has been disclosed to the public and may be used. The name of the patch is c03827cd2f9933619c23894ce7c98401ea824020. It is recommended to apply a patch to fix this issue. The identifier of this vulnerability is VDB-217448.",
+   "cvss_score": 3.5,
+   "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
+   "has_poc": false,
+   "known_exploited": null,
+   "exploits": null
+  },
+  "CVE-2021-46896": {
+   "id": "nvd:CVE-2021-46896",
+   "cve_id": "CVE-2021-46896",
+   "item_type": "cve",
+   "title": "CVE-2021-46896: Buffer Overflow vulnerability in PX4-Autopilot allows attackers to cause a denial of service via handler function handling msgid 332.",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-46896",
+   "published": "2023-07-06",
+   "summary": "Buffer Overflow vulnerability in PX4-Autopilot allows attackers to cause a denial of service via handler function handling msgid 332.",
+   "cvss_score": 7.5,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/PX4/PX4-Autopilot/issues/18369",
+    "https://github.com/PX4/PX4-Autopilot/issues/18369"
+   ]
+  },
+  "CVE-2021-47090": {
+   "id": "nvd:CVE-2021-47090",
+   "cve_id": "CVE-2021-47090",
+   "item_type": "cve",
+   "title": "CVE-2021-47090: In the Linux kernel, the following vulnerability has been resolved: mm/hwpoison: clear MF_COUNT_INCREASED before retrying get_any_page() H",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-47090",
+   "published": "2024-03-04",
+   "summary": "In the Linux kernel, the following vulnerability has been resolved: mm/hwpoison: clear MF_COUNT_INCREASED before retrying get_any_page() Hulk Robot reported a panic in put_page_testzero() when testing madvise() with MADV_SOFT_OFFLINE. The BUG() is triggered when retrying get_any_page(). This is because we keep MF_COUNT_INCREASED flag in second try but the refcnt is not increased. page dumped because: VM_BUG_ON_PAGE(page_ref_count(page) == 0) ------------[ cut here ]------------ kernel BUG at include/linux/mm.h:737! invalid opcode: 0000 [#1] PREEMPT SMP CPU: 5 PID: 2135 Comm: sshd Tainted: G B 5.16.0-rc6-dirty #373 Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.13.0-1ubuntu1.1 04/01/2014 RIP: release_pages+0x53f/0x840 Call Trace: free_pages_and_swap_cache+0x64/0x80 tlb_flush_mmu+0x6f/0x220 unmap_page_range+0xe6c/0x12c0 unmap_single_vma+0x90/0x170 unmap_vmas+0xc4/0x180 exit_mmap+0xde/0x3a0 mmput+0xa3/0x250 do_exit+0x564/0x1470 do_group_exit+0x3b/0x100 __do_sys_exit_group+0x13/0x20 __x64_sys_exit_group+0x16/0x20 do_syscall_64+0x34/0x80 entry_SYSCALL_64_after_hwframe+0x44/0xae Modules linked in: ---[ end trace e99579b570fe0649 ]--- RIP: 0010:release_pages+0x53f/0x840",
+   "cvss_score": 5.5,
+   "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://git.kernel.org/stable/c/1f207076740101fed87074a6bc924dbe806f08a5",
+    "https://git.kernel.org/stable/c/2a57d83c78f889bf3f54eede908d0643c40d5418",
+    "https://git.kernel.org/stable/c/c691e7575eff76e563b0199c23ec46bd454f43e3",
+    "https://git.kernel.org/stable/c/1f207076740101fed87074a6bc924dbe806f08a5",
+    "https://git.kernel.org/stable/c/2a57d83c78f889bf3f54eede908d0643c40d5418",
+    "https://git.kernel.org/stable/c/c691e7575eff76e563b0199c23ec46bd454f43e3"
+   ]
+  },
+  "CVE-2022-28711": {
+   "id": "nvd:CVE-2022-28711",
+   "cve_id": "CVE-2022-28711",
+   "item_type": "cve",
+   "title": "CVE-2022-28711: A memory corruption vulnerability exists in the cgi.c unescape functionality of ArduPilot APWeb master branch 50b6b7ac - master branch 46177",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-28711",
+   "published": "2022-04-14",
+   "summary": "A memory corruption vulnerability exists in the cgi.c unescape functionality of ArduPilot APWeb master branch 50b6b7ac - master branch 46177cb9. A specially-crafted HTTP request can lead to memory corruption. An attacker can send a network request to trigger this vulnerability.",
+   "cvss_score": 9.8,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://talosintelligence.com/vulnerability_reports/TALOS-2022-1512",
+    "https://www.talosintelligence.com/vulnerability_reports/TALOS-2022-1512",
+    "https://talosintelligence.com/vulnerability_reports/TALOS-2022-1512",
+    "https://www.talosintelligence.com/vulnerability_reports/TALOS-2022-1512"
+   ]
+  },
+  "CVE-2022-40918": {
+   "id": "nvd:CVE-2022-40918",
+   "cve_id": "CVE-2022-40918",
+   "item_type": "cve",
+   "title": "CVE-2022-40918: Buffer overflow in firmware lewei_cam binary version 2.0.10 in Force 1 Discovery Wifi U818A HD+ FPV Drone allows attacker to gain remote cod",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-40918",
+   "published": "2022-12-06",
+   "summary": "Buffer overflow in firmware lewei_cam binary version 2.0.10 in Force 1 Discovery Wifi U818A HD+ FPV Drone allows attacker to gain remote code execution as root user via a specially crafted UDP packet. Please update the Reference section to these links > http://thiscomputer.com/ > https://www.bostoncyber.org/ > https://medium.com/@meekworth/exploiting-the-lw9621-drone-camera-module-773f00081368",
+   "cvss_score": 9.8,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://1af95112-6fd8-4c8f-8bd6-c47f8ef7b77a.filesusr.com/ugd/c1f861_51eb0d33d5764efc93e9d5f19c306950.pdf",
+    "https://1af95112-6fd8-4c8f-8bd6-c47f8ef7b77a.filesusr.com/ugd/c1f861_51eb0d33d5764efc93e9d5f19c306950.pdf"
+   ]
+  },
+  "CVE-2022-48198": {
+   "id": "nvd:CVE-2022-48198",
+   "cve_id": "CVE-2022-48198",
+   "item_type": "cve",
+   "title": "CVE-2022-48198: The ntpd_driver component before 1.3.0 and 2.x before 2.2.0 for Robot Operating System (ROS) allows attackers, who control the source code o",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-48198",
+   "published": "2023-01-01",
+   "summary": "The ntpd_driver component before 1.3.0 and 2.x before 2.2.0 for Robot Operating System (ROS) allows attackers, who control the source code of a different node in the same ROS application, to change a robot's behavior. This occurs because a topic name depends on the attacker-controlled time_ref_topic parameter.",
+   "cvss_score": 9.8,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/vooon/ntpd_driver/issues/9",
+    "https://github.com/vooon/ntpd_driver/issues/9"
+   ]
+  },
+  "CVE-2022-48217": {
+   "id": "nvd:CVE-2022-48217",
+   "cve_id": "CVE-2022-48217",
+   "item_type": "cve",
+   "title": "CVE-2022-48217: The tf_remapper_node component 1.1.1 for Robot Operating System (ROS) allows attackers, who control the source code of a different node in t",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-48217",
+   "published": "2023-01-04",
+   "summary": "The tf_remapper_node component 1.1.1 for Robot Operating System (ROS) allows attackers, who control the source code of a different node in the same ROS application, to change a robot's behavior. This occurs because a topic name depends on the attacker-controlled old_tf_topic_name and/or new_tf_topic_name parameter. NOTE: the vendor's position is \"it is the responsibility of the programmer to make sure that only known and required parameters are set and unexpected parameters are not.\"",
+   "cvss_score": 8.1,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/tradr-project/tf_remapper_cpp/issues/1",
+    "https://github.com/tradr-project/tf_remapper_cpp/issues/1"
+   ]
+  },
+  "CVE-2022-48326": {
+   "id": "nvd:CVE-2022-48326",
+   "cve_id": "CVE-2022-48326",
+   "item_type": "cve",
+   "title": "CVE-2022-48326: Multiple Cross Site Scripting (XSS) vulnerabilities in Mapos 4.39.0 allow attackers to execute arbitrary code",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-48326",
+   "published": "2023-02-16",
+   "summary": "Multiple Cross Site Scripting (XSS) vulnerabilities in Mapos 4.39.0 allow attackers to execute arbitrary code. Affects the following parameters: (1) nome, (2) aCliente, (3) eCliente, (4) dCliente, (5) vCliente, (6) aProduto, (7) eProduto, (8) dProduto, (9) vProduto, (10) aServico, (11) eServico, (12) dServico, (13) vServico, (14) aOs, (15) eOs, (16) dOs, (17) vOs, (18) aVenda, (19) eVenda, (20) dVenda, (21) vVenda, (22) aGarantia, (23) eGarantia, (24) dGarantia, (25) vGarantia, (26) aArquivo, (27) eArquivo, (28) dArquivo, (29) vArquivo, (30) aPagamento, (31) ePagamento, (32) dPagamento, (33) vPagamento, (34) aLancamento, (35) eLancamento, (36) dLancamento, (37) vLancamento, (38) cUsuario, (39) cEmitente, (40) cPermissao, (41) cBackup, (42) cAuditoria, (43) cEmail, (44) cSistema, (45) rCliente, (46) rProduto, (47) rServico, (48) rOs, (49) rVenda, (50) rFinanceiro, (51) aCobranca, (52) eCobranca, (53) dCobranca, (54) vCobranca, (55) situacao, (56) idPermissao, (57) id in file application/controllers/Permissoes.php; (58) precoCompra, (59) precoVenda, (60) descricao, (61) unidade, (62) estoque, (63) estoqueMinimo, (64) idProdutos, (65) id, (66) estoqueAtual in file application/controllers/Produtos.php.",
+   "cvss_score": 6.1,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://gist.github.com/enferas/7c7f0a3c6cb30939d9039043c0b86ea8",
+    "https://github.com/RamonSilva20/mapos/issues/2010",
+    "https://gist.github.com/enferas/7c7f0a3c6cb30939d9039043c0b86ea8",
+    "https://github.com/RamonSilva20/mapos/issues/2010"
+   ]
+  },
+  "CVE-2023-42459": {
+   "id": "nvd:CVE-2023-42459",
+   "cve_id": "CVE-2023-42459",
+   "item_type": "cve",
+   "title": "CVE-2023-42459: Fast DDS is a C++ implementation of the DDS (Data Distribution Service) standard of the OMG (Object Management Group)",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-42459",
+   "published": "2023-10-16",
+   "summary": "Fast DDS is a C++ implementation of the DDS (Data Distribution Service) standard of the OMG (Object Management Group). In affected versions specific DATA submessages can be sent to a discovery locator which may trigger a free error. This can remotely crash any Fast-DDS process. The call to free() could potentially leave the pointer in the attackers control which could lead to a double free. This issue has been addressed in versions 2.12.0, 2.11.3, 2.10.3, and 2.6.7. Users are advised to upgrade. There are no known workarounds for this vulnerability.",
+   "cvss_score": 8.6,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/eProsima/Fast-DDS/issues/3207",
+    "https://github.com/eProsima/Fast-DDS/issues/3207"
+   ]
+  },
+  "CVE-2023-46256": {
+   "id": "nvd:CVE-2023-46256",
+   "cve_id": "CVE-2023-46256",
+   "item_type": "cve",
+   "title": "CVE-2023-46256: PX4-Autopilot provides PX4 flight control solution for drones",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-46256",
+   "published": "2023-10-31",
+   "summary": "PX4-Autopilot provides PX4 flight control solution for drones. In versions 1.14.0-rc1 and prior, PX4-Autopilot has a heap buffer overflow vulnerability in the parser function due to the absence of `parserbuf_index` value checking. A malfunction of the sensor device can cause a heap buffer overflow with leading unexpected drone behavior. Malicious applications can exploit the vulnerability even if device sensor malfunction does not occur. Up to the maximum value of an `unsigned int`, bytes sized data can be written to the heap memory area. As of time of publication, no fixed version is available.",
+   "cvss_score": 4.4,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:C/C:L/I:N/A:L",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/PX4/PX4-Autopilot/security/advisories/GHSA-5hvv-q2r5-rppw",
+    "https://github.com/PX4/PX4-Autopilot/security/advisories/GHSA-5hvv-q2r5-rppw"
+   ]
+  },
+  "CVE-2023-47625": {
+   "id": "nvd:CVE-2023-47625",
+   "cve_id": "CVE-2023-47625",
+   "item_type": "cve",
+   "title": "CVE-2023-47625: PX4 autopilot is a flight control solution for drones",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-47625",
+   "published": "2023-11-13",
+   "summary": "PX4 autopilot is a flight control solution for drones. In affected versions a global buffer overflow vulnerability exists in the CrsfParser_TryParseCrsfPacket function in /src/drivers/rc/crsf_rc/CrsfParser.cpp:298 due to the invalid size check. A malicious user may create an RC packet remotely and that packet goes into the device where the _rcs_buf reads. The global buffer overflow vulnerability will be triggered and the drone can behave unexpectedly. This issue has been addressed in version 1.14.0. Users are advised to upgrade. There are no known workarounds for this vulnerability.",
+   "cvss_score": 2.9,
+   "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/PX4/PX4-Autopilot/security/advisories/GHSA-qpw7-65ww-wj82",
+    "https://github.com/PX4/PX4-Autopilot/security/advisories/GHSA-qpw7-65ww-wj82"
+   ]
+  },
+  "CVE-2023-50121": {
+   "id": "nvd:CVE-2023-50121",
+   "cve_id": "CVE-2023-50121",
+   "item_type": "cve",
+   "title": "CVE-2023-50121: Autel EVO NANO drone flight control firmware version 1.6.5 is vulnerable to denial of service (DoS).",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-50121",
+   "published": "2024-01-06",
+   "summary": "Autel EVO NANO drone flight control firmware version 1.6.5 is vulnerable to denial of service (DoS).",
+   "cvss_score": 5.7,
+   "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/Drone-Lab/Reports-of-AUTEL-drones-losing-control-at-the-edge-of-the-no-fly-zone/tree/main",
+    "https://github.com/Drone-Lab/Reports-of-AUTEL-drones-losing-control-at-the-edge-of-the-no-fly-zone/tree/main"
+   ]
+  },
+  "CVE-2024-22519": {
+   "id": "nvd:CVE-2024-22519",
+   "cve_id": "CVE-2024-22519",
+   "item_type": "cve",
+   "title": "CVE-2024-22519: An issue discovered in OpenDroneID OSM 3.5.1 allows attackers to impersonate other drones via transmission of crafted data packets.",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-22519",
+   "published": "2024-02-06",
+   "summary": "An issue discovered in OpenDroneID OSM 3.5.1 allows attackers to impersonate other drones via transmission of crafted data packets.",
+   "cvss_score": 8.2,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:L",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/Drone-Lab/opendroneid-vulnerability",
+    "https://github.com/Drone-Lab/opendroneid-vulnerability"
+   ]
+  },
+  "CVE-2024-22520": {
+   "id": "nvd:CVE-2024-22520",
+   "cve_id": "CVE-2024-22520",
+   "item_type": "cve",
+   "title": "CVE-2024-22520: An issue discovered in Dronetag Drone Scanner 1.5.2 allows attackers to impersonate other drones via transmission of crafted data packets.",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-22520",
+   "published": "2024-02-06",
+   "summary": "An issue discovered in Dronetag Drone Scanner 1.5.2 allows attackers to impersonate other drones via transmission of crafted data packets.",
+   "cvss_score": 8.2,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:L",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/Drone-Lab/Dronetag-vulnerability",
+    "https://github.com/Drone-Lab/Dronetag-vulnerability"
+   ]
+  },
+  "CVE-2024-24254": {
+   "id": "nvd:CVE-2024-24254",
+   "cve_id": "CVE-2024-24254",
+   "item_type": "cve",
+   "title": "CVE-2024-24254: PX4 Autopilot 1.14 and earlier, due to the lack of synchronization mechanism for loading geofence data, has a Race Condition vulnerability i",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-24254",
+   "published": "2024-02-06",
+   "summary": "PX4 Autopilot 1.14 and earlier, due to the lack of synchronization mechanism for loading geofence data, has a Race Condition vulnerability in the geofence.cpp and mission_feasibility_checker.cpp. This will result in the drone uploading overlapping geofences and mission routes.",
+   "cvss_score": 4.2,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:L",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/Drone-Lab/PX4-Autopilot/blob/report-can-not-pause-vulnerability/Multi-Threaded%20Race%20Condition%20bug%20found%20in%20PX4%20cause%20drone%20can%20not%20PAUSE.md",
+    "https://github.com/Drone-Lab/PX4-Autopilot/blob/report-can-not-pause-vulnerability/Multi-Threaded%20Race%20Condition%20bug%20found%20in%20PX4%20cause%20drone%20can%20not%20PAUSE.md"
+   ]
+  },
+  "CVE-2024-24255": {
+   "id": "nvd:CVE-2024-24255",
+   "cve_id": "CVE-2024-24255",
+   "item_type": "cve",
+   "title": "CVE-2024-24255: A Race Condition discovered in geofence.cpp and mission_feasibility_checker.cpp in PX4 Autopilot 1.14 and earlier allows attackers to send d",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-24255",
+   "published": "2024-02-06",
+   "summary": "A Race Condition discovered in geofence.cpp and mission_feasibility_checker.cpp in PX4 Autopilot 1.14 and earlier allows attackers to send drones on unintended missions.",
+   "cvss_score": 4.2,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:L",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/Drone-Lab/PX4-Autopilot/blob/report-the-faliure-of-precheck/report-the-faliure-of-precheck.md",
+    "https://github.com/Drone-Lab/PX4-Autopilot/blob/report-the-faliure-of-precheck/report-the-faliure-of-precheck.md"
+   ]
+  },
+  "CVE-2024-25196": {
+   "id": "nvd:CVE-2024-25196",
+   "cve_id": "CVE-2024-25196",
+   "item_type": "cve",
+   "title": "CVE-2024-25196: Open Robotics Robotic Operating Sytstem 2 (ROS2) and Nav2 humble versions were discovered to contain a buffer overflow via the nav2_controll",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-25196",
+   "published": "2024-02-20",
+   "summary": "Open Robotics Robotic Operating Sytstem 2 (ROS2) and Nav2 humble versions were discovered to contain a buffer overflow via the nav2_controller process. This vulnerability is triggerd via sending a crafted .yaml file.",
+   "cvss_score": 3.3,
+   "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/ros-planning/navigation2/issues/4005",
+    "https://github.com/ros-planning/navigation2/pull/4017",
+    "https://robotics.stackexchange.com/questions/106008/ros2nav2user-misconfiguration-of-parameters-may-cause-instantaneous-crashs",
+    "https://github.com/ros-planning/navigation2/issues/4005",
+    "https://github.com/ros-planning/navigation2/pull/4017",
+    "https://robotics.stackexchange.com/questions/106008/ros2nav2user-misconfiguration-of-parameters-may-cause-instantaneous-crashs"
+   ]
+  },
+  "CVE-2024-25197": {
+   "id": "nvd:CVE-2024-25197",
+   "cve_id": "CVE-2024-25197",
+   "item_type": "cve",
+   "title": "CVE-2024-25197: Open Robotics Robotic Operating Sytstem 2 (ROS2) and Nav2 humble versions were discovered to contain a NULL pointer dereference via the isCu",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-25197",
+   "published": "2024-02-20",
+   "summary": "Open Robotics Robotic Operating Sytstem 2 (ROS2) and Nav2 humble versions were discovered to contain a NULL pointer dereference via the isCurrent() function at /src/layered_costmap.cpp.",
+   "cvss_score": 6.5,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/ros-planning/navigation2/issues/3940",
+    "https://github.com/ros-planning/navigation2/issues/3958",
+    "https://github.com/ros-planning/navigation2/issues/3971",
+    "https://github.com/ros-planning/navigation2/issues/3972",
+    "https://github.com/ros-planning/navigation2/issues/3940",
+    "https://github.com/ros-planning/navigation2/issues/3958",
+    "https://github.com/ros-planning/navigation2/issues/3971",
+    "https://github.com/ros-planning/navigation2/issues/3972"
+   ]
+  },
+  "CVE-2024-25198": {
+   "id": "nvd:CVE-2024-25198",
+   "cve_id": "CVE-2024-25198",
+   "item_type": "cve",
+   "title": "CVE-2024-25198: Inappropriate pointer order of laser_scan_filter_.reset() and tf_listener_.reset() (amcl_node.cpp) in Open Robotics Robotic Operating Sytste",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-25198",
+   "published": "2024-02-20",
+   "summary": "Inappropriate pointer order of laser_scan_filter_.reset() and tf_listener_.reset() (amcl_node.cpp) in Open Robotics Robotic Operating Sytstem 2 (ROS2) and Nav2 humble versions leads to a use-after-free.",
+   "cvss_score": 9.1,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/ros-planning/navigation2/pull/4068",
+    "https://github.com/ros-planning/navigation2/pull/4068"
+   ]
+  },
+  "CVE-2024-25199": {
+   "id": "nvd:CVE-2024-25199",
+   "cve_id": "CVE-2024-25199",
+   "item_type": "cve",
+   "title": "CVE-2024-25199: Inappropriate pointer order of map_sub_ and map_free(map_) (amcl_node.cpp) in Open Robotics Robotic Operating Sytstem 2 (ROS2) and Nav2 humb",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-25199",
+   "published": "2024-02-20",
+   "summary": "Inappropriate pointer order of map_sub_ and map_free(map_) (amcl_node.cpp) in Open Robotics Robotic Operating Sytstem 2 (ROS2) and Nav2 humble versions leads to a use-after-free.",
+   "cvss_score": 8.1,
+   "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/ros-planning/navigation2/pull/4078",
+    "https://github.com/ros-planning/navigation2/pull/4078"
+   ]
+  },
+  "CVE-2024-28231": {
+   "id": "nvd:CVE-2024-28231",
+   "cve_id": "CVE-2024-28231",
+   "item_type": "cve",
+   "title": "CVE-2024-28231: eprosima Fast DDS is a C++ implementation of the Data Distribution Service standard of the Object Management Group",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-28231",
+   "published": "2024-03-20",
+   "summary": "eprosima Fast DDS is a C++ implementation of the Data Distribution Service standard of the Object Management Group. Prior to versions 2.14.0, 2.13.4, 2.12.3, 2.10.4, and 2.6.8, manipulated DATA Submessage can cause a heap overflow error in the Fast-DDS process, causing the process to be terminated remotely. Additionally, the payload_size in the DATA Submessage packet is declared as uint32_t. When a negative number, such as -1, is input into this variable, it results in an Integer Overflow (for example, -1 gets converted to 0xFFFFFFFF). This eventually leads to a heap-buffer-overflow, causing the program to terminate. Versions 2.14.0, 2.13.4, 2.12.3, 2.10.4, and 2.6.8 contain a fix for this issue.",
+   "cvss_score": 9.6,
+   "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-9m2j-qw67-ph4w",
+    "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-9m2j-qw67-ph4w",
+    "https://github.com/grimmmbo/ros2_CVE-2024-28231"
+   ]
+  },
+  "CVE-2024-29460": {
+   "id": "nvd:CVE-2024-29460",
+   "cve_id": "CVE-2024-29460",
+   "item_type": "cve",
+   "title": "CVE-2024-29460: An issue in PX4 Autopilot v.1.14.0 allows an attacker to manipulate the flight path allowing for crashes of the drone via the home point loc",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-29460",
+   "published": "2024-04-10",
+   "summary": "An issue in PX4 Autopilot v.1.14.0 allows an attacker to manipulate the flight path allowing for crashes of the drone via the home point location of the mission_block.cpp component.",
+   "cvss_score": 6.6,
+   "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:N/I:H/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/Drone-Lab/PX4-Autopilot/blob/report-can%27t-finish-mission/report-can%27t-finish-mission.md",
+    "https://github.com/Drone-Lab/PX4-Autopilot/blob/report-can%27t-finish-mission/report-can%27t-finish-mission.md"
+   ]
+  },
+  "CVE-2024-30258": {
+   "id": "nvd:CVE-2024-30258",
+   "cve_id": "CVE-2024-30258",
+   "item_type": "cve",
+   "title": "CVE-2024-30258: FastDDS is a C++ implementation of the DDS (Data Distribution Service) standard of the OMG (Object Management Group)",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-30258",
+   "published": "2024-05-14",
+   "summary": "FastDDS is a C++ implementation of the DDS (Data Distribution Service) standard of the OMG (Object Management Group). Prior to versions 2.14.1, 2.13.5, 2.10.4, and 2.6.8, when a publisher serves a malformed `RTPS` packet, the subscriber crashes when creating `pthread`. This can remotely crash any Fast-DDS process, potentially leading to a DOS attack. Versions 2.14.1, 2.13.5, 2.10.4, and 2.6.8 contain a patch for the issue.",
+   "cvss_score": 8.2,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://drive.google.com/file/d/19W5UC52hPnAqVq_boZWO45d1TJ4WoCSh/view?usp=sharing",
+    "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-53xw-465j-rxfh",
+    "https://drive.google.com/file/d/19W5UC52hPnAqVq_boZWO45d1TJ4WoCSh/view?usp=sharing",
+    "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-53xw-465j-rxfh"
+   ]
+  },
+  "CVE-2024-30259": {
+   "id": "nvd:CVE-2024-30259",
+   "cve_id": "CVE-2024-30259",
+   "item_type": "cve",
+   "title": "CVE-2024-30259: FastDDS is a C++ implementation of the DDS (Data Distribution Service) standard of the OMG (Object Management Group)",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-30259",
+   "published": "2024-05-14",
+   "summary": "FastDDS is a C++ implementation of the DDS (Data Distribution Service) standard of the OMG (Object Management Group). Prior to versions 2.14.1, 2.13.5, 2.10.4, and 2.6.8, when a publisher serves malformed `RTPS` packet, heap buffer overflow occurs on the subscriber. This can remotely crash any Fast-DDS process, potentially leading to a DOS attack. Versions 2.14.1, 2.13.5, 2.10.4, and 2.6.8 contain a patch for the issue.",
+   "cvss_score": 8.2,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://drive.google.com/file/d/1Y2bGvP3UIOJCLh_XEURLdhrM2Sznlvlp/view?usp=sharing",
+    "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-qcj9-939p-p662",
+    "https://vimeo.com/907641887?share=copy",
+    "https://drive.google.com/file/d/1Y2bGvP3UIOJCLh_XEURLdhrM2Sznlvlp/view?usp=sharing",
+    "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-qcj9-939p-p662",
+    "https://vimeo.com/907641887?share=copy"
+   ]
+  },
+  "CVE-2024-30799": {
+   "id": "nvd:CVE-2024-30799",
+   "cve_id": "CVE-2024-30799",
+   "item_type": "cve",
+   "title": "CVE-2024-30799: An issue in PX4 Autopilot v1.14 and before allows a remote attacker to execute arbitrary code and cause a denial of service via the Breach R",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-30799",
+   "published": "2024-04-22",
+   "summary": "An issue in PX4 Autopilot v1.14 and before allows a remote attacker to execute arbitrary code and cause a denial of service via the Breach Return Point function.",
+   "cvss_score": 4.4,
+   "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:N/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/PX4/PX4-Autopilot/issues/22428",
+    "https://github.com/PX4/PX4-Autopilot/issues/22428"
+   ]
+  },
+  "CVE-2024-30800": {
+   "id": "nvd:CVE-2024-30800",
+   "cve_id": "CVE-2024-30800",
+   "item_type": "cve",
+   "title": "CVE-2024-30800: PX4 Autopilot v.1.14 allows an attacker to fly the drone into no-fly zones by breaching the geofence using flaws in the function.",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-30800",
+   "published": "2024-04-23",
+   "summary": "PX4 Autopilot v.1.14 allows an attacker to fly the drone into no-fly zones by breaching the geofence using flaws in the function.",
+   "cvss_score": 5.6,
+   "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:N/I:H/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/PX4/PX4-Autopilot/issues/22282",
+    "https://github.com/PX4/PX4-Autopilot/issues/22282"
+   ]
+  },
+  "CVE-2024-30961": {
+   "id": "nvd:CVE-2024-30961",
+   "cve_id": "CVE-2024-30961",
+   "item_type": "cve",
+   "title": "CVE-2024-30961: Insecure Permissions vulnerability in Open Robotics Robotic Operating System 2 (ROS2) navigation2- ROS2-humble and navigation 2-humble allow",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-30961",
+   "published": "2024-12-05",
+   "summary": "Insecure Permissions vulnerability in Open Robotics Robotic Operating System 2 (ROS2) navigation2- ROS2-humble and navigation 2-humble allows a local attacker to execute arbitrary code via the error-thrown mechanism in nav2_bt_navigator.",
+   "cvss_score": 7.8,
+   "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/ros-planning/navigation2/issues/4175"
+   ]
+  },
+  "CVE-2024-30962": {
+   "id": "nvd:CVE-2024-30962",
+   "cve_id": "CVE-2024-30962",
+   "item_type": "cve",
+   "title": "CVE-2024-30962: Buffer Overflow vulnerability in Open Robotics Robotic Operating System 2 (ROS2) navigation2- ROS2-humble and navigation 2-humble allows a l",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-30962",
+   "published": "2024-12-05",
+   "summary": "Buffer Overflow vulnerability in Open Robotics Robotic Operating System 2 (ROS2) navigation2- ROS2-humble and navigation 2-humble allows a local attacker to execute arbitrary code via the nav2_amcl process",
+   "cvss_score": 7.8,
+   "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/ros-planning/navigation2/issues/4177"
+   ]
+  },
+  "CVE-2024-38951": {
+   "id": "nvd:CVE-2024-38951",
+   "cve_id": "CVE-2024-38951",
+   "item_type": "cve",
+   "title": "CVE-2024-38951: A buffer overflow in PX4-Autopilot v1.12.3 allows attackers to cause a Denial of Service (DoS) via a crafted MavLink message.",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38951",
+   "published": "2024-06-25",
+   "summary": "A buffer overflow in PX4-Autopilot v1.12.3 allows attackers to cause a Denial of Service (DoS) via a crafted MavLink message.",
+   "cvss_score": 6.5,
+   "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/PX4/PX4-Autopilot/issues/23251",
+    "https://github.com/PX4/PX4-Autopilot/issues/23251"
+   ]
+  },
+  "CVE-2024-38952": {
+   "id": "nvd:CVE-2024-38952",
+   "cve_id": "CVE-2024-38952",
+   "item_type": "cve",
+   "title": "CVE-2024-38952: PX4-Autopilot v1.14.3 was discovered to contain a buffer overflow via the topic_name parameter at /logger/logged_topics.cpp.",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38952",
+   "published": "2024-06-25",
+   "summary": "PX4-Autopilot v1.14.3 was discovered to contain a buffer overflow via the topic_name parameter at /logger/logged_topics.cpp.",
+   "cvss_score": 7.5,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/PX4/PX4-Autopilot/issues/23258",
+    "https://github.com/PX4/PX4-Autopilot/issues/23258"
+   ]
+  },
+  "CVE-2024-44856": {
+   "id": "nvd:CVE-2024-44856",
+   "cve_id": "CVE-2024-44856",
+   "item_type": "cve",
+   "title": "CVE-2024-44856: Open Robotics Robotic Operating System 2 ROS2 navigation2 v.humble was discovered to contain a NULL pointer dereference via the component na",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-44856",
+   "published": "2024-12-06",
+   "summary": "Open Robotics Robotic Operating System 2 ROS2 navigation2 v.humble was discovered to contain a NULL pointer dereference via the component nav2_smac_planner().",
+   "cvss_score": 7.5,
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/ros-navigation/navigation2/issues/4468",
+    "https://github.com/ros-navigation/navigation2/issues/4468"
+   ]
+  },
+  "CVE-2026-78306": {
+   "id": "nvd:CVE-2026-78306",
+   "cve_id": "CVE-2026-78306",
+   "item_type": "cve",
+   "title": "CVE-2026-78306: DJI drones expose an unauthenticated DUML command interface over Bluetooth that allows an attacker within Bluetooth range to modify Wi-Fi co",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-78306",
+   "published": "2026-08-24",
+   "summary": "DJI drones expose an unauthenticated DUML command interface over Bluetooth that allows an attacker within Bluetooth range to modify Wi-Fi configuration parameters, including the SSID, PSK, MAC address, regulatory country code, and wireless channel. An attacker can overwrite the Wi-Fi PSK with a known value and connect to the drone's internal Wi-Fi network, potentially gaining access to the flight control interface and issuing flight commands. Crafted DUML commands can also disable or restart the Wi-Fi and Bluetooth interfaces, disconnect Wi-Fi clients, or reset wireless configuration, resulting in a denial-of-service condition that can disrupt the operator's wireless control, video, and telemetry connections during flight. Affected models are DJI Neo until 01.00.0400, DJI Neo 2 until 01.00.0500, DJI Flip until 01.00.1200, DJI Air 3 until 01.00.1600, DJI Air 3S until 01.00.1400, DJI Avata 2 until 01.00.0400, DJI Avata 360 until 01.00.0300, DJI Mavic 3 until 01.00.1400, DJI Mavic 3 Classic until 01.00.0800, DJI Mavic 3 Pro until 01.01.0700, DJI Mavic 4 Pro until 01.00.0500, DJI Mini 2 until 01.07.0200, DJI Mini 3 until 01.00.0500, DJI Mini 3 Pro until 01.00.0900, DJI Mini 4 Pro until 01.00.1100, and DJI Mini 5 Pro until 01.00.0600. Remediation requires a firmware update from the vendor.",
+   "cvss_score": 8.5,
+   "cvss_vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:H/SC:N/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/Wh02m1/CVE-2026-78306",
+    "https://github.com/FEEDBEEF/Dji_ble_vuln"
+   ]
+  },
+  "CVE-2018-1000001": {
+   "id": "rvd:1411",
+   "cve_id": "CVE-2018-1000001",
+   "item_type": "vuln",
+   "title": "RVD#1411: In glibc 2.26 and earlier there is confusion in the usage of getcwd() by realpath(), buffer underflow and potential code execution.",
+   "url": "https://github.com/aliasrobotics/RVD/issues/1411",
+   "published": "2020-03-31",
+   "summary": "```yaml { \"id\": 1411, \"title\": \"RVD#1411: In glibc 2.26 and earlier there is confusion in the usage of getcwd() by realpath(), buffer underflow and potential code execution.\", \"type\": \"vulnerabitity\", \"description\": \"In glibc 2.26 and earlier there is confusion in the usage of getcwd() by realpath() which can be used to write before the destination buffer leading to a buffer underflow and potential code execution.\", \"cwe\": \"CWE-787\", \"cve\": \"CVE-2018-1000001\", \"keywords\": [ \"Universal Robots\", \"manipulation\", \"cobot\", \"CB 3.x\" ], \"system\": \"Universal Robots Robot Controllers CB 3.x\", \"vendor\": \"Universal Robots\", \"severity\": { \"rvss-score\": 7.8, \"rvss-vector\": \"RVSS:1.0/AV:L/AC:L/PR:L/UI:N/Y:U/S:U/C:H/I:H/A:H/H:N\", \"severity-description\": \"HIGH\", \"cvss-score\": 7.8, \"cvss-vector\": \"CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H\" }, \"links\": [ \"https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-1000001\", \"https://github.com/aliasrobotics/RVD/issues/1411\" ], \"flaw\": { \"phase\": \"explotation\", \"specificity\": \"N/A\", \"architectural-location\": \"internal\", \"application\": \"N/A\", \"subsystem\": \"N/A\", \"package\": \"libc6 2.19-11 i386\", \"languages\": \"C\", \"date-detected\": null, \"detected-by\": \"Victor Mayoral Vilches and Lander Usategui San Juan (Alias Robotics)\", \"detected-by-method\": \"manipulator, control box\", \"date-reported\": \"2020-03-31\", \"reported-by\": \"Alias Robotics S.L.\", \"reported-by-relationship\": \"security researcher\", \"issue\": \"https://github.com/aliasrobotics/RVD/issues/1411...",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://www.exploit-db.com/exploits/43775",
+    "https://www.exploit-db.com/exploits/44889",
+    "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/local/glibc_realpath_priv_esc.rb",
+    "https://github.com/0x00-0x00/CVE-2018-1000001",
+    "https://github.com/usernameid0/tools-for-CVE-2018-1000001"
+   ]
+  },
+  "CVE-2016-5636": {
+   "id": "rvd:1412",
+   "cve_id": "CVE-2016-5636",
+   "item_type": "vuln",
+   "title": "RVD#1412: Integer overflow in the get_data function, zipimport.c in Python 2.7",
+   "url": "https://github.com/aliasrobotics/RVD/issues/1412",
+   "published": "2020-03-31",
+   "summary": "```yaml { \"id\": 1412, \"title\": \"RVD#1412: Integer overflow in the get_data function, zipimport.c in Python 2.7\", \"type\": \"vulnerabitity\", \"description\": \"Integer overflow in the get_data function in zipimport.c in CPython (aka Python) before 2.7.12, 3.x before 3.4.5, and 3.5.x before 3.5.2 allows remote attackers to have unspecified impact via a negative data size value, which triggers a heap-based buffer overflow.\", \"cwe\": \"CWE-190\", \"cve\": \"CVE-2016-5636\", \"keywords\": [ \"Python\" ], \"system\": \"URx\", \"vendor\": \"Universal Robots\", \"severity\": { \"rvss-score\": 10.0, \"rvss-vector\": \"RVSS:1.0/AV:AN/AC:L/PR:N/UI:N/Y:M/S:U/C:H/I:H/A:H/H:U\", \"severity-description\": \"critical\", \"cvss-score\": 9.8, \"cvss-vector\": \"CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\" }, \"links\": [ \"https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2016-5636\", \"http://rhn.redhat.com/errata/RHSA-2016-2586.html\", \"http://www.openwall.com/lists/oss-security/2016/06/15/15\", \"http://www.openwall.com/lists/oss-security/2016/06/16/1\", \"http://www.oracle.com/technetwork/topics/security/bulletinjul2016-3090568.html\", \"http://www.securityfocus.com/bid/91247\", \"http://www.securitytracker.com/id/1038138\", \"http://www.splunk.com/view/SP-CAAAPSV\", \"http://www.splunk.com/view/SP-CAAAPUE\", \"https://bugs.python.org/issue26171\\tIssue Tracking Patch\", \"https://docs.python.org/3.4/whatsnew/changelog.html#python-3-4-5\", \"https://docs.python.org/3.5/whatsnew/changelog.html#python-3-5-2\", \"https://hg.python.org/cpython/raw-file/v2....",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/insuyun/CVE-2016-5636"
+   ]
+  },
+  "CVE-2016-6210": {
+   "id": "rvd:1413",
+   "cve_id": "CVE-2016-6210",
+   "item_type": "vuln",
+   "title": "RVD#1413: User enumeration in Universal Robots Control Box CB3.x",
+   "url": "https://github.com/aliasrobotics/RVD/issues/1413",
+   "published": "2020-03-31",
+   "summary": "```yaml { \"id\": 1413, \"title\": \"RVD#1413: User enumeration in Universal Robots Control Box CB3.x\", \"type\": \"vulnerability\", \"description\": \"We found that the Universal Robots Controllers' file system based in Debian is subject to CVE-2016-6210 which allows to perform user enumeration. The flaw affects OpenSSH which is exposed by default in port 22. Before 7.3, when SHA256 or SHA512 are used for user password hashing, uses BLOWFISH hashing on a static password when the username does not exist, which allows remote attackers to enumerate users by leveraging the timing difference between responses when a large password is provided.\", \"cwe\": \"CWE-200 (Information Exposure)\", \"cve\": \"CVE-2016-6210\", \"keywords\": [ \"Universal Robots\", \"manipulation\", \"cobot\", \"CB 3.x\" ], \"system\": \"Universal Robots Robot Controllers CB 3.x\", \"vendor\": \"Universal Robots\", \"severity\": { \"rvss-score\": 7.9, \"rvss-vector\": \"RVSS:1.0/AV:AN/AC:L/PR:N/UI:N/Y:M/S:U/C:H/I:N/A:N/H:N\", \"severity-description\": \"high\", \"cvss-score\": 5.9, \"cvss-vector\": \"CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N\" }, \"links\": [ \"https://www.debian.org/security/2016/dsa-3626\", \"https://tracker.debian.org/media/packages/o/openssh/changelog-1%3A6.0p1-4%2Bdeb7u6\", \"https://seclists.org/fulldisclosure/2016/Jul/51\", \"https://nvd.nist.gov/vuln/detail/CVE-2016-6210\", \"https://www.cvedetails.com/cve/CVE-2016-6210/?q=CVE-2016-6210#metasploit\", \"https://github.com/aliasrobotics/RVD/issues/1413\" ], \"flaw\": { \"phase\": \"testing\", \"specificity\"...",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://www.exploit-db.com/exploits/40136",
+    "https://www.exploit-db.com/exploits/40113",
+    "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/scanner/ssh/ssh_enumusers.rb",
+    "https://github.com/justlce/CVE-2016-6210-Exploit",
+    "https://github.com/goomdan/CVE-2016-6210-exploit",
+    "https://github.com/samh4cks/CVE-2016-6210-OpenSSH-User-Enumeration",
+    "https://github.com/wabiyagi/CVE-2016-6210",
+    "https://github.com/nicoleman0/CVE-2016-6210-OpenSSHd-7.2p2",
+    "https://github.com/KiPhuong/cve-2016-6210",
+    "https://github.com/Alisha-chaudhary/ssh-enum"
+   ]
+  },
+  "CVE-2017-13089": {
+   "id": "rvd:1433",
+   "cve_id": "CVE-2017-13089",
+   "item_type": "vuln",
+   "title": "RVD#1433: The http.c skip_short_body() function is called in some circumstances.",
+   "url": "https://github.com/aliasrobotics/RVD/issues/1433",
+   "published": "2020-04-01",
+   "summary": "```yaml { \"id\": 1433, \"title\": \"RVD#1433: The http.c skip_short_body() function is called in some circumstances.\", \"type\": \"vulnerabitity\", \"description\": \"The http.c skip_short_body() function is called in some circumstances, such as when processing redirects. When the response is sent chunked in wget before 1.19.2, the chunk parser uses strtol() to read each chunk's length, but doesn't check that the chunk length is a non-negative number. The code then tries to skip the chunk in pieces of 512 bytes by using the MIN() macro, but ends up passing the negative chunk length to connect.c fd_read(). As fd_read() takes an int argument, the high 32 bits of the chunk length are discarded, leaving fd_read() with a completely attacker controlled length argument.\", \"cwe\": \"CWE-119\", \"cve\": \"CVE-2017-13089\", \"keywords\": [ \"GNU\", \"Wget\" ], \"system\": \"URx\", \"vendor\": \"Universal Robots\", \"severity\": { \"rvss-score\": 9.6, \"rvss-vector\": \"RVSS:1.0/AV:RN/AC:L/PR:N/UI:R/Y:T/S:U/C:H/I:H/A:H/H:U\", \"severity-description\": \"critical\", \"cvss-score\": 8.8, \"cvss-vector\": \"CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H\" }, \"links\": [ \"https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-13089\", \"http://git.savannah.gnu.org/cgit/wget.git/commit/?id=ba6b44f6745b14dce414761a8e4b35d31b176bba\", \"http://www.debian.org/security/2017/dsa-4008\", \"http://www.securityfocus.com/bid/101590\", \"http://www.securitytracker.com/id/1039661\", \"https://access.redhat.com/errata/RHSA-2017:3075\", \"https://github.com/r1b/CVE...",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/r1b/CVE-2017-13089",
+    "https://github.com/mzeyong/CVE-2017-13089"
+   ]
+  },
+  "CVE-2016-8610": {
+   "id": "rvd:1436",
+   "cve_id": "CVE-2016-8610",
+   "item_type": "vuln",
+   "title": "RVD#1436: A denial of service flaw was found in OpenSSL 0.9.8, 1.0.1, 1.0.2",
+   "url": "https://github.com/aliasrobotics/RVD/issues/1436",
+   "published": "2020-04-01",
+   "summary": "```yaml { \"id\": 1436, \"title\": \"RVD#1436: A denial of service flaw was found in OpenSSL 0.9.8, 1.0.1, 1.0.2\", \"type\": \"vulnerabitity\", \"description\": \"A denial of service flaw was found in OpenSSL 0.9.8, 1.0.1, 1.0.2 through 1.0.2h, and 1.1.0 in the way the TLS/SSL protocol defined processing of ALERT packets during a connection handshake. A remote attacker could use this flaw to make a TLS/SSL server consume an excessive amount of CPU and fail to accept connections from other clients.\", \"cwe\": \"CWE-400\", \"cve\": \"CVE-2016-8610\", \"keywords\": [ \"openssl\" ], \"system\": \"URx\", \"vendor\": \"Universal Robots\", \"severity\": { \"rvss-score\": 9.5, \"rvss-vector\": \"RVSS:1.0/AV:RN/AC:L/PR:N/UI:N/Y:M/S:U/C:N/I:N/A:H/H:N\", \"severity-description\": \"critical\", \"cvss-score\": 7.5, \"cvss-vector\": \"CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H\" }, \"links\": [ \"https://nvd.nist.gov/vuln/detail/CVE-2016-8610\", \"https://seclists.org/oss-sec/2016/q4/224\", \"https://security.360.cn/cve/CVE-2016-8610/\", \"https://github.com/aliasrobotics/RVD/issues/1436\" ], \"flaw\": { \"phase\": \"explotation\", \"specificity\": \"N/A\", \"architectural-location\": \"N/A\", \"application\": \"OpenSSL\", \"subsystem\": \"N/A\", \"package\": \"libssl1.0.0 1.0.1e-2+deb7u13 i386\", \"languages\": \"None\", \"date-detected\": null, \"detected-by\": \"Victor Mayoral Vilches and Lander Usategui San Juan (Alias Robotics)\", \"detected-by-method\": \"N/A\", \"date-reported\": \"2020-04-01\", \"reported-by\": \"Shi Lei\", \"reported-by-relationship\": \"Gear Team of Qihoo 360 Inc.\", \"i...",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/cujanovic/CVE-2016-8610-PoC"
+   ]
+  },
+  "CVE-2016-10009": {
+   "id": "rvd:1460",
+   "cve_id": "CVE-2016-10009",
+   "item_type": "vuln",
+   "title": "RVD#1460: Untrusted search path vulnerability in ssh-agent.c in OpenSSH before 7.4 allows remote attackers to execute arbitrary local PKCS#11 modules",
+   "url": "https://github.com/aliasrobotics/RVD/issues/1460",
+   "published": "2020-04-02",
+   "summary": "```yaml { \"id\": 1460, \"title\": \"RVD#1460: Untrusted search path vulnerability in ssh-agent.c in OpenSSH before 7.4 allows remote attackers to execute arbitrary local PKCS#11 modules\", \"type\": \"vulnerability\", \"description\": \"Untrusted search path vulnerability in ssh-agent.c in ssh-agent in OpenSSH before 7.4 allows remote attackers to execute arbitrary local PKCS#11 modules by leveraging control over a forwarded agent-socket.\", \"cwe\": \"CWE-426\", \"cve\": \"CVE-2016-10009\", \"keywords\": [ \"openssh\" ], \"system\": \"URx\", \"vendor\": \"Universal Robots\", \"severity\": { \"rvss-score\": 9.3, \"rvss-vector\": \"RVSS:1.0/AV:RN/AC:L/PR:N/UI:N/Y:M/S:U/C:L/I:L/A:L/H:U\", \"severity-description\": \"critical\", \"cvss-score\": 7.3, \"cvss-vector\": \"CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L\" }, \"links\": [ \"https://nvd.nist.gov/vuln/detail/CVE-2016-10009\", \"https://security-tracker.debian.org/tracker/CVE-2016-10009\", \"https://packetstormsecurity.com/files/140261/OpenSSH-Arbitrary-Library-Loading.html\", \"https://github.com/aliasrobotics/RVD/issues/1460\" ], \"flaw\": { \"phase\": \"exploitation\", \"specificity\": \"N/A\", \"architectural-location\": \"third-party\", \"application\": \"openssh-server\", \"subsystem\": \"N/A\", \"package\": \"openssh-server 1:6.0p1-4+deb7u2 i386\", \"languages\": \"C\", \"date-detected\": null, \"detected-by\": \"Victor Mayoral Vilches and Lander Usategui San Juan (Alias Robotics)\", \"detected-by-method\": \"N/A\", \"date-reported\": \"2020-04-02\", \"reported-by\": \"Jann Horn (original bug), Alias Robotics S.L.\", \"repor...",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://www.exploit-db.com/exploits/40963"
+   ]
+  },
+  "CVE-2019-12735": {
+   "id": "rvd:1465",
+   "cve_id": "CVE-2019-12735",
+   "item_type": "vuln",
+   "title": "RVD#1465: getchar.c in Vim before 8.1.1365 and Neovim before 0.3.6 allows remote attackers to execute arbitrary OS commands",
+   "url": "https://github.com/aliasrobotics/RVD/issues/1465",
+   "published": "2020-04-03",
+   "summary": "```yaml { \"id\": 1465, \"title\": \"RVD#1465: getchar.c in Vim before 8.1.1365 and Neovim before 0.3.6 allows remote attackers to execute arbitrary OS commands\", \"type\": \"vulnerability\", \"description\": \"getchar.c in Vim before 8.1.1365 and Neovim before 0.3.6 allows remote attackers to execute arbitrary OS commands via the :source! command in a modeline, as demonstrated by execute in Vim, and assert_fails or nvim_input in Neovim.\", \"cwe\": \"CWE-78\", \"cve\": \"CVE-2019-12735\", \"keywords\": [ \"Vim\", \"Neovim\", \":source!\", \"getchar.c\" ], \"system\": \"URx\", \"vendor\": \"Universal Robots\", \"severity\": { \"rvss-score\": 8.8, \"rvss-vector\": \"RVSS:1.0/AV:L/AC:L/PR:N/UI:R/Y:O/S:C/C:H/I:H/A:H/H:U\", \"severity-description\": \"high\", \"cvss-score\": 8.6, \"cvss-vector\": \"CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H\" }, \"links\": [ \"https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2019-12735\", \"http://lists.opensuse.org/opensuse-security-announce/2019-08/msg00075.html\", \"http://www.securityfocus.com/bid/108724\", \"https://access.redhat.com/errata/RHSA-2019:1619\", \"https://bugs.debian.org/930024\", \"https://github.com/neovim/neovim/pull/10082\", \"https://github.com/numirias/security/blob/master/doc/2019-06-04_ace-vim-neovim.md\", \"https://lists.debian.org/debian-lts-announce/2019/08/msg00003.html\", \"https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/2BMDSHTF754TITC6AQJPCS5IRIDMMIM7/\", \"https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject...",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://www.exploit-db.com/exploits/46973",
+    "https://github.com/pcy190/ace-vim-neovim",
+    "https://github.com/oldthree3/CVE-2019-12735-VIM-NEOVIM",
+    "https://github.com/datntsec/CVE-2019-12735",
+    "https://github.com/nickylimjj/cve-2019-12735",
+    "https://github.com/st9007a/CVE-2019-12735",
+    "https://github.com/eltociear/vimplugin-audit"
+   ]
+  },
+  "CVE-2017-1000366": {
+   "id": "rvd:1466",
+   "cve_id": "CVE-2017-1000366",
+   "item_type": "vuln",
+   "title": "RVD#1466: glibc allows specially crafted LD_LIBRARY_PATH values to manipulate the heap/stack",
+   "url": "https://github.com/aliasrobotics/RVD/issues/1466",
+   "published": "2020-04-03",
+   "summary": "```yaml { \"id\": 1466, \"title\": \"RVD#1466: glibc allows specially crafted LD_LIBRARY_PATH values to manipulate the heap/stack\", \"type\": \"vulnerability\", \"description\": \"glibc contains a vulnerability that allows specially crafted LD_LIBRARY_PATH values to manipulate the heap/stack, causing them to alias, potentially resulting in arbitrary code execution. Please note that additional hardening changes have been made to glibc to prevent manipulation of stack and heap memory but these issues are not directly exploitable, as such they have not been given a CVE. This affects glibc 2.25 and earlier.\", \"cwe\": \"CWE-119\", \"cve\": \"CVE-2017-1000366\", \"keywords\": [ \"glibc\" ], \"system\": \"URx\", \"vendor\": \"Universal Robots\", \"severity\": { \"rvss-score\": 8.3, \"rvss-vector\": \"RVSS:1.0/AV:L/AC:L/PR:L/UI:N/Y:T/S:U/C:H/I:H/A:H/H:U\", \"severity-description\": \"high\", \"cvss-score\": 7.8, \"cvss-vector\": \"CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H\" }, \"links\": [ \"https://nvd.nist.gov/vuln/detail/CVE-2017-1000366\", \"https://security-tracker.debian.org/tracker/CVE-2017-1000366\", \"https://www.qualys.com/2017/06/19/stack-clash/stack-clash.txt\", \"https://bugzilla.redhat.com/show_bug.cgi?id=1452543\", \"https://github.com/aliasrobotics/RVD/issues/1466\" ], \"flaw\": { \"phase\": \"exploitation\", \"specificity\": \"N/A\", \"architectural-location\": \"platform code\", \"application\": \"N/A\", \"subsystem\": \"N/A\", \"package\": \"libc6 2.19-11 i386\", \"languages\": \"C\", \"date-detected\": null, \"detected-by\": \"Victor Mayoral Vilches and L...",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://www.exploit-db.com/exploits/42274",
+    "https://www.exploit-db.com/exploits/42276",
+    "https://www.exploit-db.com/exploits/42275"
+   ]
+  },
+  "CVE-2016-4971": {
+   "id": "rvd:1473",
+   "cve_id": "CVE-2016-4971",
+   "item_type": "vuln",
+   "title": "RVD#1473: GNU wget before 1.18 allows remote servers to write to arbitrary files",
+   "url": "https://github.com/aliasrobotics/RVD/issues/1473",
+   "published": "2020-04-03",
+   "summary": "```yaml { \"id\": 1473, \"title\": \"RVD#1473: GNU wget before 1.18 allows remote servers to write to arbitrary files\", \"type\": \"vulnerability\", \"description\": \"GNU wget before 1.18 allows remote servers to write to arbitrary files by redirecting a request from HTTP to a crafted FTP resource.\", \"cwe\": \"CWE-254\", \"cve\": \"CVE-2016-4971\", \"keywords\": [ \"GNU\", \"Wget\" ], \"system\": \"URx\", \"vendor\": \"Universal Robots\", \"severity\": { \"rvss-score\": 10.0, \"rvss-vector\": \"RVSS:1.0/AV:RN/AC:L/PR:N/UI:R/Y:M/S:U/C:H/I:H/A:H/H:N\", \"severity-description\": \"critical\", \"cvss-score\": 8.8, \"cvss-vector\": \"CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H\" }, \"links\": [ \"https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2016-4971\", \"http://git.savannah.gnu.org/cgit/wget.git/commit/?id=e996e322ffd42aaa051602da182d03178d0f13e1\", \"http://lists.gnu.org/archive/html/info-gnu/2016-06/msg00004.html\", \"http://lists.opensuse.org/opensuse-updates/2016-08/msg00043.html\", \"http://rhn.redhat.com/errata/RHSA-2016-2587.html\", \"http://securityadvisories.paloaltonetworks.com/Home/Detail/86\", \"http://www.oracle.com/technetwork/topics/security/bulletinjul2016-3090568.html\", \"http://www.securityfocus.com/bid/91530\", \"http://www.securitytracker.com/id/1036133\", \"http://www.ubuntu.com/usn/USN-3012-1\", \"https://security.gentoo.org/glsa/201610-11\", \"https://github.com/aliasrobotics/RVD/issues/1473\" ], \"flaw\": { \"phase\": \"exploitation\", \"specificity\": \"N/A\", \"architectural-location\": \"third-party\", \"application\": \"wget\", \"subsy...",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://www.exploit-db.com/exploits/49815",
+    "https://www.exploit-db.com/exploits/40064",
+    "https://github.com/gitcollect/CVE-2016-4971",
+    "https://github.com/mbadanoiu/CVE-2016-4971",
+    "https://github.com/dinidhu96/IT19013756_-CVE-2016-4971-"
+   ]
+  },
+  "CVE-2018-1000802": {
+   "id": "rvd:1474",
+   "cve_id": "CVE-2018-1000802",
+   "item_type": "vuln",
+   "title": "RVD#1474: Python version 2.7 contains a vulnerability in shutil module that can result in DoS and Information gain via injection of arbitrary files on the system or entire drive.",
+   "url": "https://github.com/aliasrobotics/RVD/issues/1474",
+   "published": "2020-04-03",
+   "summary": "```yaml { \"id\": 1474, \"title\": \"RVD#1474: Python version 2.7 contains a vulnerability in shutil module that can result in DoS and Information gain via injection of arbitrary files on the system or entire drive.\", \"type\": \"vulnerability\", \"description\": \"Python Software Foundation Python (CPython) version 2.7 contains a Command Injection vulnerability in shutil module (make_archive function) that can result in Denial of service, Information gain via injection of arbitrary files on the system or entire drive. This attack appear to be exploitable via Passage of unfiltered user input to the function. This vulnerability appears to have been fixed in after commit add531a1e55b0a739b0f42582f1c9747e5649ace.\", \"cwe\": \"CWE-78\", \"cve\": \"CVE-2018-1000802\", \"keywords\": [ \"Python\" ], \"system\": \"URx\", \"vendor\": \"Universal Robots\", \"severity\": { \"rvss-score\": 10.0, \"rvss-vector\": \"RVSS:1.0/AV:RN/AC:L/PR:N/UI:N/Y:T/S:U/C:H/I:N/A:H/H:N\", \"severity-description\": \"critical\", \"cvss-score\": 7.5, \"cvss-vector\": \"CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\" }, \"links\": [ \"https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-1000802\", \"https://bugs.python.org/issue34540\", \"https://github.com/python/cpython/pull/8985\", \"https://github.com/python/cpython/pull/8985/commits/add531a1e55b0a739b0f42582f1c9747e5649ace\", \"https://lists.debian.org/debian-lts-announce/2018/09/msg00030.html\", \"https://lists.debian.org/debian-lts-announce/2018/09/msg00031.html\", \"https://usn.ubuntu.com/3817-1/\", \"https://usn...",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/tna0y/CVE-2018-1000802-PoC"
+   ]
+  },
+  "CVE-2019-5010": {
+   "id": "rvd:1480",
+   "cve_id": "CVE-2019-5010",
+   "item_type": "vuln",
+   "title": "RVD#1480: An exploitable denial-of-service vulnerability exists in the X509 certificate parser of Python.org Python 2.7.11 / 3.6.6.",
+   "url": "https://github.com/aliasrobotics/RVD/issues/1480",
+   "published": "2020-04-03",
+   "summary": "```yaml { \"id\": 1480, \"title\": \"RVD#1480: An exploitable denial-of-service vulnerability exists in the X509 certificate parser of Python.org Python 2.7.11 / 3.6.6.\", \"type\": \"vulnerability\", \"description\": \"An exploitable denial-of-service vulnerability exists in the X509 certificate parser of Python.org Python 2.7.11 / 3.6.6. A specially crafted X509 certificate can cause a NULL pointer deference, resulting in a denial of service. An attacker can initiate or accept TLS connections using crafted certificates to trigger this vulnerability.\", \"cwe\": \"CWE-476\", \"cve\": \"CVE-2019-5010\", \"keywords\": [ \"Python\", \"X509\", \"TLS\" ], \"system\": \"URx\", \"vendor\": \"Universal Robots\", \"severity\": { \"rvss-score\": 7.9, \"rvss-vector\": \"RVSS:1.0/AV:RN/AC:L/PR:N/UI:N/Y:O/S:U/C:N/I:N/A:H/H:U\", \"severity-description\": \"high\", \"cvss-score\": 7.5, \"cvss-vector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H\" }, \"links\": [ \"https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2019-5010\", \"https://access.redhat.com/errata/RHSA-2019:3725\", \"https://access.redhat.com/errata/RHSA-2019:3520\", \"https://github.com/aliasrobotics/RVD/issues/1480\" ], \"flaw\": { \"phase\": \"exploitation\", \"specificity\": \"N/A\", \"architectural-location\": \"application-specific\", \"application\": \"X509\", \"subsystem\": \"robot manipulator\", \"package\": \"python2.7-minimal 2.7.3-6+deb7u2 i386\", \"languages\": \"python\", \"date-detected\": null, \"detected-by\": \"Victor Mayoral Vilches and Lander Usategui San Juan (Alias Robotics)\", \"detected-by-method\"...",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/JonathanWilbur/CVE-2019-5010"
+   ]
+  },
+  "CVE-2016-0772": {
+   "id": "rvd:1483",
+   "cve_id": "CVE-2016-0772",
+   "item_type": "vuln",
+   "title": "RVD#1483: The smtplib library in Python 2.7.12, 3.x before 3.4.5, and 3.5.x before 3.5.2 does not return an error when StartTLS fails",
+   "url": "https://github.com/aliasrobotics/RVD/issues/1483",
+   "published": "2020-04-03",
+   "summary": "```yaml { \"id\": 1483, \"title\": \"RVD#1483: The smtplib library in Python 2.7.12, 3.x before 3.4.5, and 3.5.x before 3.5.2 does not return an error when StartTLS fails\", \"type\": \"vulnerability\", \"description\": \"The smtplib library in CPython (aka Python) before 2.7.12, 3.x before 3.4.5, and 3.5.x before 3.5.2 does not return an error when StartTLS fails, which might allow man-in-the-middle attackers to bypass the TLS protections by leveraging a network position between the client and the registry to block the StartTLS command, aka a \\\"StartTLS stripping attack.\\\"\", \"cwe\": \"CWE-693\", \"cve\": \"CVE-2016-0772\", \"keywords\": [ \"Python\" ], \"system\": \"URx\", \"vendor\": \"Universal Robots\", \"severity\": { \"rvss-score\": 7.2, \"rvss-vector\": \"RVSS:1.0/AV:RN/AC:H/PR:N/UI:N/Y:T/S:U/C:L/I:H/A:N/H:N\", \"severity-description\": \"high\", \"cvss-score\": 6.5, \"cvss-vector\": \"CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:H/A:N\" }, \"links\": [ \"https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2016-0772\", \"http://www.openwall.com/lists/oss-security/2016/06/14/9\", \"http://www.securityfocus.com/bid/91225\", \"https://bugzilla.redhat.com/show_bug.cgi?id=1303647\", \"https://hg.python.org/cpython/rev/b3ce713fb9be\", \"https://hg.python.org/cpython/rev/d590114c2394\", \"https://lists.debian.org/debian-lts-announce/2019/02/msg00011.html\", \"https://github.com/aliasrobotics/RVD/issues/1483\" ], \"flaw\": { \"phase\": \"exploitation\", \"specificity\": \"N/A\", \"architectural-location\": \"application-specific\", \"application\": \"python\", \"subs...",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://www.exploit-db.com/exploits/43500"
+   ]
+  },
+  "CVE-2018-1000030": {
+   "id": "rvd:1484",
+   "cve_id": "CVE-2018-1000030",
+   "item_type": "vuln",
+   "title": "RVD#1484: Python 2.7.14 is vulnerable to a Heap-Buffer-Overflow as well as a Heap-Use-After-Free.",
+   "url": "https://github.com/aliasrobotics/RVD/issues/1484",
+   "published": "2020-04-03",
+   "summary": "```yaml { \"id\": 1484, \"title\": \"RVD#1484: Python 2.7.14 is vulnerable to a Heap-Buffer-Overflow as well as a Heap-Use-After-Free.\", \"type\": \"vulnerability\", \"description\": \"Python 2.7.14 is vulnerable to a Heap-Buffer-Overflow as well as a Heap-Use-After-Free. Python versions prior to 2.7.14 may also be vulnerable and it appears that Python 2.7.17 and prior may also be vulnerable however this has not been confirmed. The vulnerability lies when multiply threads are handling large amounts of data. In both cases there is essentially a race condition that occurs. For the Heap-Buffer-Overflow, Thread 2 is creating the size for a buffer, but Thread1 is already writing to the buffer without knowing how much to write. So when a large amount of data is being processed, it is very easy to cause memory corruption using a Heap-Buffer-Overflow. As for the Use-After-Free, Thread3->Malloc->Thread1->Free's->Thread2-Re-uses-Free'd Memory. The PSRT has stated that this is not a security vulnerability due to the fact that the attacker must be able to run code, however in some situations, such as function as a service, this vulnerability can potentially be used by an attacker to violate a trust boundary, as such the DWF feels this issue deserves a CVE.\", \"cwe\": \"CWE-416\", \"cve\": \"CVE-2018-1000030\", \"keywords\": [ \"Python\" ], \"system\": \"URx\", \"vendor\": \"Universal Robots\", \"severity\": { \"rvss-score\": 3.6, \"rvss-vector\": \"RVSS:1.0/AV:IN/AC:H/PR:L/UI:N/Y:T/S:U/C:L/I:N/A:L/H:N\", \"severity-description\"...",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/tylepr96/CVE-2018-1000030"
+   ]
+  },
+  "CVE-2018-1124": {
+   "id": "rvd:1490",
+   "cve_id": "CVE-2018-1124",
+   "item_type": "vuln",
+   "title": "RVD#1490: procps-ng before version 3.3.15 is vulnerable to multiple integer overflows leading to a heap corruption which could result in crashes or arbitrary code execution",
+   "url": "https://github.com/aliasrobotics/RVD/issues/1490",
+   "published": "2020-04-03",
+   "summary": "```yaml { \"id\": 1490, \"title\": \"RVD#1490: procps-ng before version 3.3.15 is vulnerable to multiple integer overflows leading to a heap corruption which could result in crashes or arbitrary code execution\", \"type\": \"vulnerability\", \"description\": \"procps-ng before version 3.3.15 is vulnerable to multiple integer overflows leading to a heap corruption in file2strvec function. This allows a privilege escalation for a local attacker who can create entries in procfs by starting processes, which could result in crashes or arbitrary code execution in proc utilities run by other users.\", \"cwe\": \"CWE-190\", \"cve\": \"CVE-2018-1124\", \"keywords\": [ \"procps\", \"proc\" ], \"system\": \"URx\", \"vendor\": \"Universal Robots\", \"severity\": { \"rvss-score\": 8.3, \"rvss-vector\": \"RVSS:1.0/AV:L/AC:L/PR:L/UI:N/Y:T/S:U/C:H/I:H/A:H/H:U\", \"severity-description\": \"high\", \"cvss-score\": 7.8, \"cvss-vector\": \"CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H\" }, \"links\": [ \"https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-1124\", \"https://seclists.org/oss-sec/2018/q2/122\", \"https://github.com/aliasrobotics/RVD/issues/1490\" ], \"flaw\": { \"phase\": \"testing\", \"specificity\": \"general issue\", \"architectural-location\": \"platform code\", \"application\": \"proc pseudo filesystem\", \"subsystem\": \"N/A\", \"package\": \"procps 1:3.3.3-3 i386\", \"languages\": \"C\", \"date-detected\": null, \"detected-by\": \"Victor Mayoral Vilches and Lander Usategui San Juan (Alias Robotics)\", \"detected-by-method\": \"N/A\", \"date-reported\": \"2020-04-03\", \"rep...",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://www.exploit-db.com/exploits/44806"
+   ]
+  },
+  "CVE-2016-5699": {
+   "id": "rvd:1493",
+   "cve_id": "CVE-2016-5699",
+   "item_type": "vuln",
+   "title": "RVD#1493: CRLF injection vulnerability in Python before 2.7.10 and 3.x before 3.4.4 allows remote attackers to inject arbitrary HTTP headers",
+   "url": "https://github.com/aliasrobotics/RVD/issues/1493",
+   "published": "2020-04-03",
+   "summary": "```yaml { \"id\": 1493, \"title\": \"RVD#1493: CRLF injection vulnerability in Python before 2.7.10 and 3.x before 3.4.4 allows remote attackers to inject arbitrary HTTP headers\", \"type\": \"vulnerability\", \"description\": \"CRLF injection vulnerability in the HTTPConnection.putheader function in urllib2 and urllib in CPython (aka Python) before 2.7.10 and 3.x before 3.4.4 allows remote attackers to inject arbitrary HTTP headers via CRLF sequences in a URL.\", \"cwe\": \"CWE-113\", \"cve\": \"CVE-2016-5699\", \"keywords\": [ \"CRLF\", \"injection\", \"python\" ], \"system\": \"URx\", \"vendor\": \"Universal Robots\", \"severity\": { \"rvss-score\": 6.2, \"rvss-vector\": \"RVSS:1.0/AV:RN/AC:L/PR:N/UI:R/Y:T/S:U/C:L/I:L/A:N/H:N\", \"severity-description\": \"medium\", \"cvss-score\": 6.1, \"cvss-vector\": \"CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N\" }, \"links\": [ \"https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2016-5699\", \"http://blog.blindspotsecurity.com/2016/06/advisory-http-header-injection-in.html\", \"https://lists.debian.org/debian-lts-announce/2019/02/msg00011.html\", \"https://github.com/aliasrobotics/RVD/issues/1493\" ], \"flaw\": { \"phase\": \"testing\", \"specificity\": \"N/A\", \"architectural-location\": \"application-specific\", \"application\": \"python\", \"subsystem\": \"N/A\", \"package\": \"python2.7 2.7.3-6+deb7u2 i386\", \"languages\": \"python\", \"date-detected\": null, \"detected-by\": \"Victor Mayoral Vilches and Lander Usategui San Juan (Alias Robotics)\", \"detected-by-method\": \"N/A\", \"date-reported\": \"2020-04-03\", \"reported-by\": \"C...",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/bunseokbot/CVE-2016-5699-poc",
+    "https://github.com/shajinzheng/cve-2016-5699-jinzheng-sha"
+   ]
+  },
+  "CVE-2019-12255": {
+   "id": "rvd:3325",
+   "cve_id": "CVE-2019-12255",
+   "item_type": "vuln",
+   "title": "RVD#3325: ABB's IRC5 VxWorks has a buffer overflow in the IPNET stack",
+   "url": "https://github.com/aliasrobotics/RVD/issues/3325",
+   "published": "2020-07-15",
+   "summary": "```yaml id: 3325 title: 'RVD#3325: ABB''s IRC5 VxWorks has a buffer overflow in the IPNET stack' type: vulnerability description: Wind River VxWorks has a Buffer Overflow in the TCP component (issue 1 of 4). This is a IPNET security vulnerability TCP Urgent Pointer = 0 that leads to an integer underflow. cwe: CWE-119 cve: CVE-2019-12255 keywords: - IRC5, TCP, Urgent/11 system: IRB140, IRC5, Robotware 5.6.x to 6.9.x, VxWorks6.5 vendor: ABB severity: rvss-score: 10.0 rvss-vector: RVSS:1.0/AV:RN/AC:L/PR:N/UI:N/Y:O/S:U/C:H/I:H/A:H/H:U/ severity-description: Critical cvss-score: 9.8 cvss-vector: CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H links: - https://nvd.nist.gov/vuln/detail/CVE-2019-12255, https://library.e.abb.com/public/e0229f57b8014581a4d6de098f52b351/Robotics%20Cyber%20Security%20Notification%20-%20Wind%20River%20VxWorks%20IPNET%20Vulnerabilities.pdf - https://github.com/aliasrobotics/RVD/issues/3325 flaw: phase: testing specificity: general-issue architectural-location: Platform code application: VxWorks subsystem: TCP package: N/A languages: None date-detected: 2020-05-18 detected-by: Alfonso Glera, Victor Mayoral Vilches (Alias Robotics) detected-by-method: testing dynamic, Browser. date-reported: '2020-07-15' reported-by: Victor Mayoral Vilches reported-by-relationship: security researcher issue: https://github.com/aliasrobotics/RVD/issues/3325 reproducibility: Always trace: Not disclosed reproduction: Not disclosed reproduction-image: Not disclosed exploitation: de...",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://www.exploit-db.com/exploits/47233",
+    "https://github.com/sud0woodo/Urgent11-Suricata-LUA-scripts"
+   ]
+  },
+  "CVE-2017-9097": {
+   "id": "rvd:898",
+   "cve_id": "CVE-2017-9097",
+   "item_type": "vuln",
+   "title": "RVD#898: remote authenticated users to execute arbitrary OS commands",
+   "url": "https://github.com/aliasrobotics/RVD/issues/898",
+   "published": "2019-11-27",
+   "summary": "```yaml { \"id\": 898, \"title\": \"RVD#898: remote authenticated users to execute arbitrary OS commands\", \"type\": \"vulnerability\", \"description\": \"cgi-bin/write.cgi in Anti-Web through 3.8.7, as used on NetBiter / HMS, Ouman EH-net, Alliance System WS100 --> AWU 500, Sauter ERW100F001, Carlo Gavazzi SIU-DLG, AEDILIS SMART-1, SYXTHSENSE WebBiter, ABB SREA, and ASCON DY WebServer devices, allows remote authenticated users to execute arbitrary OS commands via crafted multipart/form-data content, a different vulnerability than CVE-2017-9097.\", \"cwe\": \"None\", \"cve\": \"CVE-2017-17888\", \"keywords\": \"\", \"system\": \"\", \"vendor\": \"ABB\", \"severity\": { \"rvss-score\": 0, \"rvss-vector\": \"\", \"severity-description\": \"\", \"cvss-score\": 9.0, \"cvss-vector\": \"CVSS:3.0/AV:N/AC:L/Au:S/C:C/I:C/A:C\" }, \"links\": [ \"https://vulners.com/cve/CVE-2017-17888\", \"https://github.com/aliasrobotics/RVD/issues/898\" ], \"flaw\": { \"phase\": \"unknown\", \"specificity\": \"N/A\", \"architectural-location\": \"N/A\", \"application\": \"N/A\", \"subsystem\": \"N/A\", \"package\": \"N/A\", \"languages\": \"None\", \"date-detected\": \"\", \"detected-by\": \"\", \"detected-by-method\": \"N/A\", \"date-reported\": \"2017-12-27\", \"reported-by\": \"\", \"reported-by-relationship\": \"N/A\", \"issue\": \"https://github.com/aliasrobotics/RVD/issues/898\", \"reproducibility\": \"\", \"trace\": \"\", \"reproduction\": \"\", \"reproduction-image\": \"\" }, \"exploitation\": { \"description\": \"\", \"exploitation-image\": \"\", \"exploitation-vector\": \"\" }, \"mitigation\": { \"description\": \"\", \"pull-request\": \"\", \"...",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://github.com/MDudek-ICS/AntiWeb_testing-Suite"
+   ]
+  },
+  "CVE-2011-5007": {
+   "id": "rvd:914",
+   "cve_id": "CVE-2011-5007",
+   "item_type": "vuln",
+   "title": "RVD#914: Stack-based buffer overflow in the CmpWebServer component in 3S C",
+   "url": "https://github.com/aliasrobotics/RVD/issues/914",
+   "published": "2019-11-27",
+   "summary": "```yaml { \"id\": 914, \"title\": \"RVD#914: Stack-based buffer overflow in the CmpWebServer component in 3S C\", \"type\": \"vulnerability\", \"description\": \"Stack-based buffer overflow in the CmpWebServer component in 3S CoDeSys 3.4 SP4 Patch 2 and earlier, as used on the ABB AC500 PLC and possibly other products, allows remote attackers to execute arbitrary code via a long URI to TCP port 8080.\", \"cwe\": \"None\", \"cve\": \"CVE-2011-5007\", \"keywords\": \"['robot component: ABB AC500 PLC']\", \"system\": \"ABB AC500 PLC\", \"vendor\": \"ABB\", \"severity\": { \"rvss-score\": 8.5, \"rvss-vector\": \"RVSS:1.0/AV:RN/AC:L/PR:N/UI:R/Y:M/S:U/C:H/I:N/A:L/H:N\", \"severity-description\": \"\", \"cvss-score\": 10.0, \"cvss-vector\": \"CVSS:3.0/AV:N/AC:L/Au:N/C:C/I:C/A:C\" }, \"links\": [ \"https://vulners.com/cve/CVE-2011-5007\", \"https://github.com/aliasrobotics/RVD/issues/914\" ], \"flaw\": { \"phase\": \"unknown\", \"specificity\": \"N/A\", \"architectural-location\": \"N/A\", \"application\": \"N/A\", \"subsystem\": \"N/A\", \"package\": \"N/A\", \"languages\": \"None\", \"date-detected\": \"\", \"detected-by\": \"\", \"detected-by-method\": \"N/A\", \"date-reported\": \"2011-12-25\", \"reported-by\": \"\", \"reported-by-relationship\": \"N/A\", \"issue\": \"https://github.com/aliasrobotics/RVD/issues/914\", \"reproducibility\": \"\", \"trace\": \"\", \"reproduction\": \"\", \"reproduction-image\": \"\" }, \"exploitation\": { \"description\": \"\", \"exploitation-image\": \"\", \"exploitation-vector\": \"\" }, \"mitigation\": { \"description\": \"\", \"pull-request\": \"\", \"date-mitigation\": null } } ```",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://www.exploit-db.com/exploits/18240",
+    "https://www.exploit-db.com/exploits/18187",
+    "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/windows/scada/codesys_web_server.rb"
+   ]
+  },
+  "CVE-2010-0939": {
+   "id": "rvd:915",
+   "cve_id": "CVE-2010-0939",
+   "item_type": "vuln",
+   "title": "Visialis ABB Forum 1.1 stores sensitive information under the web",
+   "url": "https://github.com/aliasrobotics/RVD/issues/915",
+   "published": "2019-11-27",
+   "summary": "```yaml { \"id\": 915, \"title\": \"Visialis ABB Forum 1.1 stores sensitive information under the web\", \"type\": \"vulnerability\", \"description\": \"Visialis ABB Forum 1.1 stores sensitive information under the web root with insufficient access control, which allows remote attackers to download a database via a direct request for fpdb/abb.mdb.\", \"cwe\": \"None\", \"cve\": \"CVE-2010-0939\", \"keywords\": \"\", \"system\": \"\", \"vendor\": \"ABB\", \"severity\": { \"rvss-score\": 0, \"rvss-vector\": \"\", \"severity-description\": \"\", \"cvss-score\": 5.0, \"cvss-vector\": \"CVSS:3.0/AV:N/AC:L/Au:N/C:P/I:N/A:N\" }, \"links\": [ \"https://vulners.com/cve/CVE-2010-0939\", \"https://github.com/aliasrobotics/RVD/issues/915\" ], \"flaw\": { \"phase\": \"unknown\", \"specificity\": \"N/A\", \"architectural-location\": \"N/A\", \"application\": \"N/A\", \"subsystem\": \"N/A\", \"package\": \"N/A\", \"languages\": \"None\", \"date-detected\": \"2010-01-10\", \"detected-by\": \"ViRuSMaN\", \"detected-by-method\": \"N/A\", \"date-reported\": \"2010-03-08\", \"reported-by\": \"\", \"reported-by-relationship\": \"N/A\", \"issue\": \"https://github.com/aliasrobotics/RVD/issues/915\", \"reproducibility\": \"\", \"trace\": \"\", \"reproduction\": \"\", \"reproduction-image\": \"\" }, \"exploitation\": { \"description\": \"\", \"exploitation-image\": \"\", \"exploitation-vector\": \"\" }, \"mitigation\": { \"description\": \"\", \"pull-request\": \"\", \"date-mitigation\": \"2010-03-08\", } } ```",
+   "cvss_score": 0,
+   "cvss_vector": null,
+   "has_poc": true,
+   "known_exploited": null,
+   "exploits": [
+    "https://www.exploit-db.com/exploits/11096"
+   ]
+  }
+ },
+ "done": {
+  "CVE-2025-35027": "TrueFalse",
+  "1eda254fa59d51": "TrueFalse",
+  "GHSA-j9qm-7vhg-6j3h": "FalseFalse",
+  "GHSA-v5vv-xh5g-6h84": "FalseFalse",
+  "GHSA-w7c6-86jx-xr89": "FalseFalse",
+  "GHSA-p8f8-79c6-vgvg": "FalseFalse",
+  "GHSA-rf35-h54v-4g45": "FalseFalse",
+  "e1cb98f4acf18e": "TrueFalse",
+  "7d034da56981ba": "TrueFalse",
+  "79da2fff002c08": "TrueFalse",
+  "CVE-2026-45095": "FalseFalse",
+  "CVE-2026-76639": "TrueFalse",
+  "CVE-2026-77812": "TrueFalse",
+  "CVE-2026-45097": "FalseFalse",
+  "CVE-2026-63340": "FalseFalse",
+  "CVE-2026-38971": "TrueFalse",
+  "CVE-2026-41551": "TrueFalse",
+  "CVE-2026-7415": "TrueFalse",
+  "CVE-2026-25874": "TrueFalse",
+  "61ab2ee3525c9c": "TrueFalse",
+  "CVE-2026-32743": "TrueFalse",
+  "CVE-2026-32707": "TrueFalse",
+  "CVE-2026-32705": "TrueFalse",
+  "CVE-2026-32706": "TrueFalse",
+  "CVE-2026-32708": "TrueFalse",
+  "CVE-2026-32709": "TrueFalse",
+  "CVE-2026-32713": "TrueFalse",
+  "CVE-2026-32724": "TrueFalse",
+  "CVE-2026-26741": "TrueFalse",
+  "CVE-2026-26742": "TrueFalse",
+  "2df350c1faa8fb": "TrueFalse",
+  "CVE-2026-1442": "TrueFalse",
+  "CVE-2026-27509": "TrueFalse",
+  "CVE-2026-27510": "TrueFalse",
+  "CVE-2026-26011": "TrueFalse",
+  "CVE-2025-15150": "TrueFalse",
+  "CVE-2025-65865": "TrueFalse",
+  "CVE-2025-33210": "TrueFalse",
+  "CVE-2025-63829": "TrueFalse",
+  "CVE-2025-13119": "TrueFalse",
+  "CVE-2025-10975": "FalseFalse",
+  "887f968db0e2c1": "TrueFalse",
+  "CVE-2025-52277": "TrueFalse",
+  "580f2970813cbe": "TrueFalse",
+  "GHSA-rfc7-3pxc-c68p": "FalseFalse",
+  "CVE-2025-45466": "TrueFalse",
+  "CVE-2025-45467": "TrueFalse",
+  "CVE-2025-7210": "TrueFalse",
+  "CVE-2025-37928": "TrueFalse",
+  "16246c0e6c813b": "TrueFalse",
+  "CVE-2025-5640": "TrueFalse",
+  "CVE-2025-2894": "TrueFalse",
+  "CVE-2024-10838": "FalseFalse",
+  "78256026b28fe8": "TrueFalse",
+  "CVE-2024-11147": "TrueFalse",
+  "CVE-2024-12078": "TrueFalse",
+  "CVE-2024-12079": "TrueFalse",
+  "CVE-2024-52325": "TrueFalse",
+  "CVE-2024-52327": "TrueFalse",
+  "CVE-2024-52328": "TrueFalse",
+  "CVE-2024-52329": "TrueFalse",
+  "CVE-2024-52330": "TrueFalse",
+  "CVE-2024-52331": "TrueFalse",
+  "CVE-2023-24012": "TrueFalse",
+  "CVE-2024-40427": "TrueFalse",
+  "CVE-2024-38921": "TrueFalse",
+  "CVE-2024-38922": "TrueFalse",
+  "CVE-2024-38923": "TrueFalse",
+  "CVE-2024-38924": "TrueFalse",
+  "CVE-2024-38925": "TrueFalse",
+  "CVE-2024-38926": "TrueFalse",
+  "CVE-2024-38927": "TrueFalse",
+  "CVE-2024-41644": "TrueFalse",
+  "CVE-2024-41645": "TrueFalse",
+  "CVE-2024-41646": "TrueFalse",
+  "CVE-2024-41647": "TrueFalse",
+  "CVE-2024-41648": "TrueFalse",
+  "CVE-2024-41649": "TrueFalse",
+  "CVE-2024-41650": "TrueFalse",
+  "CVE-2024-44852": "TrueFalse",
+  "CVE-2024-44853": "TrueFalse",
+  "CVE-2024-44854": "TrueFalse",
+  "CVE-2024-44855": "TrueFalse"
+ },
+ "alerts": {
+  "CVE-2025-35027": {
+   "id": "CVE-2025-35027",
+   "cve_id": "CVE-2025-35027",
+   "item_type": "cve",
+   "summary": "Multiple robotic products by Unitree sharing a common firmware, including the Go2, G1, H1, and B2 devices, contain a command injection vulnerability. By setting a malicious string when configuring the on-board WiFi via a BLE module of an affected robot, then triggering a restart of the WiFi service, an attacker can ultimately trigger commands to be run as root via the wpa_supplicant_restart.sh shell script.\u00a0All Unitree models use firmware derived from the same codebase (MIT Cheetah), and the two major forks are the G1 (humanoid) and Go2 (quadruped) branches.",
+   "title": "Multiple robotic products by Unitree sharing a common firmware, including the Go2, G1, H1, and B2 devices, contain a command injection vulne",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-35027",
+   "published": "2025-09-26",
+   "score": 7.3,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "Command injection allows running arbitrary root commands via a shell script triggered by WiFi configuration.",
+   "exploit": "https://github.com/Bin4ry/UniPwn",
+   "confirmed": [
+    "Unitree Go2 (firmware <= 1.1.8)",
+    "Unitree B2 (<= 1.1.8)",
+    "Unitree G1 (<= 1.4.4)",
+    "Unitree H1 (<= 1.4.4)"
+   ],
+   "condition": "Attacker within Bluetooth range",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2026-76639": {
+   "id": "CVE-2026-76639",
+   "cve_id": "CVE-2026-76639",
+   "item_type": "cve",
+   "summary": "Unitree G1 EDU firmware through 1.5.2 contains an unauthenticated remote code execution vulnerability that allows network-adjacent attackers to execute arbitrary commands as root by chaining three weaknesses: an unauthenticated WebRTC-to-DDS bridge on TCP port 9991, a static AES-128 key stored with world-readable permissions, and a path traversal flaw in the chat_go knowledge upload API. Attackers can publish DDS control messages to restart the bashrunner service, plant a malicious payload in its script execution directory via path traversal, and trigger execution of that payload as uid 0 through the bashrunner shell subprocess.",
+   "title": "Unitree G1 EDU firmware through 1.5.2 contains an unauthenticated remote code execution vulnerability that allows network-adjacent attackers",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76639",
+   "published": "2026-08-27",
+   "score": 8.8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "The vulnerability affects Unitree G1 EDU firmware versions up to 1.5.2.",
+   "exploit": "https://github.com/OlivierLaflamme/UniBLEed",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2026-7415": {
+   "id": "CVE-2026-7415",
+   "cve_id": "CVE-2026-7415",
+   "item_type": "cve",
+   "summary": "The MQTT broker embedded in Yarbo firmware v2.3.9 is configured to allow anonymous connections with no topic-level read or write ACLs. Any host on the same network can subscribe to sensitive telemetry topics or publish control messages directly to the robot without authentication or authorization of any kind.",
+   "title": "The MQTT broker embedded in Yarbo firmware v2.3.9 is configured to allow anonymous connections with no topic-level read or write ACLs",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-7415",
+   "published": "2026-05-07",
+   "score": 9.8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "The vulnerability exists due to default configuration allowing anonymous connections.",
+   "exploit": "https://github.com/Bin4ry/yarbo-nat-in-my-back-yard",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2026-25874": {
+   "id": "CVE-2026-25874",
+   "cve_id": "CVE-2026-25874",
+   "item_type": "cve",
+   "summary": "LeRobot through 0.6.1 contains an unsafe deserialization vulnerability in the async inference pipeline where pickle.loads() is used to deserialize data received over unauthenticated gRPC channels without TLS in the policy server and robot client components. An unauthenticated network-reachable attacker can achieve arbitrary code execution on the server or client by sending a crafted pickle payload through the SendPolicyInstructions, SendObservations, or GetActions gRPC calls.",
+   "title": "LeRobot through 0.6.1 contains an unsafe deserialization vulnerability in the async inference pipeline where pickle.loads() is used to deser",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-25874",
+   "published": "2026-04-23",
+   "score": 9.8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "Unsafe deserialization via pickle.loads() allows arbitrary code execution.",
+   "exploit": "https://chocapikk.com/posts/2026/lerobot-pickle-rce/",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2026-27509": {
+   "id": "CVE-2026-27509",
+   "cve_id": "CVE-2026-27509",
+   "item_type": "cve",
+   "summary": "Unitree Go2 firmware versions V1.1.7 through V1.1.9, and V1.1.11 (EDU) do not implement DDS authentication or authorization for the Eclipse CycloneDDS topic rt/api/programming_actuator/request handled by actuator_manager.py. A network-adjacent, unauthenticated attacker can join DDS domain 0 and publish a crafted message (api_id=1002) containing arbitrary Python, which the robot writes to disk under /unitree/etc/programming/ and binds to a physical controller keybinding. When the keybinding is pressed, the code executes as root and the binding persists across reboots.",
+   "title": "Unitree Go2 firmware versions V1.1.7 through V1.1.9, and V1.1.11 (EDU) do not implement DDS authentication or authorization for the Eclipse",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-27509",
+   "published": "2026-02-26",
+   "score": 8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "The firmware lacks DDS authentication/authorization allowing arbitrary code execution via crafted messages.",
+   "exploit": "https://boschko.ca/unitree-go2-rce/",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2026-27510": {
+   "id": "CVE-2026-27510",
+   "cve_id": "CVE-2026-27510",
+   "item_type": "cve",
+   "summary": "Unitree Go2 firmware versions 1.1.7 through 1.1.11, when used with the Unitree Go2 Android application (com.unitree.doggo2), are vulnerable to remote code execution due to missing integrity protection and validation of user-created programmes. The Android application stores programs in a local SQLite database (unitree_go2.db, table dog_programme) and transmits the programme_text content, including the pyCode field, to the robot. The robot's actuator_manager.py executes the supplied Python as root without integrity verification or content validation. An attacker with local access to the Android device can tamper with the stored programme record to inject arbitrary Python that executes when the user triggers the program via a controller keybinding, and the malicious binding persists across reboots. Additionally, a malicious program shared through the application's community marketplace can result in arbitrary code execution on any robot that imports and runs it.",
+   "title": "Unitree Go2 firmware versions 1.1.7 through 1.1.11, when used with the Unitree Go2 Android application (com.unitree.doggo2), are vulnerable",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-27510",
+   "published": "2026-02-26",
+   "score": 9.6,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "The vulnerability affects Unitree Go2 robots running specific firmware versions when used with the Android application.",
+   "exploit": "https://boschko.ca/unitree-go2-rce/",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2025-45466": {
+   "id": "CVE-2025-45466",
+   "cve_id": "CVE-2025-45466",
+   "item_type": "cve",
+   "summary": "Unitree Go1 <= Go1_2022_05_11 is vulnerale to Incorrect Access Control due to authentication credentials being hardcoded in plaintext.",
+   "title": "Unitree Go1 <= Go1_2022_05_11 is vulnerale to Incorrect Access Control due to authentication credentials being hardcoded in plaintext.",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-45466",
+   "published": "2025-07-25",
+   "score": 8.8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "The vulnerability affects units up to version Go1_2022_05_11.",
+   "exploit": "https://github.com/zgsnj123/CVE-2025-45466",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2025-45467": {
+   "id": "CVE-2025-45467",
+   "cve_id": "CVE-2025-45467",
+   "item_type": "cve",
+   "summary": "Unitree Go1 <= Go1_2022_05_11 is vulnerable to Insecure Permissions as the firmware update functionality (via Wi-Fi/Ethernet) implements an insecure verification mechanism that solely relies on MD5 checksums for firmware integrity validation.",
+   "title": "Unitree Go1 <= Go1_2022_05_11 is vulnerable to Insecure Permissions as the firmware update functionality (via Wi-Fi/Ethernet) implements an",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-45467",
+   "published": "2025-07-25",
+   "score": 7.1,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "The firmware update mechanism uses insecure MD5 checksums for verification.",
+   "exploit": "https://github.com/zgsnj123/CVE-2025-45467/tree/main",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2024-52331": {
+   "id": "CVE-2024-52331",
+   "cve_id": "CVE-2024-52331",
+   "item_type": "cve",
+   "summary": "ECOVACS robot lawnmowers and vacuums use a deterministic symmetric key to decrypt firmware updates. An attacker can create and encrypt malicious firmware that will be successfully decrypted and installed by the robot.",
+   "title": "ECOVACS robot lawnmowers and vacuums use a deterministic symmetric key to decrypt firmware updates",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-52331",
+   "published": "2025-01-23",
+   "score": 7.5,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "An attacker can create and encrypt malicious firmware that will be successfully decrypted and installed by the robot.",
+   "exploit": "https://dontvacuum.me/talks/37c3-2023/37c3-vacuuming-and-mowing.pdf",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2024-38921": {
+   "id": "CVE-2024-38921",
+   "cve_id": "CVE-2024-38921",
+   "item_type": "cve",
+   "summary": "Open Robotics Robotic Operating System 2 (ROS2) and Nav2 humble versions were discovered to contain a use-after-free via the nav2_amcl process. This vulnerability is triggered via remotely sending a request for change the value of dynamic-parameter`/amcl z_rand ` .",
+   "title": "Open Robotics Robotic Operating System 2 (ROS2) and Nav2 humble versions were discovered to contain a use-after-free via the nav2_amcl proce",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38921",
+   "published": "2024-12-06",
+   "score": 9.8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "The vulnerability affects ROS2 and Nav2 humble versions via a remote use-after-free in the nav2_amcl process.",
+   "exploit": "https://github.com/ros-navigation/navigation2/issues/4379",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2024-38922": {
+   "id": "CVE-2024-38922",
+   "cve_id": "CVE-2024-38922",
+   "item_type": "cve",
+   "summary": "Open Robotics Robotic Operating System 2 (ROS2) and Nav2 humble version was discovered to contain a heap overflow in the nav2_amcl process. This vulnerability is triggered via sending a crafted message to the component /initialpose.",
+   "title": "Open Robotics Robotic Operating System 2 (ROS2) and Nav2 humble version was discovered to contain a heap overflow in the nav2_amcl process",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38922",
+   "published": "2024-12-06",
+   "score": 9.8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "A heap overflow vulnerability exists in the nav2_amcl process of ROS2 Humble.",
+   "exploit": "https://github.com/open-navigation/navigation2/issues/4307",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2024-38923": {
+   "id": "CVE-2024-38923",
+   "cve_id": "CVE-2024-38923",
+   "item_type": "cve",
+   "summary": "Open Robotics Robotic Operating System 2 (ROS2) and Nav2 humble versions were discovered to contain a use-after-free via the nav2_amcl process. This vulnerability is triggered via remotely sending a request to change the value of dynamic-parameter`/amcl odom_frame_id` .",
+   "title": "Open Robotics Robotic Operating System 2 (ROS2) and Nav2 humble versions were discovered to contain a use-after-free via the nav2_amcl proce",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38923",
+   "published": "2024-12-06",
+   "score": 9.8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "The vulnerability affects ROS2 and Nav2 humble versions via a remote parameter change.",
+   "exploit": "https://github.com/ros-navigation/navigation2/issues/4379",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2024-38924": {
+   "id": "CVE-2024-38924",
+   "cve_id": "CVE-2024-38924",
+   "item_type": "cve",
+   "summary": "Open Robotics Robotic Operating System 2 (ROS2) and Nav2 humble versions were discovered to contain a use-after-free via the nav2_amcl process. This vulnerability is triggered via remotely sending a request to change the value of dynamic-parameter`/amcl laser_model_type` .",
+   "title": "Open Robotics Robotic Operating System 2 (ROS2) and Nav2 humble versions were discovered to contain a use-after-free via the nav2_amcl proce",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38924",
+   "published": "2024-12-06",
+   "score": 9.8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "The vulnerability affects ROS2 and Nav2 humble versions via a remote parameter change.",
+   "exploit": "https://github.com/ros-navigation/navigation2/issues/4379",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2024-38925": {
+   "id": "CVE-2024-38925",
+   "cve_id": "CVE-2024-38925",
+   "item_type": "cve",
+   "summary": "Open Robotics Robotic Operating System 2 (ROS2) and Nav2 humble versions were discovered to contain a use-after-free via the nav2_amcl process. This vulnerability is triggered via remotely sending a request for change the value of dynamic-parameter`/amcl z_max` .",
+   "title": "Open Robotics Robotic Operating System 2 (ROS2) and Nav2 humble versions were discovered to contain a use-after-free via the nav2_amcl proce",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38925",
+   "published": "2024-12-06",
+   "score": 9.8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "The vulnerability affects ROS2 and Nav2 humble versions via a use-after-free in the nav2_amcl process triggered by remote parameter changes.",
+   "exploit": "https://github.com/ros-navigation/navigation2/issues/4379",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2024-38926": {
+   "id": "CVE-2024-38926",
+   "cve_id": "CVE-2024-38926",
+   "item_type": "cve",
+   "summary": "Open Robotics Robotic Operating System 2 (ROS2) and Nav2 humble versions were discovered to contain a use-after-free via the nav2_amcl process. This vulnerability is triggered via remotely sending a request for change the value of dynamic-parameter `/amcl z_short`.",
+   "title": "Open Robotics Robotic Operating System 2 (ROS2) and Nav2 humble versions were discovered to contain a use-after-free via the nav2_amcl proce",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38926",
+   "published": "2024-12-06",
+   "score": 9.8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "A use-after-free vulnerability in ROS2 Nav2 humble triggered by remote parameter changes.",
+   "exploit": "https://github.com/ros-navigation/navigation2/issues/4379",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2024-38927": {
+   "id": "CVE-2024-38927",
+   "cve_id": "CVE-2024-38927",
+   "item_type": "cve",
+   "summary": "Open Robotics Robotic Operating System 2 (ROS2) and Nav2 humble versions were discovered to contain a use-after-free via the nav2_amcl process. This vulnerability is triggered via remotely sending a request to change the value of dynamic-parameter `/amcl do_beamskip`.",
+   "title": "Open Robotics Robotic Operating System 2 (ROS2) and Nav2 humble versions were discovered to contain a use-after-free via the nav2_amcl proce",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38927",
+   "published": "2024-12-06",
+   "score": 9.8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "The vulnerability affects ROS2 and Nav2 humble versions via a remote parameter change.",
+   "exploit": "https://github.com/ros-navigation/navigation2/issues/4379",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2024-41644": {
+   "id": "CVE-2024-41644",
+   "cve_id": "CVE-2024-41644",
+   "item_type": "cve",
+   "summary": "Insecure Permissions vulnerability in Open Robotics Robotic Operating System 2 ROS2 navigation2 v.humble allows an attacker to execute arbitrary code via the dyn_param_handler_ component.",
+   "title": "Insecure Permissions vulnerability in Open Robotics Robotic Operating System 2 ROS2 navigation2 v.humble allows an attacker to execute arbit",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-41644",
+   "published": "2024-12-06",
+   "score": 9.8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "This vulnerability allows arbitrary code execution in ROS2 navigation2 v.humble due to insecure permissions.",
+   "exploit": "https://github.com/ros-navigation/navigation2/issues/4496",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2024-41645": {
+   "id": "CVE-2024-41645",
+   "cve_id": "CVE-2024-41645",
+   "item_type": "cve",
+   "summary": "Insecure Permissions vulnerability in Open Robotics Robotic Operating System 2 ROS2 navigation2 v.humble allows an attacker to execute arbitrary code via a crafted script to the nav2__amcl.",
+   "title": "Insecure Permissions vulnerability in Open Robotics Robotic Operating System 2 ROS2 navigation2 v.humble allows an attacker to execute arbit",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-41645",
+   "published": "2024-12-06",
+   "score": 9.8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "A vulnerability allowing arbitrary code execution via a crafted script in ROS2 navigation2.",
+   "exploit": "https://github.com/ros-navigation/navigation2/issues/4497",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2024-41646": {
+   "id": "CVE-2024-41646",
+   "cve_id": "CVE-2024-41646",
+   "item_type": "cve",
+   "summary": "Insecure Permissions vulnerability in Open Robotics Robotic Operating System 2 ROS2 navigation2 v.humble allows an attacker to execute arbitrary code via a crafted script to the nav2_dwb_controller.",
+   "title": "Insecure Permissions vulnerability in Open Robotics Robotic Operating System 2 ROS2 navigation2 v.humble allows an attacker to execute arbit",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-41646",
+   "published": "2024-12-06",
+   "score": 9.8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "A vulnerability allowing arbitrary code execution via a crafted script in ROS2 navigation.",
+   "exploit": "https://github.com/ros-navigation/navigation2/issues/4437",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2024-41647": {
+   "id": "CVE-2024-41647",
+   "cve_id": "CVE-2024-41647",
+   "item_type": "cve",
+   "summary": "Insecure Permissions vulnerability in Open Robotics Robotic Operating System 2 ROS2 navigation2 v.humble allows an attacker to execute arbitrary code via a crafted script to the nav2_mppi_controller.",
+   "title": "Insecure Permissions vulnerability in Open Robotics Robotic Operating System 2 ROS2 navigation2 v.humble allows an attacker to execute arbit",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-41647",
+   "published": "2024-12-06",
+   "score": 9.8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "A vulnerability allowing arbitrary code execution via a crafted script in ROS2 navigation.",
+   "exploit": "https://github.com/ros-navigation/navigation2/issues/4436",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2024-41648": {
+   "id": "CVE-2024-41648",
+   "cve_id": "CVE-2024-41648",
+   "item_type": "cve",
+   "summary": "Insecure Permissions vulnerability in Open Robotics Robotic Operating System 2 ROS2 navigation2 v.humble allows an attacker to execute arbitrary code via a crafted script to the nav2_regulated_pure_pursuit_controller.",
+   "title": "Insecure Permissions vulnerability in Open Robotics Robotic Operating System 2 ROS2 navigation2 v.humble allows an attacker to execute arbit",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-41648",
+   "published": "2024-12-06",
+   "score": 9.8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "A vulnerability allowing arbitrary code execution via a crafted script in ROS2 navigation.",
+   "exploit": "https://github.com/ros-navigation/navigation2/issues/4438",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2024-41649": {
+   "id": "CVE-2024-41649",
+   "cve_id": "CVE-2024-41649",
+   "item_type": "cve",
+   "summary": "Insecure Permissions vulnerability in Open Robotics Robotic Operating System 2 ROS2 navigation2 v.humble allows an attacker to execute arbitrary code via a crafted script to the executor_thread_.",
+   "title": "Insecure Permissions vulnerability in Open Robotics Robotic Operating System 2 ROS2 navigation2 v.humble allows an attacker to execute arbit",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-41649",
+   "published": "2024-12-06",
+   "score": 9.8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "A vulnerability allowing arbitrary code execution via a crafted script in ROS2 navigation.",
+   "exploit": "https://github.com/open-navigation/navigation2/issues/4323",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2024-41650": {
+   "id": "CVE-2024-41650",
+   "cve_id": "CVE-2024-41650",
+   "item_type": "cve",
+   "summary": "Insecure Permissions vulnerability in Open Robotics Robotic Operating System 2 ROS2 navigation2 v.humble allows an attacker to execute arbitrary code via a crafted script to the nav2_costmap_2d.",
+   "title": "Insecure Permissions vulnerability in Open Robotics Robotic Operating System 2 ROS2 navigation2 v.humble allows an attacker to execute arbit",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-41650",
+   "published": "2024-12-06",
+   "score": 9.8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "A vulnerability allowing arbitrary code execution via a crafted script in ROS2 navigation.",
+   "exploit": "https://github.com/ros-navigation/navigation2/issues/4489",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2024-44852": {
+   "id": "CVE-2024-44852",
+   "cve_id": "CVE-2024-44852",
+   "item_type": "cve",
+   "summary": "Open Robotics Robotic Operating System 2 ROS2 navigation2 v.humble was discovered to contain a segmentation violation via the component theta_star::ThetaStar::isUnsafeToPlan().",
+   "title": "Open Robotics Robotic Operating System 2 ROS2 navigation2 v.humble was discovered to contain a segmentation violation via the component thet",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-44852",
+   "published": "2024-12-06",
+   "score": 9.8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "A segmentation violation was discovered in the ROS2 navigation component.",
+   "exploit": "https://github.com/open-navigation/navigation2/issues/4464",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  }
+ },
+ "resolved": {
+  "CVE-2026-26741": {
+   "id": "CVE-2026-26741",
+   "cve_id": "CVE-2026-26741",
+   "item_type": "cve",
+   "summary": "PX4 Autopilot versions 1.12.x through 1.15.x contain a logic flaw in the mode switching mechanism. When switching from Auto mode to Manual mode while the drone is in the \"ARMED\" state (after landing and before the automatic disarm triggered by the COM_DISARM_LAND parameter), the system lacks a throttle threshold safety check for the physical throttle stick. This flaw can directly cause the drone to lose control, experience rapid uncontrolled ascent (flyaway), and result in property damage",
+   "title": "PX4 Autopilot versions 1.12.x through 1.15.x contain a logic flaw in the mode switching mechanism",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-26741",
+   "published": "2026-03-10",
+   "score": 8.1,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "The vulnerability affects PX4 Autopilot drones by allowing uncontrolled ascent when switching modes while armed.",
+   "exploit": "https://github.com/npuwyw/PX4-Autopilot/blob/audit-v1.12.3-mode-transition-logic-flaw/PX4_Autopilot_Mode_Switching_Logic_Vulnerability.md",
+   "confirmed": [],
+   "condition": "",
+   "versions": [
+    {
+     "affected": "see the advisory",
+     "fixed": "1.16.0"
+    }
+   ],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2026-26742": {
+   "id": "CVE-2026-26742",
+   "cve_id": "CVE-2026-26742",
+   "item_type": "cve",
+   "summary": "PX4 Autopilot versions 1.12.x through 1.15.x contain a protection mechanism failure in the \"Re-arm Grace Period\" logic. The system incorrectly applies the in-air emergency re-arm logic to ground scenarios. If a pilot switches to Manual mode and re-arms within 5 seconds (default configuration) of an automatic landing, the system bypasses all pre-flight safety checks, including the throttle threshold check. This allows for an immediate high-thrust takeoff if the throttle stick is raised, leading to loss of control.",
+   "title": "PX4 Autopilot versions 1.12.x through 1.15.x contain a protection mechanism failure in the \"Re-arm Grace Period\" logic",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-26742",
+   "published": "2026-03-10",
+   "score": 8.1,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "The vulnerability affects PX4 Autopilot software running on drones.",
+   "exploit": "https://github.com/npuwyw/PX4-Autopilot/blob/audit-v1.12.3-mode-transition-logic-flaw/PX4_Autopilot_Mode_Switching_Logic_Vulnerability.md",
+   "confirmed": [],
+   "condition": "",
+   "versions": [
+    {
+     "affected": "see the advisory",
+     "fixed": "1.16.0"
+    }
+   ],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2024-52325": {
+   "id": "CVE-2024-52325",
+   "cve_id": "CVE-2024-52325",
+   "item_type": "cve",
+   "summary": "ECOVACS robot lawnmowers and vacuums are vulnerable to command injection via SetNetPin() over an unauthenticated BLE connection.",
+   "title": "ECOVACS robot lawnmowers and vacuums are vulnerable to command injection via SetNetPin() over an unauthenticated BLE connection.",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-52325",
+   "published": "2025-01-23",
+   "score": 9.6,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "Command injection via unauthenticated BLE connection.",
+   "exploit": "https://dontvacuum.me/talks/DEFCON32/DEFCON32_reveng_hacking_ecovacs_robots.pdf",
+   "confirmed": [],
+   "condition": "",
+   "versions": [
+    {
+     "affected": "see the advisory",
+     "fixed": "1.17.0, 1.2.120, 1.36.187, 1.38.0, 1.49.0, 1.70.0, 1.76.6, 1.81.10, 1.93.0, 1.95.0"
+    }
+   ],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  },
+  "CVE-2024-52329": {
+   "id": "CVE-2024-52329",
+   "cve_id": "CVE-2024-52329",
+   "item_type": "cve",
+   "summary": "ECOVACS HOME mobile app plugins for specific robots do not properly validate TLS certificates. An unauthenticated attacker can read or modify TLS traffic and obtain authentication tokens.",
+   "title": "ECOVACS HOME mobile app plugins for specific robots do not properly validate TLS certificates",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-52329",
+   "published": "2025-01-23",
+   "score": 7.4,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "The vulnerability affects ECOVACS HOME mobile app plugins for specific robots.",
+   "exploit": "https://dontvacuum.me/talks/37c3-2023/37c3-vacuuming-and-mowing.pdf",
+   "confirmed": [],
+   "condition": "",
+   "versions": [
+    {
+     "affected": "see the advisory",
+     "fixed": "3.0.0"
+    }
+   ],
+   "possible": [],
+   "exploited": false,
+   "level": "alert"
+  }
+ },
+ "checked": "2026-12-27T12:44+00:00"
+}
