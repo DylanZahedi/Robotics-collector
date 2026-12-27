@@ -1,0 +1,62 @@
+name: AI triage
+
+on:
+  workflow_run:                    # copy new.jsonl into the queue before it is rewritten
+    workflows: ["Daily collection"]
+    types: [completed]
+  schedule:
+    - cron: "23 */3 * * *"         # work off the queue and look for fixes
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: ai-triage
+  cancel-in-progress: false
+
+jobs:
+  triage:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - run: python3 -m unittest discover -s ai
+      - uses: actions/cache@v4
+        with:
+          path: ~/.ollama/models
+          key: ollama-qwen3.5-4b
+      - name: Start model
+        env:
+          OLLAMA_MODELS: /home/runner/.ollama/models
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          timeout 60 bash -c 'until curl -sf http://127.0.0.1:11434/api/version; do sleep 1; done'
+          ollama pull qwen3.5:4b
+      - run: python3 ai/triage.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ai_alerts.json
+          git diff --cached --quiet && exit 0
+          git commit -m "data: AI triage $(date -u +%F)"
+          git pull --rebase
+          git push
+      - name: Open an issue for each new alert
+        run: |
+          jq -r '[.alerts[]] | sort_by(.published) | reverse | .[:10][] | [.id, .url] | @tsv' data/ai_alerts.json |
+          while IFS=$'\t' read -r id url; do
+            found=$(gh issue list --state all --search "\"$id\" in:title" --json number --jq length)
+            [ "$found" = 0 ] && gh issue create --title "EXPLOITABLE: $id" --body "$url"
+            true
+          done

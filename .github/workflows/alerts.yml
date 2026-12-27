@@ -8,7 +8,6 @@ on:
     types: [completed]
 permissions:
   contents: write
-  issues: write
 concurrency:
   group: alerts
 jobs:
@@ -33,11 +32,3 @@ jobs:
           git commit -m "data: security alerts"
           git pull --rebase
           git push
-      - name: Open an issue for each new critical alert
-        run: |
-          jq -r '[.records[] | select(.banner)][:10][] | [.id, .url] | @tsv' data/alerts.json |
-          while IFS=$'\t' read -r id url; do
-            found=$(gh issue list --state all --search "\"$id\" in:title" --json number --jq length)
-            [ "$found" = 0 ] && gh issue create --title "EXPLOITABLE: $id" --body "$url"
-            true
-          done

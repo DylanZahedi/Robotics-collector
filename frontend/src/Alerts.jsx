@@ -1,12 +1,29 @@
 import { useEffect, useState } from 'react';
 
-const files = import.meta.glob('../../data/alerts.json', { eager: true, query: '?url', import: 'default' });
-const url = Object.values(files)[0];
+const files = import.meta.glob(['../../data/alerts.json', '../../data/ai_alerts.json'], { eager: true, query: '?url', import: 'default' });
+const fetchJson = (name) => {
+  const url = files[`../../data/${name}`];
+  return url ? fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null);
+};
+
+// The red banner comes from the AI triage only. A fixed flaw moves to the older tab.
+function merge(data, ai) {
+  if (!data) return null;
+  const records = new Map(data.records.map((r) => [r.id, { ...r, banner: false }]));
+  const put = (r, flags) => {
+    const old = records.get(r.id);
+    records.set(r.id, { ...old, ...r, ...flags, products: old?.products ?? [], possible: old?.possible ?? [],
+      versions: r.versions.length ? r.versions : old?.versions ?? [] });
+  };
+  Object.values(ai?.alerts ?? {}).forEach((r) => put(r, { banner: true, backlog: false }));
+  Object.values(ai?.resolved ?? {}).forEach((r) => put(r, { banner: false, backlog: true }));
+  return { ...data, records: [...records.values()] };
+}
 
 export function useAlerts() {
   const [data, setData] = useState(null);
   useEffect(() => {
-    if (url) fetch(url).then((r) => (r.ok ? r.json() : null)).then(setData).catch(() => {});
+    Promise.all([fetchJson('alerts.json'), fetchJson('ai_alerts.json')]).then(([rules, ai]) => setData(merge(rules, ai)));
   }, []);
   return data;
 }
@@ -30,6 +47,7 @@ function Entry({ r }) {
       <a href={r.url} target="_blank" rel="noreferrer">{r.id}: {r.title}</a>
       <p>{r.evidence?.join(' · ') || 'No exploit evidence found'} · CVSS {r.score ?? 'not rated'} · Published {r.published || 'unknown'}</p>
       {!r.versions.some((v) => v.fixed) && <p><strong>No fixed version listed here.</strong> Check with the vendor.</p>}
+      {r.why && <p>AI assessment: {r.why}</p>}
       {r.confirmed?.length > 0 && <p><strong>Confirmed robots:</strong> {r.confirmed.join(', ')}</p>}
       {r.possible?.map((x) => <p key={x.robot}><strong>Possibly:</strong> {x.robot}, {x.when} (<a href={x.source} target="_blank" rel="noreferrer">source</a>)</p>)}
       {r.condition && <p>Condition: {r.condition}</p>}

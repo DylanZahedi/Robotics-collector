@@ -140,6 +140,7 @@ func (s *Store) merge(id string, other EvidenceItem) {
 		bonus += 15
 	}
 	if bonus > 0 {
+		it.UpdatedAt = time.Now().UTC().Format(time.RFC3339)
 		it.EvidenceScore = min(100, it.EvidenceScore+bonus)
 		it.Relevance = relevanceFor(it.EvidenceScore)
 	}
@@ -262,13 +263,13 @@ func (s *Store) Save() error {
 	return s.saveNew(filepath.Join(dir, "new.jsonl"), time.Now().UTC())
 }
 
-// saveNew rewrites new.jsonl with the records first collected today. A second run
+// saveNew rewrites new.jsonl with the records collected, or newly exploitable, today. A second run
 // on the same day keeps the first run's records; the next day starts empty.
 func (s *Store) saveNew(path string, now time.Time) error {
 	today := now.Format("2006-01-02")
 	var fresh []EvidenceItem
 	for _, it := range s.items {
-		if strings.HasPrefix(it.CollectedAt, today) {
+		if strings.HasPrefix(it.CollectedAt, today) || strings.HasPrefix(it.UpdatedAt, today) {
 			fresh = append(fresh, it)
 		}
 	}

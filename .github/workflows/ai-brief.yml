@@ -45,7 +45,7 @@ jobs:
 
       - name: Write brief
         working-directory: backend
-        run: go run ./brief -db ../data/items.jsonl -out ../data/ai_brief.json
+        run: go run ./brief -db ../data/new.jsonl -out ../data/ai_brief.json
 
       - name: Model log
         if: failure()

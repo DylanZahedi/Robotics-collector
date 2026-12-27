@@ -31,6 +31,7 @@ type EvidenceItem struct {
 	TriageStatus   TriageStatus `json:"triage_status"`
 	CuratorNotes   string       `json:"curator_notes,omitempty"`
 	CollectedAt    string       `json:"collected_at"`
+	UpdatedAt      string       `json:"updated_at,omitempty"` // last time exploit evidence appeared
 	PhysicalAI     bool         `json:"physical_ai"`
 	KnownExploited bool         `json:"known_exploited,omitempty"`
 	SeenIn         []string     `json:"seen_in,omitempty"`

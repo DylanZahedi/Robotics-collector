@@ -90,7 +90,7 @@ func ask(host, model string, it Item) (relevant bool, line string, err error) {
 }
 
 func main() {
-	db := flag.String("db", "../data/items.jsonl", "records")
+	db := flag.String("db", "../data/new.jsonl", "records")
 	outPath := flag.String("out", "../data/ai_brief.json", "output")
 	model := flag.String("model", "qwen3.5:4b", "Ollama model")
 	host := flag.String("host", "http://127.0.0.1:11434", "Ollama address")
