@@ -21,7 +21,7 @@
       "published": "2026-12-04",
       "evidence_score": 66,
       "known_exploited": false,
-      "line": "Empty advertisement globs in rosbridge_suite fail to enforce deny-all, allowing Mallory to advertise actions or services under /rosapi/*."
+      "line": "Empty service and action advertisement globs in rosbridge_suite fail to enforce deny-all, allowing Mallory to advertise actions or services under /rosapi/*."
     },
     {
       "id": "nvd:CVE-2026-155258",
