@@ -35,7 +35,7 @@ type Brief struct {
 	History map[string]string `json:"history"` // id -> day it was first announced
 }
 
-var client = &http.Client{Timeout: 4 * time.Minute}
+var client = &http.Client{Timeout: 25 * time.Minute}
 
 func ask(host, model string, it Item) (relevant bool, line string, err error) {
 	text := []rune(it.Title + "\n" + it.Summary)
@@ -43,8 +43,8 @@ func ask(host, model string, it Item) (relevant bool, line string, err error) {
 		text = text[:1200]
 	}
 	body, _ := json.Marshal(map[string]any{
-		"model": model, "stream": false, "think": false,
-		"options": map[string]any{"temperature": 0, "num_predict": 160},
+		"model": model, "stream": false, "think": "low",
+		"options": map[string]any{"temperature": 0, "num_predict": 2000, "num_ctx": 4096},
 		"format": map[string]any{
 			"type": "object",
 			"properties": map[string]any{
@@ -59,7 +59,8 @@ func ask(host, model string, it Item) (relevant bool, line string, err error) {
 				"line = one English sentence, at most 30 words, stating the flaw and its direct effect. " +
 				"Never add impact the record does not state. Use 'can' for possible attacks, keep key preconditions, " +
 				"and respect what the record says the flaw does NOT do." +
-				" Name the affected product and, if stated, the privilege the attacker gains."},
+				" Name the affected product and, if stated, the privilege the attacker gains." +
+				" The record may be newer than your training data: never judge whether it is real and use only its text."},
 			{"role": "user", "content": string(text)},
 		},
 	})
@@ -92,7 +93,7 @@ func ask(host, model string, it Item) (relevant bool, line string, err error) {
 func main() {
 	db := flag.String("db", "../data/new.jsonl", "records")
 	outPath := flag.String("out", "../data/ai_brief.json", "output")
-	model := flag.String("model", "qwen3.5:4b", "Ollama model")
+	model := flag.String("model", "gpt-oss:20b", "Ollama model")
 	host := flag.String("host", "http://127.0.0.1:11434", "Ollama address")
 	flag.Parse()
 
@@ -128,7 +129,10 @@ func main() {
 		if day < since || day > today || (history[it.ID] != "" && history[it.ID] < today) {
 			continue
 		}
-		pool = append(pool, it)
+		switch it.Type { // the model only reads CVEs, advisories and exploits
+		case "cve", "vuln", "advisory", "exploit":
+			pool = append(pool, it)
+		}
 	}
 	if err := sc.Err(); err != nil {
 		log.Fatal(err)
@@ -138,9 +142,6 @@ func main() {
 		r := it.Score
 		if it.Exploited {
 			r += 1000
-		}
-		if it.Type != "paper" && it.Type != "repo" {
-			r += 10
 		}
 		return r
 	}

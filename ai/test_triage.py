@@ -1,5 +1,5 @@
 import datetime as dt, unittest
-import triage
+import pages, triage
 
 def item(**k):
     return {'id': 'nvd:CVE-1', 'cve_id': 'CVE-1', 'item_type': 'cve', 'title': 'robot RCE', 'url': 'u', 'published': '2026-08-27',
@@ -7,7 +7,7 @@ def item(**k):
 
 def answer(**k):
     return {'robot': True, 'reach': 'nearby_radio', 'impact': 'code_execution', 'default_or_hardcoded_credentials': False,
-            'needs_non_default_setting': False, 'setting_quote': '', 'fixed_version': '', 'fix_quote': '', 'reason': 'r', **k}
+            'needs_non_default_setting': False, 'setting_quote': '', 'impact_quote': 'remote code execution', 'fixed_version': '', 'fix_quote': '', 'reason': 'r', **k}
 
 def state():
     return {'queue': {}, 'done': {}, 'alerts': {}, 'resolved': {}}
@@ -44,6 +44,45 @@ class Triage(unittest.TestCase):
         self.assertFalse(triage.decide(item(cvss_vector='CVSS:3.1/AV:N/PR:N/C:N/I:N/A:H'), answer(), {}))
         # an invented quote does not hide a flaw
         self.assertTrue(triage.decide(item(), answer(needs_non_default_setting=True, setting_quote='only when debug is on'), {}))
+
+    def test_alert_needs_proof_in_the_text(self):
+        x = item(title='robot bug', summary='A crash in the planner.')
+        self.assertFalse(triage.decide(x, answer(), {}))  # the quote is not in the text
+        self.assertFalse(triage.decide(x, answer(impact_quote='A crash in the planner.'), {}))
+        self.assertTrue(triage.decide(x, answer(), {}, web='This gives remote code execution.'))
+        # a linked page cannot clear a flaw by claiming it needs a setting
+        a = answer(needs_non_default_setting=True, setting_quote='only when debug is on')
+        self.assertTrue(triage.decide(item(), a, {}, web='only when debug is on'))
+        self.assertFalse(triage.decide(item(), a, {}, official='only when debug is on'))
+
+    def test_rules_change_judges_old_alerts_again(self):
+        s = state()
+        triage.ingest(s, [item()], {})
+        triage.run(s, {}, TODAY, model=lambda t: answer(), fix_of=lambda r, m: '')
+        triage.migrate(s)
+        self.assertEqual((list(s['alerts']), list(s['queue']), s['done']), (['CVE-1'], ['CVE-1'], {}))
+        triage.run(s, {}, TODAY, model=lambda t: answer(impact='denial_of_service'), fix_of=lambda r, m: '')
+        self.assertEqual((s['alerts'], s['queue']), ({}, {}))
+
+    def test_model_reads_the_fetched_pages(self):
+        def get(url, headers={}):
+            return {'vulnerabilities': [{'cve': {'descriptions': [{'lang': 'en', 'value': 'Official words.'}],
+                    'references': [{'url': 'https://example.org/poc'}],
+                    'metrics': {'cvssMetricV31': [{'cvssData': {'vectorString': 'CVSS:3.1/AV:N/PR:N'}}]}}}]}
+        s, seen = state(), []
+        triage.ingest(s, [item(cvss_vector=None)], {})
+        def model(text):
+            seen.append(text)
+            return answer()
+        triage.run(s, {}, TODAY, model=model, fix_of=lambda r, m: '',
+                   context=lambda x: pages.gather(x, get, fetch=lambda url: 'Page words.'))
+        self.assertIn('Official words.', seen[0])
+        self.assertIn('Page words.', seen[0])
+        self.assertEqual(s['alerts']['CVE-1']['cvss_vector'], 'CVSS:3.1/AV:N/PR:N')
+
+    def test_private_and_plain_links_are_not_fetched(self):
+        for url in ('http://example.org/', 'https://127.0.0.1/', 'https://169.254.169.254/x', 'file:///etc/passwd'):
+            self.assertFalse(pages.public(url), url)
 
     def test_only_records_with_exploit_evidence_are_queued(self):
         s = state()

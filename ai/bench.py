@@ -33,7 +33,7 @@ def post(url, body):  # keeps Ollama's timing numbers
 t.post = post
 
 def main():
-    with open('data/items.jsonl') as f:
+    with open(t.NEW) as f:
         records = [json.loads(line) for line in f if line.strip()]
     with open(t.ROBOTS) as f:
         confirmed = {c['cve']: c for c in json.load(f)['confirmed']}

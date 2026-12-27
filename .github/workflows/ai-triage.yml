@@ -20,7 +20,7 @@ jobs:
   triage:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     env:
       GITHUB_TOKEN: ${{ github.token }}
       GH_TOKEN: ${{ github.token }}
@@ -29,10 +29,11 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
       - run: python3 -m unittest discover -s ai
-      - uses: actions/cache@v4
-        with:
-          path: ~/.ollama/models
-          key: ollama-qwen3.5-4b
+      - name: Add swap (the model needs about 14 GB of the runner's 16)
+        run: |
+          sudo fallocate -l 8G /mnt/model.swap && sudo chmod 600 /mnt/model.swap \
+            && sudo mkswap /mnt/model.swap && sudo swapon /mnt/model.swap || echo "no extra swap"
+
       - name: Start model
         env:
           OLLAMA_MODELS: /home/runner/.ollama/models
@@ -41,13 +42,14 @@ jobs:
           sudo systemctl stop ollama || true
           nohup ollama serve > /tmp/ollama.log 2>&1 &
           timeout 60 bash -c 'until curl -sf http://127.0.0.1:11434/api/version; do sleep 1; done'
-          ollama pull qwen3.5:4b
+          ollama pull gpt-oss:20b
       - run: python3 ai/triage.py
       - name: Commit
+        if: always()          # keep what was judged even if the job ran out of time
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ai_alerts.json
+          [ -f data/ai_alerts.json ] && git add data/ai_alerts.json
           git diff --cached --quiet && exit 0
           git commit -m "data: AI triage $(date -u +%F)"
           git pull --rebase
