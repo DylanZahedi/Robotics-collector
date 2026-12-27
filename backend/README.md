@@ -4,7 +4,9 @@
 cp .env.example .env        # Windows: copy .env.example .env
 # then put your keys in .env
 
-go run . -days 30
+go run .                     # first run: full history; later runs: only new records
+go run . -backfill           # collect the full history again
+go run . -days 30            # manual window; does not change data/state.json
 go run . -days 90 -only arxiv,openalex,semanticscholar
 go run . -skip nvd
 go run . -exploit-days 730   # default for exploit indexes: all history

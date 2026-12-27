@@ -13,6 +13,7 @@ var defaultConfig []byte
 // Config lists the queries, packages and feeds to collect. Edit sources.json to add more.
 type Config struct {
 	NVDKeywords            []string     `json:"nvd_keywords"`
+	NVDCVEIDs              []string     `json:"nvd_cve_ids"`
 	ArxivQueries           []string     `json:"arxiv_queries"`
 	OpenAlexQueries        []string     `json:"openalex_queries"`
 	SemanticScholarQueries []string     `json:"semanticscholar_queries"`

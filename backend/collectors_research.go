@@ -36,7 +36,7 @@ func collectArxiv(ctx context.Context, env *Env) ([]Candidate, error) {
 	return each(ctx, env.Cfg.ArxivQueries, func(q string) ([]Candidate, error) {
 		var out []Candidate
 		const size = 200
-		for page := 0; page < maxPages; page++ {
+		for page := 0; page < env.pages(maxPages); page++ {
 			v := url.Values{
 				"search_query": {"(" + q + ") AND " + window},
 				"sortBy":       {"submittedDate"}, "sortOrder": {"descending"},
@@ -97,7 +97,7 @@ func collectOpenAlex(ctx context.Context, env *Env) ([]Candidate, error) {
 	return each(ctx, env.Cfg.OpenAlexQueries, func(q string) ([]Candidate, error) {
 		var out []Candidate
 		cursor := "*"
-		for page := 0; page < maxPages && cursor != ""; page++ {
+		for page := 0; page < env.pages(maxPages) && cursor != ""; page++ {
 			v := url.Values{
 				"search":   {q},
 				"filter":   {"from_publication_date:" + env.Start.Format("2006-01-02")},
@@ -133,7 +133,7 @@ func collectSemanticScholar(ctx context.Context, env *Env) ([]Candidate, error) 
 	return each(ctx, env.Cfg.SemanticScholarQueries, func(q string) ([]Candidate, error) {
 		var out []Candidate
 		token := ""
-		for page := 0; page < maxPages; page++ {
+		for page := 0; page < env.pages(maxPages); page++ {
 			v := url.Values{
 				"query":                 {q},
 				"fields":                {"title,abstract,url,publicationDate,externalIds"},

@@ -9,6 +9,7 @@ import (
 	"net/url"
 	"os"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -76,24 +77,39 @@ type nvdResponse struct {
 					} `json:"cpeMatch"`
 				} `json:"nodes"`
 			} `json:"configurations"`
+			References []struct {
+				URL  string   `json:"url"`
+				Tags []string `json:"tags"`
+			} `json:"references"`
 		} `json:"cve"`
 	} `json:"vulnerabilities"`
 }
 
 func collectNVD(ctx context.Context, env *Env) ([]Candidate, error) {
 	type query struct {
-		kw         string
+		kw, id     string // a keyword search, or one CVE that must always be collected
 		start, end time.Time
 	}
 	// The API accepts at most 120 days per request.
 	var queries []query
-	for end := env.End; end.After(env.Start); {
+	// Listed CVEs come first: they are fetched whatever their age.
+	for _, id := range env.Cfg.NVDCVEIDs {
+		queries = append(queries, query{id: id})
+	}
+	full := env.full()
+	if full {
+		// Without dates NVD searches every year, in one request per keyword.
+		for _, kw := range env.Cfg.NVDKeywords {
+			queries = append(queries, query{kw: kw})
+		}
+	}
+	for end := env.End; !full && end.After(env.Start); {
 		start := end.AddDate(0, 0, -115)
 		if start.Before(env.Start) {
 			start = env.Start
 		}
 		for _, kw := range env.Cfg.NVDKeywords {
-			queries = append(queries, query{kw, start, end})
+			queries = append(queries, query{kw: kw, start: start, end: end})
 		}
 		end = start
 	}
@@ -105,11 +121,16 @@ func collectNVD(ctx context.Context, env *Env) ([]Candidate, error) {
 		var out []Candidate
 		for index := 0; ; {
 			v := url.Values{
-				"keywordSearch":    {q.kw},
-				"resultsPerPage":   {"2000"},
-				"startIndex":       {strconv.Itoa(index)},
-				"lastModStartDate": {q.start.Format(layout)},
-				"lastModEndDate":   {q.end.Format(layout)},
+				"keywordSearch":  {q.kw},
+				"resultsPerPage": {"2000"},
+				"startIndex":     {strconv.Itoa(index)},
+			}
+			if !q.start.IsZero() {
+				v.Set("lastModStartDate", q.start.Format(layout))
+				v.Set("lastModEndDate", q.end.Format(layout))
+			}
+			if q.id != "" {
+				v = url.Values{"cveId": {q.id}}
 			}
 			var page nvdResponse
 			if _, err := env.F.GetJSON(ctx, nvdURL+"?"+v.Encode(), headers, &page); err != nil {
@@ -118,6 +139,9 @@ func collectNVD(ctx context.Context, env *Env) ([]Candidate, error) {
 			for _, w := range page.Vulnerabilities {
 				cve := w.CVE
 				if seen[cve.ID] {
+					continue
+				}
+				if full && q.id == "" && !inWindow(cve.Published, env.Start) {
 					continue
 				}
 				seen[cve.ID] = true
@@ -161,7 +185,13 @@ func collectNVD(ctx context.Context, env *Env) ([]Candidate, error) {
 						}
 					}
 				}
-				out = append(out, Candidate{Item: item, CPEs: cpes})
+				for _, ref := range cve.References {
+					if slices.Contains(ref.Tags, "Exploit") {
+						item.HasPoC = true
+						item.Exploits = append(item.Exploits, ref.URL)
+					}
+				}
+				out = append(out, Candidate{Item: item, CPEs: cpes, Trusted: q.id != ""})
 			}
 			index += len(page.Vulnerabilities)
 			if len(page.Vulnerabilities) == 0 || index >= page.TotalResults {
@@ -356,7 +386,7 @@ func collectGHSA(ctx context.Context, env *Env) ([]Candidate, error) {
 // collectRepoAdvisories covers advisories published by robotics projects themselves.
 func collectRepoAdvisories(ctx context.Context, env *Env) ([]Candidate, error) {
 	return each(ctx, env.Cfg.GitHubWatchRepos, func(repo string) ([]Candidate, error) {
-		list, err := githubPages[ghAdvisory](ctx, env.F, "https://api.github.com/repos/"+repo+"/security-advisories?per_page=100", 3)
+		list, err := githubPages[ghAdvisory](ctx, env.F, "https://api.github.com/repos/"+repo+"/security-advisories?per_page=100", env.pages(3))
 		var out []Candidate
 		for _, a := range list {
 			if inWindow(a.UpdatedAt, env.Start) {
@@ -476,7 +506,7 @@ func collectRVD(ctx context.Context, env *Env) ([]Candidate, error) {
 	}
 	issues, err := githubPages[issue](ctx, env.F, fmt.Sprintf(
 		"https://api.github.com/repos/aliasrobotics/RVD/issues?state=all&since=%s&per_page=100",
-		env.Start.Format(time.RFC3339)), 10)
+		env.Start.Format(time.RFC3339)), env.pages(10))
 	var out []Candidate
 	for _, i := range issues {
 		if len(i.PullRequest) > 0 {

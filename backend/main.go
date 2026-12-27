@@ -28,6 +28,11 @@ type Env struct {
 	// ExploitStart is separate: an old public exploit still matters.
 	ExploitStart time.Time
 	Enrich       bool // look up PoCs and EPSS for stored CVEs
+
+	// Incremental mode: a window per source, remembered in StatePath.
+	Starts    map[string]time.Time
+	State     State
+	StatePath string
 }
 
 // Source is one collector. It may return partial results together with an error.
@@ -105,6 +110,15 @@ func selectSources(only, skip string) ([]Source, error) {
 	return out, nil
 }
 
+// forSource returns the environment with the window of one source.
+func (e *Env) forSource(name string) *Env {
+	own := *e
+	if start, ok := e.Starts[name]; ok {
+		own.Start = start
+	}
+	return &own
+}
+
 func runCollection(ctx context.Context, store *Store, env *Env, sources []Source) error {
 	results := make([]sourceResult, len(sources))
 	var wg sync.WaitGroup
@@ -116,7 +130,7 @@ func runCollection(ctx context.Context, store *Store, env *Env, sources []Source
 		ctx, t := progress.Start(ctx, src.Name)
 		go func() {
 			defer wg.Done()
-			items, err := src.Collect(ctx, env)
+			items, err := src.Collect(ctx, env.forSource(src.Name))
 			t.Finish(len(items), err)
 			results[i] = sourceResult{src.Name, items, err}
 		}()
@@ -132,7 +146,7 @@ func runCollection(ctx context.Context, store *Store, env *Env, sources []Source
 		for _, c := range r.items {
 			item := c.Item
 			// The KEV collector returns the whole catalogue; only recent entries become new records.
-			if r.name == "kev" && !inWindow(item.Published, env.Start) {
+			if r.name == "kev" && !inWindow(item.Published, env.forSource(r.name).Start) {
 				continue
 			}
 			if !EvaluateAndEnrich(&item, c.CPEs, c.Trusted) {
@@ -187,6 +201,18 @@ func runCollection(ctx context.Context, store *Store, env *Env, sources []Source
 	if err := store.Save(); err != nil {
 		return err
 	}
+	// Advance only after the records are on disk, and only for sources with no error,
+	// so that a failed or timed-out source is asked for the same window again.
+	if env.StatePath != "" {
+		for _, r := range results {
+			if r.err == nil {
+				env.State[r.name] = env.End.Format("2006-01-02")
+			}
+		}
+		if err := env.State.save(env.StatePath); err != nil {
+			return err
+		}
+	}
 	if len(sources) > 0 && failed == len(sources) {
 		return fmt.Errorf("every source failed")
 	}
@@ -194,7 +220,10 @@ func runCollection(ctx context.Context, store *Store, env *Env, sources []Source
 }
 
 func main() {
-	days := flag.Int("days", 30, "collection window in days")
+	days := flag.Int("days", 0, "collection window in days; 0 = full history on the first run, then only new records")
+	since := flag.String("since", historySince, "first run: vulnerabilities from this date")
+	researchFrom := flag.String("research-since", researchSince, "first run: papers from this date")
+	backfill := flag.Bool("backfill", false, "ignore the saved state and collect the full history again")
 	dbPath := flag.String("db", filepath.Join("..", "data", "items.jsonl"), "database file (JSONL)")
 	exploitDays := flag.Int("exploit-days", 0, "window for exploit indexes, 0 = all history")
 	noEnrich := flag.Bool("no-enrich", false, "skip PoC and EPSS lookups")
@@ -202,7 +231,7 @@ func main() {
 	only := flag.String("only", "", "comma-separated sources to run")
 	skip := flag.String("skip", "", "comma-separated sources to skip")
 	envPath := flag.String("env", ".env", "file with API keys (KEY=value lines)")
-	timeout := flag.Duration("timeout", 90*time.Minute, "overall time limit")
+	timeout := flag.Duration("timeout", 150*time.Minute, "overall time limit")
 	list := flag.Bool("list", false, "list sources and exit")
 	flag.Parse()
 
@@ -240,6 +269,24 @@ func main() {
 	defer cancel()
 	end := time.Now().UTC()
 	env := &Env{F: NewFetcher(), Cfg: cfg, Start: end.AddDate(0, 0, -*days), End: end, Enrich: !*noEnrich}
+	if *days <= 0 {
+		env.StatePath = filepath.Join(filepath.Dir(*dbPath), "state.json")
+		if env.State, err = loadState(env.StatePath); err != nil {
+			fail(err)
+		}
+		if *backfill {
+			for _, s := range sources {
+				delete(env.State, s.Name)
+			}
+		}
+		env.Starts = map[string]time.Time{}
+		for _, s := range sources {
+			if env.Starts[s.Name], err = env.State.start(s.Name, end, *since, *researchFrom); err != nil {
+				fail(err)
+			}
+			fmt.Printf("  %-18s from %s\n", s.Name, env.Starts[s.Name].Format("2006-01-02"))
+		}
+	}
 	if *exploitDays > 0 {
 		env.ExploitStart = end.AddDate(0, 0, -*exploitDays)
 	}

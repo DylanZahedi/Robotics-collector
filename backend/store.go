@@ -20,7 +20,6 @@ type Store struct {
 	items     map[string]EvidenceItem
 	cveSeen   map[string]string // CVE -> id of the cve/vuln record
 	titleSeen map[string]string // normalized paper title -> id
-	newIDs    []string
 }
 
 // NewStore loads the database. A damaged file is an error, so that Save never
@@ -131,6 +130,11 @@ func (s *Store) merge(id string, other EvidenceItem) {
 		it.KnownExploited = true
 		bonus += 15
 	}
+	for _, link := range other.Exploits {
+		if !slices.Contains(it.Exploits, link) {
+			it.Exploits = append(it.Exploits, link)
+		}
+	}
 	if other.HasPoC && !it.HasPoC {
 		it.HasPoC = true
 		bonus += 15
@@ -167,7 +171,6 @@ func (s *Store) Upsert(item EvidenceItem) bool {
 		item.CollectedAt = time.Now().UTC().Format(time.RFC3339)
 	}
 	s.index(item)
-	s.newIDs = append(s.newIDs, item.ID)
 	return true
 }
 
@@ -256,30 +259,29 @@ func (s *Store) Save() error {
 	}
 	fmt.Printf("[export] Main database updated: %d total items -> %s\n", len(all), s.dbPath)
 
-	if len(s.newIDs) == 0 {
-		fmt.Println("[export] No new items found.")
-		return nil
+	return s.saveNew(filepath.Join(dir, "new.jsonl"), time.Now().UTC())
+}
+
+// saveNew rewrites new.jsonl with the records first collected today. A second run
+// on the same day keeps the first run's records; the next day starts empty.
+func (s *Store) saveNew(path string, now time.Time) error {
+	today := now.Format("2006-01-02")
+	var fresh []EvidenceItem
+	for _, it := range s.items {
+		if strings.HasPrefix(it.CollectedAt, today) {
+			fresh = append(fresh, it)
+		}
 	}
-	fresh := make([]EvidenceItem, 0, len(s.newIDs))
-	for _, id := range s.newIDs {
-		fresh = append(fresh, s.items[id])
-	}
-	data, err = encodeLines(fresh)
+	sort.Slice(fresh, func(i, j int) bool { return fresh[i].ID < fresh[j].ID })
+	data, err := encodeLines(fresh)
 	if err != nil {
 		return err
 	}
-	// Append, so a second run on the same day keeps the first run's items.
-	path := filepath.Join(dir, fmt.Sprintf("today_new_items_%s.jsonl", time.Now().Format("2006-01-02")))
-	f, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
-	if err != nil {
+	if err := os.WriteFile(path, data, 0o644); err != nil {
 		return err
 	}
-	if _, err := f.Write(data); err != nil {
-		f.Close()
-		return err
-	}
-	fmt.Printf("[export] Fresh data: %d new items -> %s\n", len(fresh), path)
-	return f.Close()
+	fmt.Printf("[export] Collected today: %d items -> %s\n", len(fresh), path)
+	return nil
 }
 
 var (
