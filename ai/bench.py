@@ -42,7 +42,7 @@ def main():
     pool.sort(key=lambda x: HARD.index(t.key(x)) if t.key(x) in HARD else len(HARD))  # hard cases first
     pool = pool[:N]
     threading.Thread(target=watch, daemon=True).start()
-    say(f'## {t.MODEL} on {os.cpu_count()} CPUs, {mem()[2]:.1f} GB RAM', True)
+    say(f'## {t.MODEL} (think={t.THINK}) on {os.cpu_count()} CPUs, {mem()[2]:.1f} GB RAM', True)
     say('| record | seconds | tok/s | alert | reach | impact | setting | reason |', True)
     say('|---|---|---|---|---|---|---|---|', True)
     times, failed = [], 0

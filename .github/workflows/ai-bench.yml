@@ -12,12 +12,22 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: ["qwen3.5:4b", "qwen3.5:9b"]
+        include:
+          - { name: qwen-4b,           model: "qwen3.5:4b",  think: "false", predict: 400,  ctx: 8192 }
+          - { name: qwen-9b,           model: "qwen3.5:9b",  think: "false", predict: 400,  ctx: 8192 }
+          - { name: qwen-9b-thinking,  model: "qwen3.5:9b",  think: "true",  predict: 3000, ctx: 8192 }
+          - { name: gemma-12b,         model: "gemma4:12b",  think: "false", predict: 400,  ctx: 8192 }
+          - { name: gpt-oss-20b,       model: "gpt-oss:20b", think: "low",   predict: 2000, ctx: 4096 }
+    name: ${{ matrix.name }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 240
     env:
       MODEL: ${{ matrix.model }}
       RECORDS: ${{ inputs.records }}
+      THINK: ${{ matrix.think }}
+      NUM_PREDICT: ${{ matrix.predict }}
+      NUM_CTX: ${{ matrix.ctx }}
+      TIMEOUT: 1500
     steps:
       - uses: actions/checkout@v6
       - name: Runner before the model
