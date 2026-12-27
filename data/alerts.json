@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27T06:35+00:00",
+ "checked": "2026-12-27T10:52+00:00",
  "errors": [],
  "products": {
   "ROS 2 / Fast DDS": "Robots running ROS 2 with Fast DDS middleware",
@@ -8,10 +8,35 @@
   "PX4": "Drones and vehicles running PX4",
   "ArduPilot": "Drones, rovers and boats running ArduPilot",
   "Unitree": "Unitree robots; check the advisory for models",
+  "NVIDIA Isaac": "Systems using NVIDIA Isaac Sim, Isaac Lab or GR00T",
   "Universal Robots": "Universal Robots arms; check the advisory for models",
-  "Robot vacuums": "Robot vacuums; check the advisory for models"
+  "Robot vacuums": "Robot vacuums; check the advisory for models",
+  "Other robotics": "Collected records that name no watched product"
  },
  "records": [
+  {
+   "id": "CVE-2026-160390",
+   "title": "APITable before 1.14.0-beta.1 contains a server-side request forgery vulnerability in the automation 'Send web request' action that passes u",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160390",
+   "published": "2026-12-26",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+   "score": 7.7,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "Other robotics"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
   {
    "evidence": [],
    "id": "CVE-2026-155258",
@@ -31,7 +56,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "evidence": [],
@@ -52,7 +79,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "evidence": [],
@@ -73,7 +102,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "evidence": [],
@@ -94,7 +125,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "evidence": [],
@@ -115,7 +148,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "evidence": [],
@@ -136,7 +171,124 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "evidence": [],
+   "id": "CVE-2026-133313",
+   "title": "NVIDIA Isaac GR00T for Linux contains a vulnerability where an attacker could cause an untrusted pointer dereference. A successful exploit of this vulnerability might lead to code execution, data tamp",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133313",
+   "published": "2026-12-15",
+   "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "score": 8.1,
+   "severity": "high",
+   "exploited": false,
+   "versions": [],
+   "products": [
+    "NVIDIA Isaac"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "evidence": [],
+   "id": "CVE-2026-24256",
+   "title": "NVIDIA Isaac Sim contains a vulnerability in how it processes user-controlled input. A successful exploit of this vulnerability might lead to code execution, information disclosure, data tampering, an",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-24256",
+   "published": "2026-12-15",
+   "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+   "score": 7.0,
+   "severity": "high",
+   "exploited": false,
+   "versions": [],
+   "products": [
+    "NVIDIA Isaac"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "evidence": [],
+   "id": "CVE-2026-47446",
+   "title": "NVIDIA Isaac-GR00T for Linux contains a vulnerability where an attacker could cause a path traversal. A successful exploit of this vulnerability might lead to data tampering.",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-47446",
+   "published": "2026-12-15",
+   "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+   "score": 3.3,
+   "severity": "low",
+   "exploited": false,
+   "versions": [],
+   "products": [
+    "NVIDIA Isaac"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "evidence": [],
+   "id": "CVE-2026-67464",
+   "title": "NVIDIA Isaac Sim contains a vulnerability where an attacker could cause unsafe deserialization of untrusted data. A successful exploit of this vulnerability might lead to code execution, information d",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-67464",
+   "published": "2026-12-15",
+   "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+   "score": 7.5,
+   "severity": "high",
+   "exploited": false,
+   "versions": [],
+   "products": [
+    "NVIDIA Isaac"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "evidence": [],
+   "id": "CVE-2026-24219",
+   "title": "NVIDIA Isaac Lab for all platforms contains a vulnerability where an attacker could cause code injection. A successful exploit of this vulnerability might lead to code execution.",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-24219",
+   "published": "2026-12-08",
+   "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+   "score": 7.8,
+   "severity": "high",
+   "exploited": false,
+   "versions": [],
+   "products": [
+    "NVIDIA Isaac"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-v5vv-xh5g-6h84",
@@ -148,6 +300,7 @@
    "severity": "medium",
    "exploited": false,
    "evidence": [
+    "PoC mentioned in description",
     "advisory has a PoC"
    ],
    "versions": [
@@ -164,7 +317,9 @@
    "exploit": "",
    "possible": [],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-j9qm-7vhg-6j3h",
@@ -176,6 +331,7 @@
    "severity": "medium",
    "exploited": false,
    "evidence": [
+    "PoC mentioned in description",
     "advisory has a PoC"
    ],
    "versions": [
@@ -204,7 +360,9 @@
    "exploit": "",
    "possible": [],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-qg24-mmpr-389h",
@@ -244,7 +402,9 @@
    "exploit": "",
    "possible": [],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-w7c6-86jx-xr89",
@@ -256,6 +416,7 @@
    "severity": "high",
    "exploited": false,
    "evidence": [
+    "PoC mentioned in description",
     "advisory has a PoC"
    ],
    "versions": [
@@ -284,7 +445,9 @@
    "exploit": "",
    "possible": [],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-mj33-2wx4-c32v",
@@ -324,7 +487,9 @@
    "exploit": "",
    "possible": [],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-pg9h-8vc8-fqh8",
@@ -359,7 +524,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-6j92-jp7c-pcwh",
@@ -385,7 +552,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-2pf2-4mm4-5583",
@@ -411,7 +580,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-p8f8-79c6-vgvg",
@@ -423,6 +594,7 @@
    "severity": "high",
    "exploited": false,
    "evidence": [
+    "PoC mentioned in description",
     "advisory has a PoC"
    ],
    "versions": [
@@ -446,7 +618,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-3m58-hxq8-985j",
@@ -481,7 +655,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-6prg-7f44-f36j",
@@ -516,7 +692,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-m6f5-9h75-494p",
@@ -551,7 +729,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-5fgv-8wxq-3f69",
@@ -586,7 +766,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-4r2x-mjm7-r285",
@@ -621,7 +803,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-j4xc-fjx8-wfg4",
@@ -656,7 +840,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-vx4x-38rc-27w8",
@@ -689,7 +875,9 @@
     }
    ],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-w75r-338m-pc5x",
@@ -724,7 +912,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-hhx6-8qfx-8c23",
@@ -759,7 +949,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-f4hw-9j9g-j8xj",
@@ -794,7 +986,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-58x7-8g6g-mpp8",
@@ -829,7 +1023,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-6pwr-vh77-2x8m",
@@ -864,7 +1060,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-57rp-jm6r-xjw5",
@@ -899,7 +1097,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-rf35-h54v-4g45",
@@ -911,6 +1111,7 @@
    "severity": "medium",
    "exploited": false,
    "evidence": [
+    "PoC mentioned in description",
     "advisory has a PoC"
    ],
    "versions": [
@@ -934,7 +1135,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-mg54-9fm8-xvf3",
@@ -967,7 +1170,9 @@
     }
    ],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-f5r6-qvhq-mx93",
@@ -1002,7 +1207,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-f6cw-h682-xw3p",
@@ -1037,7 +1244,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-f5r5-m785-f5wg",
@@ -1072,7 +1281,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-33xc-m88x-3cp8",
@@ -1107,7 +1318,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-g355-8h7f-6w8v",
@@ -1142,7 +1355,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2026-53588",
@@ -1177,7 +1392,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-w92j-25c7-68qx",
@@ -1212,7 +1429,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-wfcj-cv96-9wj9",
@@ -1247,7 +1466,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-6m2p-wjv5-386v",
@@ -1282,7 +1503,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2026-49863",
@@ -1317,7 +1540,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2026-53589",
@@ -1352,7 +1577,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2026-55063",
@@ -1387,7 +1614,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2026-53590",
@@ -1422,7 +1651,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2026-49862",
@@ -1457,7 +1688,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2026-49861",
@@ -1492,7 +1725,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2026-45098",
@@ -1527,7 +1762,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "evidence": [],
@@ -1548,7 +1785,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "evidence": [],
@@ -1569,7 +1808,32 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "evidence": [],
+   "id": "CVE-2026-65141",
+   "title": "NVIDIA Isaac Lab contains a vulnerability where an attacker could cause an eval injection. A successful exploit of this vulnerability might lead to code execution, information disclosure, data tamperi",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-65141",
+   "published": "2026-10-13",
+   "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+   "score": 7.8,
+   "severity": "high",
+   "exploited": false,
+   "versions": [],
+   "products": [
+    "NVIDIA Isaac"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "evidence": [],
@@ -1590,7 +1854,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "evidence": [],
@@ -1611,7 +1877,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-p4mg-89mm-2mjf",
@@ -1646,7 +1914,32 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
+  },
+  {
+   "id": "CVE-2026-81855",
+   "title": "A hardcoded cryptographic client authentication key vulnerability exists in the robot testing framework component of W\u00e4rtsil\u00e4 FOS-Onboard.",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81855",
+   "published": "2026-09-15",
+   "vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "score": 8.3,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "Other robotics"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2026-45092",
@@ -1681,7 +1974,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2025-67108",
@@ -1716,7 +2011,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2025-65865",
@@ -1751,7 +2048,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2025-63829",
@@ -1786,7 +2085,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2026-45093",
@@ -1821,7 +2122,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2026-45094",
@@ -1856,7 +2159,9 @@
     }
    ],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2026-45095",
@@ -1891,7 +2196,9 @@
     }
    ],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2026-45096",
@@ -1926,7 +2233,9 @@
     }
    ],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "evidence": [],
@@ -1947,7 +2256,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "evidence": [],
@@ -1968,7 +2279,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2026-102681",
@@ -2003,7 +2316,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "evidence": [],
@@ -2024,7 +2339,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "evidence": [],
@@ -2045,7 +2362,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "evidence": [],
@@ -2066,7 +2385,32 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "id": "CVE-2026-51977",
+   "title": "An issue in Trueview T18061 WiFi 3MP Robot Pan-Tilt Security Camera Version 1.0 and Trueview T18205-A IP Camera (Firmware 5.3.1.2) allows a",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-51977",
+   "published": "2026-08-17",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+   "score": 9.1,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "Other robotics"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2026-158928",
@@ -2104,7 +2448,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2026-22590",
@@ -2139,7 +2485,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2026-22591",
@@ -2174,7 +2522,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2026-45097",
@@ -2209,7 +2559,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2026-63340",
@@ -2244,7 +2596,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2025-65016",
@@ -2279,7 +2633,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2025-64438",
@@ -2314,7 +2670,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2025-62799",
@@ -2349,7 +2707,9 @@
     }
    ],
    "level": "alert",
-   "banner": true
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2025-62603",
@@ -2384,7 +2744,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2025-62602",
@@ -2419,7 +2781,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2025-64098",
@@ -2454,7 +2818,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2025-62601",
@@ -2489,7 +2855,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2025-62600",
@@ -2524,7 +2892,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2025-62599",
@@ -2559,7 +2929,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2026-32743",
@@ -2587,7 +2959,9 @@
    "exploit": "",
    "possible": [],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2026-32706",
@@ -2615,7 +2989,9 @@
    "exploit": "",
    "possible": [],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2026-32707",
@@ -2643,7 +3019,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2026-32713",
@@ -2671,7 +3049,9 @@
    "exploit": "",
    "possible": [],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2026-32709",
@@ -2699,7 +3079,9 @@
    "exploit": "",
    "possible": [],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2026-32705",
@@ -2727,7 +3109,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2026-32708",
@@ -2755,7 +3139,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2026-32724",
@@ -2783,7 +3169,9 @@
    "exploit": "",
    "possible": [],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "evidence": [
@@ -2829,7 +3217,9 @@
    "exploit": "https://github.com/Bin4ry/UniPwn",
    "possible": [],
    "level": "alert",
-   "banner": true
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "GHSA-mq93-4g5w-w34h",
@@ -2855,7 +3245,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "GHSA-rfc7-3pxc-c68p",
@@ -2883,7 +3275,9 @@
    "exploit": "",
    "possible": [],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2024-10838",
@@ -2911,7 +3305,9 @@
    "exploit": "",
    "possible": [],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2025-24807",
@@ -2946,7 +3342,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "GHSA-55wq-2hgm-75m4",
@@ -2974,7 +3372,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2024-30259",
@@ -3009,7 +3409,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2024-30258",
@@ -3044,7 +3446,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2024-28231",
@@ -3079,7 +3483,9 @@
     }
    ],
    "level": "alert",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "GHSA-p74g-gvg5-6pgc",
@@ -3105,7 +3511,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2023-50716",
@@ -3140,7 +3548,9 @@
     }
    ],
    "level": "alert",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2023-50257",
@@ -3191,7 +3601,9 @@
     }
    ],
    "level": "alert",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "GHSA-x57h-c282-63hg",
@@ -3217,7 +3629,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2023-47625",
@@ -3245,7 +3659,9 @@
    "exploit": "",
    "possible": [],
    "level": "info",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2023-46256",
@@ -3273,7 +3689,9 @@
    "exploit": "",
    "possible": [],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2023-42459",
@@ -3308,7 +3726,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2023-39948",
@@ -3343,7 +3763,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2023-39949",
@@ -3378,7 +3800,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2023-39947",
@@ -3413,7 +3837,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2023-39946",
@@ -3448,7 +3874,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2023-39945",
@@ -3483,7 +3911,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   },
   {
    "id": "CVE-2023-39534",
@@ -3518,7 +3948,9 @@
     }
    ],
    "level": "warn",
-   "banner": false
+   "escalated": "",
+   "banner": false,
+   "backlog": true
   }
  ]
 }
