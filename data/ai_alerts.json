@@ -171,6 +171,33 @@
   "CVE-2019-13584": "TrueFalse"
  },
  "alerts": {
+  "CVE-2018-1000802": {
+   "id": "CVE-2018-1000802",
+   "cve_id": "CVE-2018-1000802",
+   "item_type": "vuln",
+   "summary": "```yaml { \"id\": 1474, \"title\": \"RVD#1474: Python version 2.7 contains a vulnerability in shutil module that can result in DoS and Information gain via injection of arbitrary files on the system or entire drive.\", \"type\": \"vulnerability\", \"description\": \"Python Software Foundation Python (CPython) version 2.7 contains a Command Injection vulnerability in shutil module (make_archive function) that can result in Denial of service, Information gain via injection of arbitrary files on the system or entire drive. This attack appear to be exploitable via Passage of unfiltered user input to the function. This vulnerability appears to have been fixed in after commit add531a1e55b0a739b0f42582f1c9747e5649ace.\", \"cwe\": \"CWE-78\", \"cve\": \"CVE-2018-1000802\", \"keywords\": [ \"Python\" ], \"system\": \"URx\", \"vendor\": \"Universal Robots\", \"severity\": { \"rvss-score\": 10.0, \"rvss-vector\": \"RVSS:1.0/AV:RN/AC:L/PR:N/UI:N/Y:T/S:U/C:H/I:N/A:H/H:N\", \"severity-description\": \"critical\", \"cvss-score\": 7.5, \"cvss-vector\": \"CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\" }, \"links\": [ \"https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-1000802\", \"https://bugs.python.org/issue34540\", \"https://github.com/python/cpython/pull/8985\", \"https://github.com/python/cpython/pull/8985/commits/add531a1e55b0a739b0f42582f1c9747e5649ace\", \"https://lists.debian.org/debian-lts-announce/2018/09/msg00030.html\", \"https://lists.debian.org/debian-lts-announce/2018/09/msg00031.html\", \"https://usn.ubuntu.com/3817-1/\", \"https://usn...",
+   "title": "RVD#1474: Python version 2.7 contains a vulnerability in shutil module that can result in DoS and Information gain via injection of arbitrary files on the system or entire drive.",
+   "url": "https://github.com/aliasrobotics/RVD/issues/1474",
+   "published": "2020-04-03",
+   "score": null,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "The vulnerability allows command injection via unfiltered input to make_archive.",
+   "exploit": "https://github.com/tna0y/CVE-2018-1000802-PoC",
+   "impact": "code_execution",
+   "reach": "physical_or_local",
+   "quote": "Python Software Foundation Python (CPython) version 2.7 contains a Command Injection vulnerability in shutil module (make_archive function) that can result in Denial of service, Information gain via injection of arbitrary files on the system or entire drive.",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert",
+   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "reviewed": true,
+   "review": "The vulnerability allows remote command injection via unfiltered input to Python 2.7\u2019s shutil.make_archive, enabling code execution."
+  },
   "CVE-2026-76639": {
    "id": "CVE-2026-76639",
    "cve_id": "CVE-2026-76639",
@@ -513,33 +540,6 @@
    "reviewed": true,
    "review": "Unauthenticated network command triggers unsanitized system() as root, enabling remote code execution."
   },
-  "CVE-2018-1000802": {
-   "id": "CVE-2018-1000802",
-   "cve_id": "CVE-2018-1000802",
-   "item_type": "vuln",
-   "summary": "```yaml { \"id\": 1474, \"title\": \"RVD#1474: Python version 2.7 contains a vulnerability in shutil module that can result in DoS and Information gain via injection of arbitrary files on the system or entire drive.\", \"type\": \"vulnerability\", \"description\": \"Python Software Foundation Python (CPython) version 2.7 contains a Command Injection vulnerability in shutil module (make_archive function) that can result in Denial of service, Information gain via injection of arbitrary files on the system or entire drive. This attack appear to be exploitable via Passage of unfiltered user input to the function. This vulnerability appears to have been fixed in after commit add531a1e55b0a739b0f42582f1c9747e5649ace.\", \"cwe\": \"CWE-78\", \"cve\": \"CVE-2018-1000802\", \"keywords\": [ \"Python\" ], \"system\": \"URx\", \"vendor\": \"Universal Robots\", \"severity\": { \"rvss-score\": 10.0, \"rvss-vector\": \"RVSS:1.0/AV:RN/AC:L/PR:N/UI:N/Y:T/S:U/C:H/I:N/A:H/H:N\", \"severity-description\": \"critical\", \"cvss-score\": 7.5, \"cvss-vector\": \"CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\" }, \"links\": [ \"https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2018-1000802\", \"https://bugs.python.org/issue34540\", \"https://github.com/python/cpython/pull/8985\", \"https://github.com/python/cpython/pull/8985/commits/add531a1e55b0a739b0f42582f1c9747e5649ace\", \"https://lists.debian.org/debian-lts-announce/2018/09/msg00030.html\", \"https://lists.debian.org/debian-lts-announce/2018/09/msg00031.html\", \"https://usn.ubuntu.com/3817-1/\", \"https://usn...",
-   "title": "RVD#1474: Python version 2.7 contains a vulnerability in shutil module that can result in DoS and Information gain via injection of arbitrary files on the system or entire drive.",
-   "url": "https://github.com/aliasrobotics/RVD/issues/1474",
-   "published": "2020-04-03",
-   "score": null,
-   "evidence": [
-    "public exploit or PoC linked (unverified)"
-   ],
-   "why": "The vulnerability allows command injection via unfiltered input to make_archive.",
-   "exploit": "https://github.com/tna0y/CVE-2018-1000802-PoC",
-   "impact": "code_execution",
-   "reach": "physical_or_local",
-   "quote": "Python Software Foundation Python (CPython) version 2.7 contains a Command Injection vulnerability in shutil module (make_archive function) that can result in Denial of service, Information gain via injection of arbitrary files on the system or entire drive.",
-   "confirmed": [],
-   "condition": "",
-   "versions": [],
-   "possible": [],
-   "exploited": false,
-   "level": "alert",
-   "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "reviewed": true,
-   "review": "The vulnerability allows remote command injection via unfiltered input to Python 2.7\u2019s shutil.make_archive, enabling code execution."
-  },
   "CVE-2024-41646": {
    "id": "CVE-2024-41646",
    "cve_id": "CVE-2024-41646",
@@ -710,6 +710,6 @@
    "review": "The vulnerability requires local or physical access to execute code, so it does not enable remote exploitation."
   }
  },
- "checked": "2026-12-27T18:23+00:00",
+ "checked": "2026-12-27T22:46+00:00",
  "rules": 3
 }
