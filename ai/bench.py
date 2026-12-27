@@ -35,9 +35,7 @@ t.post = post
 def main():
     with open(t.NEW) as f:
         records = [json.loads(line) for line in f if line.strip()]
-    with open(t.ROBOTS) as f:
-        confirmed = {c['cve']: c for c in json.load(f)['confirmed']}
-    pool = [x for x in records if x['item_type'] in t.TYPES and t.has_evidence(x, confirmed)]
+    pool = [x for x in records if x['item_type'] in t.TYPES and t.has_evidence(x)]
     pool.sort(key=lambda x: x.get('published') or '', reverse=True)
     pool.sort(key=lambda x: HARD.index(t.key(x)) if t.key(x) in HARD else len(HARD))  # hard cases first
     pool = pool[:N]
@@ -61,7 +59,7 @@ def main():
         speed = stats.get('eval_count', 0) / max(stats.get('eval_duration', 0) / 1e9, 1e-9)
         x.setdefault('summary', '')
         reason = ' '.join(a['reason'].split()).replace('|', '/')
-        say(f"| {t.key(x)} | {seconds:.0f} | {speed:.1f} | {t.decide(x, a, confirmed)} | {a['reach']} | {a['impact']} "
+        say(f"| {t.key(x)} | {seconds:.0f} | {speed:.1f} | {t.decide(x, a)} | {a['reach']} | {a['impact']} "
             f"| {a['needs_non_default_setting']} | {reason} |", True)
     average = sum(times) / len(times) if times else 0
     say(f'\n**{len(times)} answered, {failed} failed, {average:.0f} s per record, '

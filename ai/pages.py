@@ -116,7 +116,7 @@ def gather(x, get, fetch=page):
                 for metrics in cve.get('metrics', {}).values():
                     vector = vector or metrics[0]['cvssData'].get('vectorString', '')
     except Exception as e:
-        print(f'    advisory not read: {e}')
+        print(f'        advisory not read: {e}', flush=True)
     pages, tried = [], 0
     for url in dict.fromkeys(links):
         if len(pages) == 3 or tried == 6:
@@ -127,9 +127,9 @@ def gather(x, get, fetch=page):
         try:
             text = fetch(url).strip()
         except Exception as e:
-            print(f'    page not read: {url}: {e}')
+            print(f'        page not read: {url}: {e}', flush=True)
             continue
         if text:
             pages.append(f'--- {url}\n{excerpt(text, 2200)}')
-            print(f'    read {url}')
+            print(f'        read {url}', flush=True)
     return excerpt(official, 3000), '\n'.join(pages), vector

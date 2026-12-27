@@ -17,51 +17,51 @@ TODAY = dt.date(2026, 12, 27)
 class Triage(unittest.TestCase):
     def test_alert_stays_until_a_fix_is_published(self):
         s = state()
-        triage.ingest(s, [item()], {})
-        triage.run(s, {}, TODAY, model=lambda t: answer(), fix_of=lambda r, m: '')
+        triage.ingest(s, [item()])
+        triage.run(s, TODAY, model=lambda t: answer(), fix_of=lambda r, m: '')
         self.assertIn('CVE-1', s['alerts'])
-        triage.ingest(s, [], {})  # new.jsonl is empty the next day
-        triage.run(s, {}, TODAY, model=None, fix_of=lambda r, m: '')
+        triage.ingest(s, [])  # new.jsonl is empty the next day
+        triage.run(s, TODAY, model=None, fix_of=lambda r, m: '')
         self.assertIn('CVE-1', s['alerts'])
-        triage.run(s, {}, TODAY, model=None, fix_of=lambda r, m: '2.0')
+        triage.run(s, TODAY, model=None, fix_of=lambda r, m: '2.0')
         self.assertEqual((list(s['alerts']), list(s['resolved'])), ([], ['CVE-1']))
 
     def test_failures_lose_nothing(self):
         s = state()
-        triage.ingest(s, [item()], {})
+        triage.ingest(s, [item()])
         def down(*a):
             raise OSError('down')
-        triage.run(s, {}, TODAY, model=down, fix_of=down)
+        triage.run(s, TODAY, model=down, fix_of=down)
         self.assertIn('CVE-1', s['queue'])
-        triage.run(s, {}, TODAY, model=lambda t: answer(), fix_of=down)
+        triage.run(s, TODAY, model=lambda t: answer(), fix_of=down)
         self.assertIn('CVE-1', s['alerts'])
-        triage.run(s, {}, TODAY, model=None, fix_of=down)
+        triage.run(s, TODAY, model=None, fix_of=down)
         self.assertIn('CVE-1', s['alerts'])
 
     def test_rules(self):
-        self.assertFalse(triage.decide(item(), answer(robot=False), {}))
-        self.assertFalse(triage.decide(item(cvss_vector='CVSS:3.1/AV:L/PR:N/C:H'), answer(), {}))
-        self.assertFalse(triage.decide(item(cvss_vector='CVSS:3.1/AV:N/PR:N/C:N/I:N/A:H'), answer(), {}))
+        self.assertFalse(triage.decide(item(), answer(robot=False)))
+        self.assertFalse(triage.decide(item(cvss_vector='CVSS:3.1/AV:L/PR:N/C:H'), answer()))
+        self.assertFalse(triage.decide(item(cvss_vector='CVSS:3.1/AV:N/PR:N/C:N/I:N/A:H'), answer()))
         # an invented quote does not hide a flaw
-        self.assertTrue(triage.decide(item(), answer(needs_non_default_setting=True, setting_quote='only when debug is on'), {}))
+        self.assertTrue(triage.decide(item(), answer(needs_non_default_setting=True, setting_quote='only when debug is on')))
 
     def test_alert_needs_proof_in_the_text(self):
         x = item(title='robot bug', summary='A crash in the planner.')
-        self.assertFalse(triage.decide(x, answer(), {}))  # the quote is not in the text
-        self.assertFalse(triage.decide(x, answer(impact_quote='A crash in the planner.'), {}))
-        self.assertTrue(triage.decide(x, answer(), {}, web='This gives remote code execution.'))
+        self.assertFalse(triage.decide(x, answer()))  # the quote is not in the text
+        self.assertFalse(triage.decide(x, answer(impact_quote='A crash in the planner.')))
+        self.assertTrue(triage.decide(x, answer(), web='This gives remote code execution.'))
         # a linked page cannot clear a flaw by claiming it needs a setting
         a = answer(needs_non_default_setting=True, setting_quote='only when debug is on')
-        self.assertTrue(triage.decide(item(), a, {}, web='only when debug is on'))
-        self.assertFalse(triage.decide(item(), a, {}, official='only when debug is on'))
+        self.assertTrue(triage.decide(item(), a, web='only when debug is on'))
+        self.assertFalse(triage.decide(item(), a, official='only when debug is on'))
 
     def test_rules_change_judges_old_alerts_again(self):
         s = state()
-        triage.ingest(s, [item()], {})
-        triage.run(s, {}, TODAY, model=lambda t: answer(), fix_of=lambda r, m: '')
+        triage.ingest(s, [item()])
+        triage.run(s, TODAY, model=lambda t: answer(), fix_of=lambda r, m: '')
         triage.migrate(s)
         self.assertEqual((list(s['alerts']), list(s['queue']), s['done']), (['CVE-1'], ['CVE-1'], {}))
-        triage.run(s, {}, TODAY, model=lambda t: answer(impact='denial_of_service'), fix_of=lambda r, m: '')
+        triage.run(s, TODAY, model=lambda t: answer(impact='denial_of_service'), fix_of=lambda r, m: '')
         self.assertEqual((s['alerts'], s['queue']), ({}, {}))
 
     def test_model_reads_the_fetched_pages(self):
@@ -70,11 +70,11 @@ class Triage(unittest.TestCase):
                     'references': [{'url': 'https://example.org/poc'}],
                     'metrics': {'cvssMetricV31': [{'cvssData': {'vectorString': 'CVSS:3.1/AV:N/PR:N'}}]}}}]}
         s, seen = state(), []
-        triage.ingest(s, [item(cvss_vector=None)], {})
+        triage.ingest(s, [item(cvss_vector=None)])
         def model(text):
             seen.append(text)
             return answer()
-        triage.run(s, {}, TODAY, model=model, fix_of=lambda r, m: '',
+        triage.run(s, TODAY, model=model, fix_of=lambda r, m: '',
                    context=lambda x: pages.gather(x, get, fetch=lambda url: 'Page words.'))
         self.assertIn('Official words.', seen[0])
         self.assertIn('Page words.', seen[0])
@@ -84,9 +84,13 @@ class Triage(unittest.TestCase):
         for url in ('http://example.org/', 'https://127.0.0.1/', 'https://169.254.169.254/x', 'file:///etc/passwd'):
             self.assertFalse(pages.public(url), url)
 
+    def test_no_record_is_forced_by_name_or_list(self):
+        x = item(cve_id='CVE-2025-35027', known_exploited=True)
+        self.assertFalse(triage.decide(x, answer(impact='denial_of_service')))
+
     def test_only_records_with_exploit_evidence_are_queued(self):
         s = state()
-        triage.ingest(s, [item(has_poc=False, summary='A bug.'), item(item_type='paper')], {})
+        triage.ingest(s, [item(has_poc=False, summary='A bug.'), item(item_type='paper')])
         self.assertEqual(s['queue'], {})
 
 if __name__ == '__main__':

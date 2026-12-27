@@ -24,6 +24,7 @@ jobs:
     env:
       GITHUB_TOKEN: ${{ github.token }}
       GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: '1'   # show each log line at once
     steps:
       - uses: actions/checkout@v6
         with:
@@ -34,7 +35,7 @@ jobs:
           sudo fallocate -l 8G /mnt/model.swap && sudo chmod 600 /mnt/model.swap \
             && sudo mkswap /mnt/model.swap && sudo swapon /mnt/model.swap || echo "no extra swap"
 
-      - name: Start model
+      - name: Install and start Ollama
         env:
           OLLAMA_MODELS: /home/runner/.ollama/models
         run: |
@@ -42,8 +43,10 @@ jobs:
           sudo systemctl stop ollama || true
           nohup ollama serve > /tmp/ollama.log 2>&1 &
           timeout 60 bash -c 'until curl -sf http://127.0.0.1:11434/api/version; do sleep 1; done'
-          ollama pull gpt-oss:20b
-      - run: python3 ai/triage.py
+      - name: Download the model (about 13 GB)
+        run: ollama pull gpt-oss:20b
+      - name: Triage (progress and time left are in this log)
+        run: python3 ai/triage.py
       - name: Commit
         if: always()          # keep what was judged even if the job ran out of time
         run: |
