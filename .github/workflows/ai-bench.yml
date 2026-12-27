@@ -25,6 +25,8 @@ jobs:
       - name: Install and pull
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
           timeout 60 bash -c 'until curl -sf http://127.0.0.1:11434/api/version; do sleep 1; done'
           time ollama pull "$MODEL"
       - name: Judge the sample
@@ -32,7 +34,7 @@ jobs:
       - name: Runner after the model
         if: always()
         run: |
-          ollama ps
+          ollama ps || true
           free -h
           df -h /
-          journalctl -u ollama --no-pager | tail -40
+          tail -60 /tmp/ollama.log || true
