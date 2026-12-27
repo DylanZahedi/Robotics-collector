@@ -16,6 +16,10 @@ const order = { alert: 0, warn: 1, info: 2 };
 export const urgent = (data) => data?.records.filter((r) => r.banner)
   .sort((a, b) => b.exploited - a.exploited || b.confirmed.length - a.confirmed.length) ?? [];
 
+export const backlog = (data) => data?.records.filter((r) => r.backlog)
+  .sort((a, b) => order[a.level] - order[b.level] || b.confirmed.length - a.confirmed.length
+    || (b.score ?? 0) - (a.score ?? 0)) ?? [];
+
 function load() {
   try { return JSON.parse(localStorage.getItem('stack')) || []; } catch { return []; }
 }
@@ -24,13 +28,25 @@ function Entry({ r }) {
   return (
     <li>
       <a href={r.url} target="_blank" rel="noreferrer">{r.id}: {r.title}</a>
-      <p>{r.evidence?.join(' · ') || 'No exploit evidence found'} · CVSS {r.score ?? 'not rated'}</p>
+      <p>{r.evidence?.join(' · ') || 'No exploit evidence found'} · CVSS {r.score ?? 'not rated'} · Published {r.published || 'unknown'}</p>
+      {!r.versions.some((v) => v.fixed) && <p><strong>No fixed version listed here.</strong> Check with the vendor.</p>}
       {r.confirmed?.length > 0 && <p><strong>Confirmed robots:</strong> {r.confirmed.join(', ')}</p>}
       {r.possible?.map((x) => <p key={x.robot}><strong>Possibly:</strong> {x.robot}, {x.when} (<a href={x.source} target="_blank" rel="noreferrer">source</a>)</p>)}
       {r.condition && <p>Condition: {r.condition}</p>}
       {r.versions.map((v, i) => <p key={i}>Affected: {v.affected}{v.fixed && ` · Fixed: ${v.fixed}`}</p>)}
       {r.exploit && <p><a href={r.exploit} target="_blank" rel="noreferrer">Exploit evidence</a></p>}
     </li>
+  );
+}
+
+export function Backlog({ data }) {
+  const older = backlog(data);
+  return (
+    <section className="mystack backlog" aria-labelledby="backlog-heading">
+      <h2 id="backlog-heading">Older, still exploitable</h2>
+      <p>Not new, but a robot that was never updated is still exposed. Age does not mean a patch exists: check each entry.</p>
+      {older.length ? <ul>{older.map((r) => <Entry key={r.id} r={r} />)}</ul> : <p>No records here.</p>}
+    </section>
   );
 }
 
@@ -64,7 +80,7 @@ export default function Alerts({ data }) {
           ? <ul>{mine.map((r) => <Entry key={r.id} r={r} />)}</ul>
           : <p>No matching record found. This does not mean you are safe.</p>)}
         <p>
-          Checked {new Date(data.checked).toLocaleString()}. Compare your version yourself; NVD keyword results cover the last 120 days.
+          Checked {new Date(data.checked).toLocaleString()}. Compare your version yourself; NVD keyword searches cover the last 120 days, plus our collected database.
           {(stale || data.errors.length > 0) && <strong> Data may be incomplete: {data.errors.join('; ') || 'not updated for 12 hours'}</strong>}
         </p>
       </section>

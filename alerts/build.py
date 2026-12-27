@@ -1,8 +1,12 @@
-"""Builds data/alerts.json from GitHub advisories and NVD. No AI: versions and severity come from the sources."""
+"""Builds data/alerts.json from GitHub advisories, NVD and the collected database (data/items.jsonl).
+No AI: versions and severity come from the sources."""
 import datetime as dt, json, os, re, time, urllib.parse, urllib.request
 
 NOW = dt.datetime.now(dt.timezone.utc)
 OUT = 'data/alerts.json'
+DB = 'data/items.jsonl'
+URGENT_DAYS = 90  # older than this goes to the backlog tab, unless actively exploited
+OTHER = 'Other robotics'
 
 def get(url, headers={}):
     time.sleep(7 if 'nvd.nist' in url else 1)  # NVD allows 5 requests per 30 s without a key
@@ -76,6 +80,41 @@ def from_nvd(keyword=None, cve=None):
                'severity': (metric.get('baseSeverity') or '').lower(), 'exploited': 'cisaExploitAdd' in c,
                'versions': versions}
 
+def from_db(watch):
+    """Vulnerability records the daily collector already stored, with the watched products they name."""
+    with open(DB) as f:
+        for line in f:
+            if not line.strip():
+                continue
+            x = json.loads(line)
+            if x['item_type'] not in ('vuln', 'cve'):
+                continue
+            title = re.sub(r'^CVE-\d{4}-\d+:\s*', '', x['title'])
+            names = [p['name'] for p in watch
+                     if (p.get('repo') and f"/{p['repo']}/".lower() in x['url'].lower())
+                     or (p.get('keyword') and re.search(rf"\b{re.escape(p['keyword'])}", title, re.I))]
+            evidence = ['public PoC linked (unverified)'] if x.get('has_poc') else []
+            if POC.search(x.get('summary') or ''):
+                evidence.append('PoC mentioned in description')
+            yield {'id': x.get('cve_id') or x['id'].split(':', 1)[1], 'title': title, 'url': x['url'],
+                   'published': x.get('published', '')[:10], 'vector': x.get('cvss_vector'),
+                   'score': x.get('cvss_score') or None, 'severity': '', 'exploited': bool(x.get('known_exploited')),
+                   'evidence': evidence, 'versions': []}, names
+
+def triage(r, previous, today):
+    """Sets level, banner (act now) and backlog (still exploitable, but not new)."""
+    r['level'] = classify(r)
+    # An old flaw that has only now become exploitable is urgent again.
+    escalated = (previous or {}).get('escalated', '')
+    if previous and previous.get('level') != 'alert' and r['level'] == 'alert':
+        escalated = today.isoformat()
+    r['escalated'] = escalated
+    since = max(r['published'], escalated)
+    recent = not since or (today - dt.date.fromisoformat(since)).days <= URGENT_DAYS
+    known = r['products'] != [OTHER]  # unmatched records may be collector noise
+    r['banner'] = r['level'] == 'alert' and (r['exploited'] or (recent and known))
+    r['backlog'] = r['level'] != 'info' and not r['banner'] and not recent
+
 def main():
     try:
         with open(OUT) as f:
@@ -120,12 +159,21 @@ def main():
             for r in old:
                 if r['id'] == c['cve']:
                     add(r, c['product'])
+    urls = {r['url']: key for key, r in records.items()}
+    for r, names in from_db(watch):
+        key = urls.get(r['url'], r['id'])
+        if key in records:
+            r['id'] = key
+            names = names or records[key]['products']
+        for name in names or [OTHER]:
+            add(r, name)
     try:
         kev = {v['cveID'] for v in get(KEV)['vulnerabilities']}
     except Exception as e:
         errors.append(f'CISA KEV: {e}')
         kev = {r['id'] for r in old if r.get('exploited')}
     pinned = {c['cve']: c for c in robots['confirmed']}
+    previous = {r['id']: r for r in old}
     for r in records.values():
         pin = pinned.get(r['id'])
         r['confirmed'] = pin['models'] if pin else []
@@ -138,11 +186,9 @@ def main():
         if r['exploited']:
             r['evidence'] = sorted(set(r['evidence'] + ['actively exploited (CISA KEV)']))
         r['possible'] = [x for x in robots['possible'] if x['component'] in r['products']]
-        r['level'] = classify(r)
-        recent = (NOW.date() - dt.date.fromisoformat(r['published'])).days <= 365
-        r['banner'] = r['level'] == 'alert' and (recent or r['exploited'] or bool(pin))
+        triage(r, previous.get(r['id']), NOW.date())
     result = {'checked': NOW.isoformat(timespec='minutes'), 'errors': errors,
-              'products': {p['name']: p['exposed'] for p in watch},
+              'products': {**{p['name']: p['exposed'] for p in watch}, OTHER: 'Collected records that name no watched product'},
               'records': sorted(records.values(), key=lambda r: r['published'], reverse=True)}
     with open(OUT, 'w') as f:
         json.dump(result, f, indent=1)

@@ -3,7 +3,7 @@ import { ArrowDown, ArrowDownUp, ArrowUp, ChevronDown, ChevronLeft, ChevronRight
 import { loadItems, label } from './data';
 import Robot from './Robot';
 import Brief, { useBrief } from './Brief';
-import Alerts, { useAlerts, urgent } from './Alerts';
+import Alerts, { Backlog, backlog, useAlerts, urgent } from './Alerts';
 
 const FACETS = [
   ['platforms', 'Platform'],
@@ -248,6 +248,7 @@ export default function App() {
   const [attempt, setAttempt] = useState(0);
   const brief = useBrief();
   const alerts = useAlerts();
+  const [showBacklog, setShowBacklog] = useState(false);
   const search = useRef(null);
   const tableTop = useRef(null);
   const { items, status, skipped } = state;
@@ -374,12 +375,20 @@ export default function App() {
 
         <nav className="type-tabs" aria-label="Record type">
           {types.map(([value, name, total]) => (
-            <button type="button" key={value} aria-pressed={filters.type === value} onClick={() => updateFilters({ type: value })}>
+            <button type="button" key={value} aria-pressed={!showBacklog && filters.type === value}
+              onClick={() => { setShowBacklog(false); updateFilters({ type: value }); }}>
               {name}{status === 'ready' && <span className="tab-count">{total.toLocaleString('en-US')}</span>}
             </button>
           ))}
+          {alerts && (
+            <button type="button" aria-pressed={showBacklog} onClick={() => setShowBacklog(true)}>
+              Older exploitable<span className="tab-count">{backlog(alerts).length}</span>
+            </button>
+          )}
         </nav>
 
+        {showBacklog ? <Backlog data={alerts} /> : (
+        <>
         <div className="toolbar">
           <div className="search-field">
             <Search size={17} aria-hidden="true" />
@@ -504,6 +513,8 @@ export default function App() {
               </div>
           )}
         </section>
+        </>
+        )}
       </main>
     </>
   );

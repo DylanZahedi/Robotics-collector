@@ -813,6 +813,7 @@ th[aria-sort] .column-sort { color: var(--mint); }
 .alarm ul, .mystack ul { max-height: 320px; overflow: auto; padding-left: 18px; }
 .alarm li, .mystack li { margin-top: 10px; }
 .alarm li p, .mystack p { color: var(--muted); font-size: .85rem; }
+.backlog ul { max-height: none; }
 .mystack button { margin: 8px 6px 0 0; padding: 4px 10px; border: 1px solid var(--line); border-radius: 99px; }
 .mystack button[aria-pressed="true"] { border-color: var(--mint); color: var(--mint); }
 @keyframes alarm { 50% { box-shadow: 0 0 0 8px rgb(255 70 70 / .3); } }
