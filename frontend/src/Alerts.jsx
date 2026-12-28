@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
+import { ArrowUpRight, Check, ChevronDown, ShieldAlert, ShieldCheck } from 'lucide-react';
 
 const files = import.meta.glob(['../../data/alerts.json', '../../data/ai_alerts.json'], { eager: true, query: '?url', import: 'default' });
 const fetchJson = (name) => {
@@ -42,28 +43,62 @@ function load() {
 }
 
 function Entry({ r }) {
+  const title = r.title || r.id;
+  const score = r.score == null ? null : Number(r.score);
+  const severity = score >= 9 ? 'critical' : score >= 7 ? 'high' : score >= 4 ? 'medium' : 'low';
   return (
-    <li>
-      <a href={r.url} target="_blank" rel="noreferrer">{r.id}: {r.title}</a>
-      <p>{r.evidence?.join(' · ') || 'No exploit evidence found'} · CVSS {r.score ?? 'not rated'} · Published {r.published || 'unknown'}</p>
-      {!r.versions.some((v) => v.fixed) && <p><strong>No fixed version listed here.</strong> Check with the vendor.</p>}
-      {r.why && <p>AI assessment: {r.why}</p>}
-      {r.confirmed?.length > 0 && <p><strong>Confirmed robots:</strong> {r.confirmed.join(', ')}</p>}
-      {r.possible?.map((x) => <p key={x.robot}><strong>Possibly:</strong> {x.robot}, {x.when} (<a href={x.source} target="_blank" rel="noreferrer">source</a>)</p>)}
-      {r.condition && <p>Condition: {r.condition}</p>}
-      {r.versions.map((v, i) => <p key={i}>Affected: {v.affected}{v.fixed && ` · Fixed: ${v.fixed}`}</p>)}
-      {r.exploit && <p><a href={r.exploit} target="_blank" rel="noreferrer">Exploit evidence</a></p>}
+    <li className="intel-entry">
+      <div className="intel-entry-main">
+        <div className="intel-entry-copy">
+          <span className="intel-id">{r.id}</span>
+          <a className="intel-link" href={r.url} target="_blank" rel="noreferrer">{title}<ArrowUpRight size={13} aria-hidden="true" /></a>
+          <p className="intel-meta">{r.evidence?.join(' · ') || 'No exploit evidence found'} · Published {r.published || 'unknown'}</p>
+        </div>
+        <span className={score == null ? 'intel-score' : `intel-score severity-${severity}`} title={score == null ? 'CVSS not rated' : `CVSS ${score}`}>
+          <small>CVSS</small>{score == null ? '—' : score.toFixed(1)}
+        </span>
+      </div>
+      {!r.versions.some((v) => v.fixed) && <p className="intel-patch"><strong>No fixed version listed here.</strong> Check with the vendor.</p>}
+      <details className="intel-details">
+        <summary>Assessment &amp; evidence <ChevronDown size={14} aria-hidden="true" /></summary>
+        <div className="intel-detail-body">
+          {r.why && <p><strong>AI assessment:</strong> {r.why}</p>}
+          {r.confirmed?.length > 0 && <p><strong>Confirmed robots:</strong> {r.confirmed.join(', ')}</p>}
+          {r.possible?.map((x) => <p key={x.robot}><strong>Possibly:</strong> {x.robot}, {x.when} (<a href={x.source} target="_blank" rel="noreferrer">source</a>)</p>)}
+          {r.condition && <p><strong>Condition:</strong> {r.condition}</p>}
+          {r.versions.map((v, i) => <p key={i}><strong>Affected:</strong> {v.affected}{v.fixed && <> · <strong>Fixed:</strong> {v.fixed}</>}</p>)}
+          {r.exploit && <p><a href={r.exploit} target="_blank" rel="noreferrer">Exploit evidence <ArrowUpRight size={12} aria-hidden="true" /></a></p>}
+          {!r.why && !r.confirmed?.length && !r.possible?.length && !r.condition && !r.versions.length && !r.exploit && <p>No additional assessment or evidence links listed.</p>}
+        </div>
+      </details>
     </li>
+  );
+}
+
+function EntryList({ records, preview = 3 }) {
+  const [expanded, setExpanded] = useState(false);
+  const id = useId();
+  return (
+    <>
+      <ul className="intel-list" id={id}>{records.slice(0, expanded ? records.length : preview).map((r) => <Entry key={r.id} r={r} />)}</ul>
+      {records.length > preview && (
+        <button className="intel-more" type="button" aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded(!expanded)}>
+          {expanded ? 'Show fewer' : `View all ${records.length} records`} <ChevronDown size={15} aria-hidden="true" />
+        </button>
+      )}
+    </>
   );
 }
 
 export function Backlog({ data }) {
   const older = backlog(data);
   return (
-    <section className="mystack backlog" aria-labelledby="backlog-heading">
-      <h2 id="backlog-heading">Older, still exploitable</h2>
-      <p>Not new, but a robot that was never updated is still exposed. Age does not mean a patch exists: check each entry.</p>
-      {older.length ? <ul>{older.map((r) => <Entry key={r.id} r={r} />)}</ul> : <p>No records here.</p>}
+    <section className="intel-panel intel-backlog" aria-labelledby="backlog-heading">
+      <header className="intel-heading">
+        <div><h2 id="backlog-heading">Older, still exploitable <span className="intel-count">{older.length}</span></h2>
+          <p>Not new, but a robot that was never updated is still exposed. Age does not mean a patch exists: check each entry.</p></div>
+      </header>
+      {older.length ? <EntryList records={older} preview={12} /> : <p className="intel-note">No records here.</p>}
     </section>
   );
 }
@@ -83,24 +118,36 @@ export default function Alerts({ data }) {
   return (
     <>
       {critical.length > 0 && (
-        <section className="alarm" role="alert">
-          <h2>⚠ Exploitable robotics vulnerability ({critical.length})</h2>
-          <ul>{critical.map((r) => <Entry key={r.id} r={r} />)}</ul>
-          <p>Read the conditions, update if a fix exists, and otherwise take the robot off untrusted networks.</p>
+        <section className="intel-panel intel-alert" aria-labelledby="urgent-heading">
+          <header className="intel-heading">
+            <ShieldAlert className="intel-heading-icon" size={20} aria-hidden="true" />
+            <div><h2 id="urgent-heading">Exploitable robotics vulnerabilities <span className="intel-count">{critical.length}</span></h2>
+              <p>Read the conditions, update if a fix exists, and otherwise take the robot off untrusted networks.</p></div>
+          </header>
+          <EntryList records={critical} preview={2} />
         </section>
       )}
-      <section className="mystack">
-        <h2>Is my robot at risk?</h2>
-        {Object.keys(data.products).map((name) => (
-          <button type="button" key={name} aria-pressed={stack.includes(name)} onClick={() => toggle(name)}>{name}</button>
-        ))}
-        {stack.length > 0 && (mine.length
-          ? <ul>{mine.map((r) => <Entry key={r.id} r={r} />)}</ul>
-          : <p>No matching record found. This does not mean you are safe.</p>)}
-        <p>
-          Checked {new Date(data.checked).toLocaleString()}. Compare your version yourself; NVD keyword searches cover the last 120 days, plus our collected database.
-          {(stale || data.errors.length > 0) && <strong> Data may be incomplete: {data.errors.join('; ') || 'not updated for 12 hours'}</strong>}
-        </p>
+      <section className="intel-panel intel-stack" aria-labelledby="stack-heading">
+        <header className="intel-heading">
+          <ShieldCheck className="intel-heading-icon" size={20} aria-hidden="true" />
+          <div><h2 id="stack-heading">Is my robot at risk?</h2><p>Select the platforms in your stack.</p></div>
+        </header>
+        <div className="intel-platforms">
+          {Object.keys(data.products).map((name) => (
+            <button type="button" key={name} aria-pressed={stack.includes(name)} onClick={() => toggle(name)}>
+              {stack.includes(name) && <Check size={12} aria-hidden="true" />}{name}
+            </button>
+          ))}
+        </div>
+        {stack.length > 0 && <div className="intel-matches" aria-live="polite">
+          <p className="intel-match-count">{mine.length ? `${mine.length} matching record${mine.length === 1 ? '' : 's'}` : 'No matching record found. This does not mean you are safe.'}</p>
+          {mine.length > 0 && <EntryList records={mine} />}
+        </div>}
+        <details className="intel-freshness">
+          <summary>Data coverage · Checked {new Date(data.checked).toLocaleString()} <ChevronDown size={13} aria-hidden="true" /></summary>
+          <p>Compare your version yourself; NVD keyword searches cover the last 120 days, plus our collected database.</p>
+        </details>
+        {(stale || data.errors.length > 0) && <p className="intel-warning"><strong>Data may be incomplete:</strong> {data.errors.join('; ') || 'not updated for 12 hours'}</p>}
       </section>
     </>
   );
