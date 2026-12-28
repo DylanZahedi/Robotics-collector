@@ -240,7 +240,7 @@ button:disabled { cursor: default; }
   transform-origin: 62px 40px;
 }
 .robot-face, .robot-tears { visibility: hidden; }
-.robot[data-blinking="true"] .robot-eyelids { animation: robot-blink 180ms ease-in-out; }
+
 .robot[data-reaction="greet"] .robot-expression { animation: robot-greet 850ms ease-in-out; }
 .robot[data-reaction="greet"] .robot-eye { visibility: hidden; }
 .robot[data-reaction="greet"] .robot-smile { visibility: visible; }
@@ -796,8 +796,6 @@ th[aria-sort] .column-sort { color: var(--mint); }
 }
 
 /* Intelligence panels */
-.robot-brows { display: none; color: var(--danger); }
-.robot[data-mood="worried"]:not([data-reaction]) .robot-brows { display: inline; }
 .intel-panel {
   min-width: 0; margin: 0 0 16px; padding: 14px 18px;
   border: 1px solid var(--line); border-radius: 9px;
@@ -873,3 +871,81 @@ th[aria-sort] .column-sort { color: var(--mint); }
   .intel-platforms button { min-height: 34px; }
   .intel-brief-nav button { width: 36px; height: 36px; }
 }
+
+
+/* Expressive mascot states */
+.robot-mouth, .robot-reboot { visibility: hidden; color: var(--mint); pointer-events: none; }
+.robot[data-mood="worried"]:not([data-reaction]) .robot-concern { visibility: visible; opacity: .65; }
+.robot[data-blinking="true"] .robot-eye { visibility: hidden; }
+.robot[data-blinking="true"] .robot-blink-eye { visibility: visible; animation: robot-blink-lid 240ms ease-in-out; }
+@keyframes robot-blink-lid { 0%, 100% { opacity: .45; } 24%, 76% { opacity: 1; } }
+
+.robot:is([data-reaction="happy"], [data-reaction="blush"], [data-reaction="heart"],
+  [data-reaction="sleepy"], [data-reaction="sparkle"], [data-reaction="thinking"],
+  [data-reaction="giggle"], [data-reaction="silly"], [data-reaction="dizzy"],
+  [data-reaction="reboot"]) .robot-eye { visibility: hidden; }
+.robot[data-reaction="happy"] .robot-happy,
+.robot[data-reaction="blush"] .robot-blush,
+.robot[data-reaction="heart"] .robot-heart,
+.robot[data-reaction="sleepy"] .robot-sleepy,
+.robot[data-reaction="sparkle"] .robot-sparkle,
+.robot[data-reaction="thinking"] .robot-thinking,
+.robot[data-reaction="giggle"] .robot-giggle,
+.robot[data-reaction="silly"] .robot-silly,
+.robot[data-reaction="dizzy"] .robot-dizzy,
+.robot[data-reaction="reboot"] .robot-reboot-eyes,
+.robot:is([data-reaction="happy"], [data-reaction="heart"], [data-reaction="giggle"]) .robot-happy-mouth,
+.robot[data-reaction="blush"] .robot-cheeks,
+.robot[data-reaction="sleepy"] .robot-yawn,
+.robot:is([data-reaction="silly"], [data-reaction="knockout"]) .robot-tongue,
+.robot[data-reaction="reboot"] .robot-reboot { visibility: visible; }
+
+.robot-cheeks { color: var(--high); }
+.robot-tongue { color: var(--high); }
+.robot-tongue-fill { fill: color-mix(in srgb, var(--high) 60%, var(--bg)); }
+.robot[data-reaction="happy"] .robot-expression { animation: robot-happy-hop 800ms ease-in-out; }
+.robot[data-reaction="blush"] .robot-expression { animation: robot-shy 850ms ease-in-out; }
+.robot[data-reaction="heart"] .robot-expression { animation: robot-heartbeat 850ms ease-in-out; }
+.robot[data-reaction="sleepy"] .robot-expression { animation: robot-snooze 850ms ease-in-out; }
+.robot[data-reaction="sparkle"] .robot-expression { animation: robot-happy-hop 650ms ease-in-out; }
+.robot[data-reaction="thinking"] .robot-expression { animation: robot-ponder 850ms ease-in-out; }
+.robot[data-reaction="giggle"] .robot-expression { animation: robot-giggle 650ms ease-in-out; }
+.robot[data-reaction="silly"] .robot-expression { animation: robot-ponder 850ms ease-in-out reverse; }
+.robot:is([data-reaction="dizzy"], [data-reaction="knockout"], [data-reaction="reboot"]) .robot-head { transform: none; }
+.hero .robot:is([data-reaction="dizzy"], [data-reaction="knockout"], [data-reaction="reboot"]) .robot-head { transform: none; }
+.robot:is([data-reaction="dizzy"], [data-reaction="knockout"], [data-reaction="reboot"]) .robot-face { transform: none; }
+.robot[data-reaction="dizzy"] .robot-expression { animation: robot-dizzy-wobble 650ms ease-in-out both; }
+.robot[data-reaction="knockout"] .robot-expression { animation: robot-fall-back 520ms cubic-bezier(.2,.8,.2,1) both; }
+.robot[data-reaction="knockout"] .robot-tongue { animation: robot-tongue-drop 420ms ease-out both; }
+.robot[data-reaction="reboot"] .robot-expression { animation: robot-startup 1500ms ease-in-out both; }
+.robot[data-reaction="reboot"] .robot-reboot-eyes { animation: robot-reboot-eyes 1500ms ease-in-out both; }
+.robot-reboot-progress { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.robot[data-reaction="reboot"] .robot-reboot-progress { animation: robot-reboot-progress 1100ms 250ms ease-out both; }
+.robot[data-reaction="reboot"] .robot-reboot-scan { animation: robot-reboot-scan 700ms 300ms ease-in-out 2; }
+@keyframes robot-happy-hop { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-3px) rotate(-3deg); } 65% { transform: translateY(-2px) rotate(2deg); } }
+@keyframes robot-shy { 0%, 100% { transform: rotate(0); } 30%, 70% { transform: rotate(-5deg) scaleY(.96); } }
+@keyframes robot-heartbeat { 0%, 100% { transform: scale(1); } 25%, 65% { transform: scale(1.035); } 45%, 85% { transform: scale(.99); } }
+@keyframes robot-snooze { 0%, 100% { transform: rotate(0); } 50%, 75% { transform: rotate(-7deg) scaleY(.98); } }
+@keyframes robot-ponder { 0%, 100% { transform: rotate(0); } 25%, 70% { transform: rotate(8deg); } }
+@keyframes robot-giggle { 0%,100% { transform: translateY(0); } 20%,60% { transform: translateY(-2px) rotate(-3deg); } 40%,80% { transform: translateY(1px) rotate(2deg); } }
+@keyframes robot-dizzy-wobble { 0%,100% { transform: rotate(0); } 20%,60% { transform: rotate(-9deg); } 40%,80% { transform: rotate(11deg); } }
+@keyframes robot-fall-back { 0% { transform: rotate(0); } 65% { transform: rotate(23deg) scale(.95); } 100% { transform: rotate(19deg) scale(.96); } }
+@keyframes robot-tongue-drop { 0% { opacity: 0; transform: translateY(-3px); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes robot-startup { 0% { transform: rotate(19deg) scale(.96); } 40% { transform: rotate(-3deg); } 70%,100% { transform: rotate(0); } }
+@keyframes robot-reboot-eyes { 0%, 25% { opacity: .1; } 35% { opacity: .8; } 43% { opacity: .15; } 60% { opacity: .8; } 75%,100% { opacity: 1; } }
+@keyframes robot-reboot-progress { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes robot-reboot-scan { from { transform: translateY(0); opacity: 0; } 25%,75% { opacity: .55; } to { transform: translateY(17px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .robot[data-reaction="knockout"] .robot-expression { animation: none; transform: rotate(19deg) scale(.96); }
+  .robot[data-reaction="knockout"] .robot-tongue { animation: none; }
+  .robot[data-reaction="reboot"] .robot-reboot-progress { animation: none; stroke-dashoffset: 0; }
+  .robot[data-reaction="reboot"] .robot-reboot-scan { animation: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .robot[data-reaction="double-blink"] .robot-eyelids { animation: none; }
+  .robot[data-reaction="double-blink"] .robot-eye { animation: robot-double-eye 850ms linear; }
+  .robot[data-reaction="double-blink"] .robot-blink-eye { visibility: visible; animation: robot-double-lid 850ms linear both; }
+}
+@keyframes robot-double-eye { 0%, 15%, 36%, 51%, 72%, 100% { opacity: 1; } 19%, 31%, 55%, 67% { opacity: 0; } }
+@keyframes robot-double-lid { 0%, 15%, 36%, 51%, 72%, 100% { opacity: 0; } 19%, 31%, 55%, 67% { opacity: 1; } }
