@@ -994,3 +994,12 @@ th[aria-sort] .column-sort { color: var(--mint); }
   .intel-alert .intel-section-toggle, .intel-stack .intel-section-toggle { margin-left: auto; }
   .table-start, .intel-list { scroll-margin-top: 170px; }
 }
+
+/* Shareable filters */
+.filter-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.filter-chip { display: inline-flex; gap: 5px; align-items: center; max-width: 100%; padding: 4px 7px; border: 1px solid var(--accent-edge); border-radius: 5px; background: var(--mint-quiet); color: var(--mint); font-size: .79rem; }
+.filter-chip span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.filter-chip svg { flex: none; }
+.filter-chip:hover { background: var(--raised); }
+.table-start, .intel-list { scroll-margin-top: calc(var(--index-controls-height, 125px) + 12px); }
+@media (max-width: 700px) { .filter-chips { max-height: 100px; overflow-y: auto; } .filter-chip { min-height: 32px; } }

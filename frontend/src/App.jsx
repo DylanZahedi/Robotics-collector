@@ -34,6 +34,31 @@ const SORT_OPTIONS = [
   ['score', 'Highest evidence score'],
 ];
 
+const FILTER_PARAMS = { q: 'q', type: 'type', platforms: 'platform', severity: 'severity', risks: 'risk', source: 'source', exploited: 'exploited', poc: 'poc', kinetic: 'kinetic' };
+function readIndexState() {
+  const params = new URLSearchParams(window.location.search);
+  const filters = { ...EMPTY };
+  for (const [field, param] of Object.entries(FILTER_PARAMS)) {
+    if (typeof EMPTY[field] === 'boolean') filters[field] = params.get(param) === '1';
+    else filters[field] = params.get(param) || '';
+  }
+  const sort = SORT_OPTIONS.some(([key]) => key === params.get('sort')) ? params.get('sort') : 'date';
+  const page = Number(params.get('page'));
+  return { filters, sort, page: Number.isSafeInteger(page) && page > 0 ? page : 1, backlog: params.get('view') === 'backlog' };
+}
+
+function syncIndexState(filters, sort, page, showBacklog) {
+  const url = new URL(window.location.href);
+  for (const [field, param] of Object.entries(FILTER_PARAMS)) {
+    if (filters[field]) url.searchParams.set(param, typeof filters[field] === 'boolean' ? '1' : filters[field]);
+    else url.searchParams.delete(param);
+  }
+  if (sort === 'date') url.searchParams.delete('sort'); else url.searchParams.set('sort', sort);
+  if (page === 1) url.searchParams.delete('page'); else url.searchParams.set('page', String(page));
+  if (showBacklog) url.searchParams.set('view', 'backlog'); else url.searchParams.delete('view');
+  if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url.href);
+}
+
 function readTheme() {
   try {
     const saved = window.localStorage.getItem(THEME_KEY);
@@ -52,7 +77,7 @@ function facetValues(item, key) {
 }
 
 function matches(item, filters, skip) {
-  if (filters.q && !item.search.includes(filters.q.trim().toLowerCase())) return false;
+  if (filters.terms?.some((term) => !item.search.includes(term))) return false;
   if (skip !== 'type' && filters.type && item.type !== filters.type) return false;
 
   for (const [key] of FACETS) {
@@ -137,13 +162,14 @@ function pageNumbers(current, total) {
 }
 
 function Facet({ field, name, items, filters, onChange, compact = false }) {
+  const options = useMemo(() => facetOptions(items, filters, field), [items, filters, field]);
   return (
     <label className={compact ? 'control facet facet-compact' : 'facet'}>
       <span className={compact ? 'sr-only' : undefined}>{name}</span>
       <span className="select-shell">
         <select aria-label={name} value={filters[field]} onChange={(event) => onChange({ [field]: event.target.value })}>
           <option value="">{compact ? name : 'All'}</option>
-          {facetOptions(items, filters, field).map(([value, n]) => (
+          {options.map(([value, n]) => (
             <option key={value} value={value}>{label(value)} ({n})</option>
           ))}
         </select>
@@ -242,18 +268,21 @@ function Record({ item, expanded, onToggle, detailId }) {
 
 export default function App() {
   const [state, setState] = useState({ items: [], status: 'loading', skipped: 0 });
-  const [filters, setFilters] = useState(EMPTY);
+  const [initial] = useState(readIndexState);
+  const [filters, setFilters] = useState(initial.filters);
+  const effectiveFilters = useMemo(() => ({ ...filters, terms: filters.q.trim().toLowerCase().split(/\s+/).filter(Boolean) }), [filters]);
   const [theme, setTheme] = useState(readTheme);
-  const [sort, setSort] = useState('date');
-  const [page, setPage] = useState(1);
+  const [sort, setSort] = useState(initial.sort);
+  const [page, setPage] = useState(initial.page);
   const [openRecord, setOpenRecord] = useState(null);
   const [moreFilters, setMoreFilters] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const { brief, retry: retryBrief } = useBrief();
   const { data: alerts, retry: retryAlerts } = useAlerts();
-  const [showBacklog, setShowBacklog] = useState(false);
+  const [showBacklog, setShowBacklog] = useState(initial.backlog);
   const search = useRef(null);
   const tableTop = useRef(null);
+  const controls = useRef(null);
   const { items, status, skipped } = state;
   const loading = status === 'loading';
 
@@ -299,7 +328,7 @@ export default function App() {
   useEffect(() => {
     function focusShortcut(event) {
       const field = event.target;
-      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented) return;
+      if (!search.current || event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented) return;
       if (field instanceof HTMLElement && (field.matches('input, textarea, select') || field.isContentEditable)) return;
       event.preventDefault();
       search.current?.focus();
@@ -308,19 +337,44 @@ export default function App() {
     return () => window.removeEventListener('keydown', focusShortcut);
   }, []);
 
-  const results = useMemo(() => items.filter((item) => matches(item, filters))
-    .sort((a, b) => compareRecords(a, b, sort)), [items, filters, sort]);
+  const results = useMemo(() => items.filter((item) => matches(item, effectiveFilters))
+    .sort((a, b) => compareRecords(a, b, sort)), [items, effectiveFilters, sort]);
   const types = useMemo(() => {
-    const totals = counts(items, filters, 'type');
+    const totals = counts(items, effectiveFilters, 'type');
     const choices = [...TYPE_ORDER, ...[...totals.keys()].filter((value) => !TYPE_ORDER.includes(value))];
     return [['', 'All records', [...totals.values()].reduce((sum, n) => sum + n, 0)],
       ...choices.map((value) => [value, value === 'News and issues' ? 'News & issues' : value, totals.get(value) ?? 0])];
-  }, [items, filters]);
+  }, [items, effectiveFilters]);
 
   const pages = Math.ceil(results.length / PAGE_SIZE);
-  const start = (page - 1) * PAGE_SIZE;
+  const currentPage = Math.min(page, Math.max(1, pages));
+  const start = (currentPage - 1) * PAGE_SIZE;
   const activeFilters = Object.entries(filters).filter(([key, value]) => key !== 'type' && Boolean(value)).length;
   const advancedCount = Number(Boolean(filters.risks)) + Number(Boolean(filters.source)) + FLAGS.filter(([key]) => filters[key]).length;
+
+  useEffect(() => {
+    if (status !== 'ready') return;
+    if (page !== currentPage) setPage(currentPage);
+    syncIndexState(filters, sort, currentPage, showBacklog);
+  }, [filters, sort, currentPage, page, showBacklog, status]);
+
+  useEffect(() => {
+    const restore = () => {
+      const next = readIndexState();
+      setFilters(next.filters); setSort(next.sort); setPage(next.page);
+      setShowBacklog(next.backlog); setOpenRecord(null);
+    };
+    window.addEventListener('popstate', restore);
+    return () => window.removeEventListener('popstate', restore);
+  }, []);
+
+  useEffect(() => {
+    const element = controls.current;
+    if (!element || !window.ResizeObserver) return;
+    const observer = new ResizeObserver(() => document.documentElement.style.setProperty('--index-controls-height', `${element.offsetHeight}px`));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   function updateFilters(patch) {
     setFilters((previous) => ({ ...previous, ...patch }));
@@ -373,7 +427,7 @@ export default function App() {
           <Robot booting={loading} mood={brief?.alert || urgent(alerts).length ? 'worried' : undefined} />
         </section>
 
-        <div className="index-controls">
+        <div className="index-controls" ref={controls}>
         <nav className="type-tabs" aria-label="Record type">
           {types.map(([value, name, total]) => (
             <button type="button" key={value} aria-pressed={!showBacklog && filters.type === value}
@@ -400,8 +454,8 @@ export default function App() {
               </button>
             )}
           </div>
-          <Facet field="platforms" name="Platform" items={items} filters={filters} onChange={updateFilters} compact />
-          <Facet field="severity" name="Severity" items={items} filters={filters} onChange={updateFilters} compact />
+          <Facet field="platforms" name="Platform" items={items} filters={effectiveFilters} onChange={updateFilters} compact />
+          <Facet field="severity" name="Severity" items={items} filters={effectiveFilters} onChange={updateFilters} compact />
           <button type="button" className="control advanced-toggle" aria-expanded={moreFilters} aria-controls="advanced-filters"
             onClick={() => setMoreFilters((open) => !open)}>
             <SlidersHorizontal size={16} aria-hidden="true" />
@@ -422,9 +476,16 @@ export default function App() {
           </label>
         </div>
 
+        {activeFilters > 0 && <div className="filter-chips" aria-label="Active filters">
+          {Object.entries(filters).filter(([field, value]) => field !== 'type' && Boolean(value)).map(([field, value]) => {
+            const name = field === 'q' ? 'Search' : FACETS.find(([key]) => key === field)?.[1] || FLAGS.find(([key]) => key === field)?.[1];
+            const title = typeof value === 'boolean' ? name : `${name}: ${label(value)}`;
+            return <button type="button" className="filter-chip" key={field} aria-label={`Remove ${title}`} onClick={() => updateFilters({ [field]: EMPTY[field] })}><span>{title}</span><X size={13} aria-hidden="true" /></button>;
+          })}
+        </div>}
         <section id="advanced-filters" className="advanced-filters" aria-label="More filters" hidden={!moreFilters}>
-          <Facet field="risks" name="Risk category" items={items} filters={filters} onChange={updateFilters} />
-          <Facet field="source" name="Source" items={items} filters={filters} onChange={updateFilters} />
+          <Facet field="risks" name="Risk category" items={items} filters={effectiveFilters} onChange={updateFilters} />
+          <Facet field="source" name="Source" items={items} filters={effectiveFilters} onChange={updateFilters} />
           <div className="flag-filters">
             {FLAGS.map(([key, name]) => (
               <label key={key}>
@@ -464,7 +525,7 @@ export default function App() {
           )}
           {(loading || (status === 'ready' && results.length > 0)) && (
             <>
-              <div ref={tableTop} className="table-start" tabIndex={-1} aria-label={`Results, page ${page}`} />
+              <div ref={tableTop} className="table-start" tabIndex={-1} aria-label={`Results, page ${currentPage}`} />
               <table className={loading ? 'records-table records-loading' : 'records-table'} role="table"
                 aria-label="Threat intelligence records" aria-busy={loading}>
                 <colgroup><col /><col className="platform-column" /><col className="date-column" /><col className="cvss-column" /><col className="details-column" /></colgroup>
@@ -501,17 +562,17 @@ export default function App() {
                 <p role="status">Showing {start + 1}–{Math.min(start + PAGE_SIZE, results.length)} of {results.length.toLocaleString('en-US')}</p>
                 {pages > 1 && (
                   <nav className="pagination" aria-label="Results pages">
-                    <button type="button" aria-label="Previous page" disabled={page === 1} onClick={() => goToPage(page - 1)}>
+                    <button type="button" aria-label="Previous page" disabled={currentPage === 1} onClick={() => goToPage(currentPage - 1)}>
                       <ChevronLeft size={16} aria-hidden="true" />
                     </button>
-                    {pageNumbers(page, pages).map((number, index, numbers) => (
+                    {pageNumbers(currentPage, pages).map((number, index, numbers) => (
                       <Fragment key={number}>
                         {index > 0 && number - numbers[index - 1] > 1 && <span aria-hidden="true">…</span>}
-                        <button type="button" aria-label={`Page ${number}`} aria-current={page === number ? 'page' : undefined}
+                        <button type="button" aria-label={`Page ${number}`} aria-current={currentPage === number ? 'page' : undefined}
                           onClick={() => goToPage(number)}>{number}</button>
                       </Fragment>
                     ))}
-                    <button type="button" aria-label="Next page" disabled={page === pages} onClick={() => goToPage(page + 1)}>
+                    <button type="button" aria-label="Next page" disabled={currentPage === pages} onClick={() => goToPage(currentPage + 1)}>
                       <ChevronRight size={16} aria-hidden="true" />
                     </button>
                   </nav>
