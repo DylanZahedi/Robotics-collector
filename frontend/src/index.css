@@ -961,3 +961,14 @@ th[aria-sort] .column-sort { color: var(--mint); }
 .intel-backlog-controls input { flex: 1 1 220px; }
 .intel-backlog-controls input::placeholder { color: var(--muted); }
 @media (max-width: 700px) { .intel-pages-controls button, .intel-backlog-controls button, .intel-backlog-controls input, .intel-backlog-controls select { min-height: 40px; } }
+
+/* Explicit evidence and score states */
+.cvss { display: inline-grid; grid-template-columns: auto auto; column-gap: 5px; row-gap: 1px; align-items: center; }
+.cvss .severity-text { grid-column: 2; color: var(--muted); font: 400 .67rem/1.2 var(--font); }
+.cvss.severity-none .severity-dot { background: var(--soft); }
+.intel-score.severity-none { color: var(--muted); }
+.evidence-tag { display: inline-block; border: 1px solid var(--line); background: var(--raised); border-radius: 4px; padding: 1px 5px; color: var(--muted); font-size: .73rem; font-weight: 500; }
+.evidence-confirmed { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 40%, var(--line)); }
+.evidence-possible { color: var(--high); border-color: color-mix(in srgb, var(--high) 35%, var(--line)); }
+.intel-evidence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; }
+@media (max-width: 700px) { .cvss .severity-text { font-size: .64rem; } }

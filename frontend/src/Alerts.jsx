@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from 'react';
 import { ArrowUpRight, Check, ChevronDown, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { parseCvss, severityFor } from './data';
 
 const files = import.meta.glob(['../../data/alerts.json', '../../data/ai_alerts.json'], { eager: true, query: '?url', import: 'default' });
 const fetchJson = async (name, signal) => {
@@ -70,18 +71,23 @@ function load() {
 
 function Entry({ r }) {
   const title = r.title || r.id;
-  const score = r.score == null ? null : Number(r.score);
-  const severity = score >= 9 ? 'critical' : score >= 7 ? 'high' : score >= 4 ? 'medium' : 'low';
+  const score = parseCvss(r.score);
+  const severity = severityFor(score).toLowerCase();
   return (
     <li className="intel-entry">
       <div className="intel-entry-main">
         <div className="intel-entry-copy">
           <span className="intel-id">{r.id}</span>
           <a className="intel-link" href={safeUrl(r.url)} target="_blank" rel="noreferrer">{title}<ArrowUpRight size={13} aria-hidden="true" /></a>
-          <p className="intel-meta">{r.evidence?.join(' · ') || 'No exploit evidence found'} · Published {r.published || 'unknown'}</p>
+          <div className="intel-meta intel-evidence">
+            {r.exploited && <span className="evidence-tag evidence-confirmed">Known exploited</span>}
+            {r.evidence.map((e, i) => <span className={`evidence-tag ${/unverified|mentioned/i.test(e) ? 'evidence-possible' : ''}`} key={i}>{e}</span>)}
+            {!r.exploited && !r.evidence.length && <span>No exploit evidence found</span>}
+            <span>Published {r.published || 'unknown'}</span>
+          </div>
         </div>
         <span className={score == null ? 'intel-score' : `intel-score severity-${severity}`} title={score == null ? 'CVSS not rated' : `CVSS ${score}`}>
-          <small>CVSS</small>{score == null ? '—' : score.toFixed(1)}
+          <small>CVSS</small>{score == null ? '—' : score.toFixed(1)}<small>{severityFor(score)}</small>
         </span>
       </div>
       {!r.versions.some((v) => v.fixed) && <p className="intel-patch"><strong>No fixed version listed here.</strong> Check with the vendor.</p>}
@@ -145,8 +151,7 @@ export function Backlog({ data }) {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const matches = older.filter((r) => {
     const haystack = [r.id, r.title, r.why, ...r.products, ...r.confirmed].join(' ').toLowerCase();
-    const score = r.score == null || !Number.isFinite(Number(r.score)) ? null : Number(r.score);
-    const level = score == null ? 'unscored' : score >= 9 ? 'critical' : score >= 7 ? 'high' : score >= 4 ? 'medium' : 'low';
+    const level = severityFor(parseCvss(r.score)).toLowerCase();
     return terms.every((term) => haystack.includes(term)) && (!severity || level === severity);
   });
   if (sort === 'cvss') matches.sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
@@ -160,7 +165,7 @@ export function Backlog({ data }) {
       <div className="intel-backlog-controls">
         <input type="search" aria-label="Search older exploitable records" placeholder="Search CVE, robot or keyword" value={query} onChange={(e) => setQuery(e.target.value)} />
         <select aria-label="Older exploitable severity" value={severity} onChange={(e) => setSeverity(e.target.value)}>
-          <option value="">All severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option><option value="unscored">Unscored</option>
+          <option value="">All severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option><option value="none">None</option><option value="unscored">Unscored</option>
         </select>
         <select aria-label="Sort older exploitable records" value={sort} onChange={(e) => setSort(e.target.value)}>
           <option value="priority">Priority</option><option value="cvss">Highest CVSS</option><option value="date">Newest first</option>

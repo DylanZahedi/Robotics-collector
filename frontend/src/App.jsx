@@ -18,7 +18,7 @@ const FLAGS = [
 ];
 const TYPE_ORDER = ['Vulnerabilities', 'Research', 'News and issues', 'Code', 'Exploits'];
 const TYPE_LABELS = { Vulnerabilities: 'Vulnerability', Exploits: 'Exploit', 'News and issues': 'News & issues' };
-const SEVERITIES = ['Critical', 'High', 'Medium', 'Low', 'Unscored'];
+const SEVERITIES = ['Critical', 'High', 'Medium', 'Low', 'None', 'Unscored'];
 const EMPTY = { q: '', type: '', platforms: '', severity: '', risks: '', source: '', exploited: false, poc: false, kinetic: false };
 const PAGE_SIZE = 12;
 const BOOT_DURATION = 520;
@@ -102,7 +102,7 @@ function compareDate(a, b, ascending = false) {
 function compareRecords(a, b, sort) {
   if (sort === 'score') return b.score - a.score || compareDate(a, b);
   if (sort === 'cvss' || sort === 'cvss-asc') {
-    return compareAvailable(a.cvss > 0 ? a.cvss : null, b.cvss > 0 ? b.cvss : null,
+    return compareAvailable(a.cvss, b.cvss,
       (first, second) => sort === 'cvss-asc' ? first - second : second - first) || compareDate(a, b);
   }
   if (sort === 'platform-asc' || sort === 'platform-desc') {
@@ -191,6 +191,9 @@ function Record({ item, expanded, onToggle, detailId }) {
             {item.cve && <><span className="separator" aria-hidden="true" /><span>{item.cve}</span></>}
             <span className="separator" aria-hidden="true" />
             <span>{item.source}</span>
+            {item.exploited && <span className="evidence-tag evidence-confirmed">Known exploited</span>}
+            {item.poc && <span className="evidence-tag evidence-possible">Public PoC</span>}
+            {item.kinetic && <span className="evidence-tag">Physical impact</span>}
           </div>
           {item.summary && <p className="record-excerpt">{item.summary}</p>}
         </td>
@@ -203,11 +206,11 @@ function Record({ item, expanded, onToggle, detailId }) {
         </td>
         <td className="date-cell"><time dateTime={item.date || undefined}>{formatDate(item.date)}</time></td>
         <td className="cvss-cell">
-          {item.cvss > 0 ? (
+          {item.cvss != null ? (
             <span className={`cvss severity-${item.severity.toLowerCase()}`} title={`CVSS ${item.cvss.toFixed(1)} · ${item.severity}`}>
               <span className="severity-dot" aria-hidden="true" />
               <span>{item.cvss.toFixed(1)}</span>
-              <span className="sr-only"> {item.severity} severity</span>
+              <span className="severity-text">{item.severity}</span>
             </span>
           ) : <span className="muted" aria-label="CVSS unavailable">—</span>}
         </td>
