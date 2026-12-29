@@ -338,7 +338,7 @@ export default function App() {
     setPage(next);
     setOpenRecord(null);
     tableTop.current?.focus({ preventScroll: true });
-    tableTop.current?.scrollIntoView({ block: 'nearest' });
+    tableTop.current?.scrollIntoView({ block: 'start' });
   }
 
   return (
@@ -373,9 +373,7 @@ export default function App() {
           <Robot booting={loading} mood={brief?.alert || urgent(alerts).length ? 'worried' : undefined} />
         </section>
 
-        {!loading && <Alerts data={alerts} onRetry={retryAlerts} />}
-        {!loading && <Brief brief={brief} onRetry={retryBrief} />}
-
+        <div className="index-controls">
         <nav className="type-tabs" aria-label="Record type">
           {types.map(([value, name, total]) => (
             <button type="button" key={value} aria-pressed={!showBacklog && filters.type === value}
@@ -390,8 +388,7 @@ export default function App() {
           ) : null}
         </nav>
 
-        {showBacklog ? <Backlog data={alerts} /> : (
-        <>
+        {!showBacklog && <>
         <div className="toolbar">
           <div className="search-field">
             <Search size={17} aria-hidden="true" />
@@ -437,7 +434,13 @@ export default function App() {
             ))}
           </div>
         </section>
+        </>}
+        </div>
 
+        {!loading && <Alerts data={alerts} onRetry={retryAlerts} />}
+        {!loading && <Brief brief={brief} onRetry={retryBrief} />}
+
+        {showBacklog ? <Backlog data={alerts} /> : (
         <section className="results" aria-labelledby="records-heading">
           <h2 className="sr-only" id="records-heading">Records</h2>
           {loading && <p className="boot-status" role="status">Loading records</p>}
@@ -516,7 +519,6 @@ export default function App() {
               </div>
           )}
         </section>
-        </>
         )}
       </main>
     </>

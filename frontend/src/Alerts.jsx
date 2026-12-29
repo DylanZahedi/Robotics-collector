@@ -179,6 +179,10 @@ export function Backlog({ data }) {
 
 export default function Alerts({ data, onRetry }) {
   const [stack, setStack] = useState(load);
+  const [urgentOpen, setUrgentOpen] = useState(false);
+  const [stackOpen, setStackOpen] = useState(() => load().length > 0);
+  const urgentId = useId();
+  const stackId = useId();
   if (!data) return <section className="intel-panel" role="status"><p className="intel-note">Loading security intelligence…</p></section>;
   const toggle = (name) => {
     const next = stack.includes(name) ? stack.filter((n) => n !== name) : [...stack, name];
@@ -204,15 +208,22 @@ export default function Alerts({ data, onRetry }) {
             <ShieldAlert className="intel-heading-icon" size={20} aria-hidden="true" />
             <div><h2 id="urgent-heading">Exploitable robotics vulnerabilities <span className="intel-count">{critical.length}</span></h2>
               <p>Read the conditions, update if a fix exists, and otherwise take the robot off untrusted networks.</p></div>
+            <button type="button" className="intel-section-toggle" aria-expanded={urgentOpen} aria-controls={urgentId} onClick={() => setUrgentOpen(!urgentOpen)}>
+              {urgentOpen ? 'Hide alerts' : 'View alerts'} <ChevronDown size={16} aria-hidden="true" />
+            </button>
           </header>
-          <EntryList records={critical} preview={2} />
+          <div id={urgentId} hidden={!urgentOpen}><EntryList records={critical} preview={2} /></div>
         </section>
       )}
       <section className="intel-panel intel-stack" aria-labelledby="stack-heading">
         <header className="intel-heading">
           <ShieldCheck className="intel-heading-icon" size={20} aria-hidden="true" />
-          <div><h2 id="stack-heading">Is my robot at risk?</h2><p>Select the platforms in your stack.</p></div>
+          <div><h2 id="stack-heading">Is my robot at risk? {stack.length > 0 && <span className="intel-count">{stack.length}</span>}</h2><p>{!data.rulesAvailable ? 'Platform matching unavailable' : stack.length ? `${mine.length.toLocaleString('en-US')} matching records` : 'Select the platforms in your stack.'}</p></div>
+          <button type="button" className="intel-section-toggle" aria-expanded={stackOpen} aria-controls={stackId} onClick={() => setStackOpen(!stackOpen)}>
+            {stackOpen ? 'Hide' : 'Check'} <ChevronDown size={16} aria-hidden="true" />
+          </button>
         </header>
+        <div id={stackId} hidden={!stackOpen}>
         <div className="intel-platforms">
           {!data.rulesAvailable && <p className="intel-warning">Platform matching is unavailable until risk data loads.</p>}
           {Object.keys(data.products).map((name) => (
@@ -225,6 +236,7 @@ export default function Alerts({ data, onRetry }) {
           <p className="intel-match-count">{mine.length ? `${mine.length} matching record${mine.length === 1 ? '' : 's'}` : 'No matching record found. This does not mean you are safe.'}</p>
           {mine.length > 0 && <EntryList key={stack.slice().sort().join("|")} records={mine} />}
         </div>}
+        </div>
         <details className="intel-freshness">
           <summary>Data coverage · Checked {data.checked && Number.isFinite(Date.parse(data.checked)) ? new Date(data.checked).toLocaleString() : 'unavailable'} <ChevronDown size={13} aria-hidden="true" /></summary>
           <p>Compare your version yourself; NVD keyword searches cover the last 120 days, plus our collected database.</p>
