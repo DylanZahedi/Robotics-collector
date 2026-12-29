@@ -246,8 +246,8 @@ export default function App() {
   const [openRecord, setOpenRecord] = useState(null);
   const [moreFilters, setMoreFilters] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const brief = useBrief();
-  const alerts = useAlerts();
+  const { brief, retry: retryBrief } = useBrief();
+  const { data: alerts, retry: retryAlerts } = useAlerts();
   const [showBacklog, setShowBacklog] = useState(false);
   const search = useRef(null);
   const tableTop = useRef(null);
@@ -370,8 +370,8 @@ export default function App() {
           <Robot booting={loading} mood={brief?.alert || urgent(alerts).length ? 'worried' : undefined} />
         </section>
 
-        {!loading && <Alerts data={alerts} />}
-        {!loading && <Brief brief={brief} />}
+        {!loading && <Alerts data={alerts} onRetry={retryAlerts} />}
+        {!loading && <Brief brief={brief} onRetry={retryBrief} />}
 
         <nav className="type-tabs" aria-label="Record type">
           {types.map(([value, name, total]) => (
@@ -380,11 +380,11 @@ export default function App() {
               {name}{status === 'ready' && <span className="tab-count">{total.toLocaleString('en-US')}</span>}
             </button>
           ))}
-          {alerts && (
+          {alerts?.rulesAvailable || alerts?.aiAvailable ? (
             <button type="button" aria-pressed={showBacklog} onClick={() => setShowBacklog(true)}>
               Older exploitable<span className="tab-count">{backlog(alerts).length}</span>
             </button>
-          )}
+          ) : null}
         </nav>
 
         {showBacklog ? <Backlog data={alerts} /> : (
@@ -519,3 +519,4 @@ export default function App() {
     </>
   );
 }
+

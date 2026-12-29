@@ -7,21 +7,32 @@ const url = Object.values(files)[0];
 
 export function useBrief() {
   const [brief, setBrief] = useState(null);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
-    if (!url) return;
+    if (!url) { setBrief({ unavailable: true }); return; }
     const controller = new AbortController();
     fetch(url, { signal: controller.signal })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => { if (data?.items?.length) setBrief(data); })
-      .catch(() => {});
+      .then((res) => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json(); })
+      .then((data) => {
+        if (controller.signal.aborted) return;
+        if (!Array.isArray(data?.items)) throw new Error('Invalid brief');
+        setBrief({ ...data, items: data.items.filter((item) => item && typeof item.title === 'string') });
+      })
+      .catch(() => { if (!controller.signal.aborted) setBrief({ unavailable: true }); });
     return () => controller.abort();
-  }, []);
-  return brief;
+  }, [attempt]);
+  return { brief, retry: () => { setBrief(null); setAttempt((n) => n + 1); } };
 }
 
-export default function Brief({ brief }) {
+export default function Brief({ brief, onRetry }) {
   const [index, setIndex] = useState(0);
-  if (!brief) return null;
+  if (!brief || brief.unavailable || !brief.items?.length) return (
+    <aside className="intel-panel intel-brief" aria-label="Robot's daily brief">
+      <header className="intel-heading"><Radio className="intel-heading-icon" size={20} aria-hidden="true" /><div><h2>Today’s picks</h2></div></header>
+      <p className="intel-note" role="status">{!brief ? 'Loading daily brief…' : brief.unavailable ? 'Daily brief unavailable.' : 'No picks available today.'}</p>
+      {brief?.unavailable && <button className="intel-more" type="button" onClick={onRetry}>Retry daily brief</button>}
+    </aside>
+  );
   const item = brief.items[index % brief.items.length];
   const safe = /^https?:\/\//i.test(item.url);
   const position = index % brief.items.length;
