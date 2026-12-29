@@ -859,8 +859,10 @@ th[aria-sort] .column-sort { color: var(--mint); }
 @media (min-width: 850px) {
   main.wrap:has(> .intel-stack):has(> .intel-brief) { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: 12px; }
   main.wrap:has(> .intel-stack):has(> .intel-brief) > * { grid-column: 1 / -1; min-width: 0; }
-  main.wrap:has(> .intel-stack):has(> .intel-brief) > .intel-stack { grid-column: 1; align-self: start; }
-  main.wrap:has(> .intel-stack):has(> .intel-brief) > .intel-brief { grid-column: 2; align-self: start; }
+  main.wrap:has(> .intel-stack):has(> .intel-brief) > .intel-stack { grid-column: 1; align-self: stretch; display: flex; flex-direction: column; }
+  main.wrap:has(> .intel-stack):has(> .intel-brief) > .intel-brief { grid-column: 2; align-self: stretch; }
+  .intel-stack:has(.intel-section-toggle[aria-expanded="false"]) > .intel-freshness { margin-top: auto; padding-top: 12px; }
+  main.wrap:has(> .intel-stack .intel-section-toggle[aria-expanded="true"]) > .intel-brief { align-self: start; }
 }
 @media (max-width: 700px) {
   .intel-panel { padding: 12px; margin-bottom: 12px; }
