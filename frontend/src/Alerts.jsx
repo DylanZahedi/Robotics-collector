@@ -101,15 +101,36 @@ function Entry({ r }) {
   );
 }
 
-function EntryList({ records, preview = 3 }) {
-  const [expanded, setExpanded] = useState(false);
+const INTEL_PAGE_SIZE = 12;
+
+function EntryList({ records, preview = 3, paginated = false }) {
+  const [expanded, setExpanded] = useState(paginated);
+  const [page, setPage] = useState(1);
   const id = useId();
+  const total = Math.max(1, Math.ceil(records.length / INTEL_PAGE_SIZE));
+  const current = Math.min(page, total);
+  const start = expanded ? (current - 1) * INTEL_PAGE_SIZE : 0;
+  const end = Math.min(records.length, start + (expanded ? INTEL_PAGE_SIZE : preview));
+  const changePage = (next) => {
+    setPage(next);
+    document.getElementById(id)?.scrollIntoView({ block: 'nearest' });
+  };
   return (
     <>
-      <ul className="intel-list" id={id}>{records.slice(0, expanded ? records.length : preview).map((r) => <Entry key={r.id} r={r} />)}</ul>
-      {records.length > preview && (
-        <button className="intel-more" type="button" aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded(!expanded)}>
-          {expanded ? 'Show fewer' : `View all ${records.length} records`} <ChevronDown size={15} aria-hidden="true" />
+      <ul className="intel-list" id={id}>{records.slice(start, end).map((r) => <Entry key={r.id} r={r} />)}</ul>
+      {expanded && records.length > 0 && (
+        <div className="intel-pages">
+          <span role="status">{start + 1}–{end} of {records.length.toLocaleString('en-US')}</span>
+          {total > 1 && <div className="intel-pages-controls" aria-label="Security record pages">
+            <button type="button" onClick={() => changePage(current - 1)} disabled={current === 1}>Previous</button>
+            <span>{current} / {total}</span>
+            <button type="button" onClick={() => changePage(current + 1)} disabled={current === total}>Next</button>
+          </div>}
+        </div>
+      )}
+      {!paginated && records.length > preview && (
+        <button className="intel-more" type="button" aria-expanded={expanded} aria-controls={id} onClick={() => { setExpanded(!expanded); setPage(1); }}>
+          {expanded ? 'Show fewer' : `View all ${records.length.toLocaleString('en-US')} records`} <ChevronDown size={15} aria-hidden="true" />
         </button>
       )}
     </>
@@ -117,14 +138,36 @@ function EntryList({ records, preview = 3 }) {
 }
 
 export function Backlog({ data }) {
+  const [query, setQuery] = useState('');
+  const [severity, setSeverity] = useState('');
+  const [sort, setSort] = useState('priority');
   const older = backlog(data);
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const matches = older.filter((r) => {
+    const haystack = [r.id, r.title, r.why, ...r.products, ...r.confirmed].join(' ').toLowerCase();
+    const score = r.score == null || !Number.isFinite(Number(r.score)) ? null : Number(r.score);
+    const level = score == null ? 'unscored' : score >= 9 ? 'critical' : score >= 7 ? 'high' : score >= 4 ? 'medium' : 'low';
+    return terms.every((term) => haystack.includes(term)) && (!severity || level === severity);
+  });
+  if (sort === 'cvss') matches.sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+  if (sort === 'date') matches.sort((a, b) => (b.published || '').localeCompare(a.published || ''));
   return (
     <section className="intel-panel intel-backlog" aria-labelledby="backlog-heading">
       <header className="intel-heading">
         <div><h2 id="backlog-heading">Older, still exploitable <span className="intel-count">{older.length}</span></h2>
           <p>Not new, but a robot that was never updated is still exposed. Age does not mean a patch exists: check each entry.</p></div>
       </header>
-      {older.length ? <EntryList records={older} preview={12} /> : <p className="intel-note">No records here.</p>}
+      <div className="intel-backlog-controls">
+        <input type="search" aria-label="Search older exploitable records" placeholder="Search CVE, robot or keyword" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <select aria-label="Older exploitable severity" value={severity} onChange={(e) => setSeverity(e.target.value)}>
+          <option value="">All severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option><option value="unscored">Unscored</option>
+        </select>
+        <select aria-label="Sort older exploitable records" value={sort} onChange={(e) => setSort(e.target.value)}>
+          <option value="priority">Priority</option><option value="cvss">Highest CVSS</option><option value="date">Newest first</option>
+        </select>
+        {(query || severity || sort !== 'priority') && <button type="button" onClick={() => { setQuery(''); setSeverity(''); setSort('priority'); }}>Reset</button>}
+      </div>
+      {matches.length ? <EntryList key={`${query}:${severity}:${sort}`} records={matches} paginated /> : <p className="intel-note" role="status">{older.length ? 'No matching records.' : 'No records here.'}</p>}
     </section>
   );
 }
@@ -175,7 +218,7 @@ export default function Alerts({ data, onRetry }) {
         </div>
         {data.rulesAvailable && stack.length > 0 && <div className="intel-matches" aria-live="polite">
           <p className="intel-match-count">{mine.length ? `${mine.length} matching record${mine.length === 1 ? '' : 's'}` : 'No matching record found. This does not mean you are safe.'}</p>
-          {mine.length > 0 && <EntryList records={mine} />}
+          {mine.length > 0 && <EntryList key={stack.slice().sort().join("|")} records={mine} />}
         </div>}
         <details className="intel-freshness">
           <summary>Data coverage · Checked {data.checked && Number.isFinite(Date.parse(data.checked)) ? new Date(data.checked).toLocaleString() : 'unavailable'} <ChevronDown size={13} aria-hidden="true" /></summary>

@@ -949,3 +949,15 @@ th[aria-sort] .column-sort { color: var(--mint); }
 }
 @keyframes robot-double-eye { 0%, 15%, 36%, 51%, 72%, 100% { opacity: 1; } 19%, 31%, 55%, 67% { opacity: 0; } }
 @keyframes robot-double-lid { 0%, 15%, 36%, 51%, 72%, 100% { opacity: 0; } 19%, 31%, 55%, 67% { opacity: 1; } }
+
+/* Paginated intelligence lists */
+.intel-pages { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding: 9px 0; color: var(--muted); font-size: .79rem; }
+.intel-pages-controls { display: flex; align-items: center; gap: 8px; }
+.intel-pages-controls button, .intel-backlog-controls button { border: 1px solid var(--edge); border-radius: 5px; padding: 5px 9px; color: var(--mint); min-height: 32px; }
+.intel-pages-controls button:disabled { opacity: .4; }
+.intel-pages-controls button:not(:disabled):hover, .intel-backlog-controls button:hover { background: var(--raised); }
+.intel-backlog-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.intel-backlog-controls input, .intel-backlog-controls select { min-width: 0; min-height: 36px; border: 1px solid var(--edge); border-radius: 5px; background: var(--bg); color: var(--text); padding: 6px 9px; font-size: .85rem; }
+.intel-backlog-controls input { flex: 1 1 220px; }
+.intel-backlog-controls input::placeholder { color: var(--muted); }
+@media (max-width: 700px) { .intel-pages-controls button, .intel-backlog-controls button, .intel-backlog-controls input, .intel-backlog-controls select { min-height: 40px; } }
