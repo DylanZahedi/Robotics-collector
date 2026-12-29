@@ -2,6 +2,7 @@ import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 
 import { ArrowDown, ArrowDownUp, ArrowUp, ChevronDown, ChevronLeft, ChevronRight, Palette, Search, SlidersHorizontal, X } from 'lucide-react';
 import { loadItems, label } from './data';
 import Robot from './Robot';
+import CopyCve from './CopyCve';
 import Brief, { useBrief } from './Brief';
 import Alerts, { Backlog, backlog, useAlerts, urgent } from './Alerts';
 
@@ -214,7 +215,7 @@ function Record({ item, expanded, onToggle, detailId }) {
           ) : <span className="record-title">{item.title}</span>}
           <div className="record-meta">
             <span className="record-type">{TYPE_LABELS[item.type] ?? item.type}</span>
-            {item.cve && <><span className="separator" aria-hidden="true" /><span>{item.cve}</span></>}
+            {item.cve && <><span className="separator" aria-hidden="true" /><span className="cve-label">{item.cve}<CopyCve value={item.cve} /></span></>}
             <span className="separator" aria-hidden="true" />
             <span>{item.source}</span>
             {item.exploited && <span className="evidence-tag evidence-confirmed">Known exploited</span>}
@@ -328,10 +329,11 @@ export default function App() {
   useEffect(() => {
     function focusShortcut(event) {
       const field = event.target;
-      if (!search.current || event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented) return;
+      const target = search.current || document.getElementById('backlog-search');
+      if (!target || event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented) return;
       if (field instanceof HTMLElement && (field.matches('input, textarea, select') || field.isContentEditable)) return;
       event.preventDefault();
-      search.current?.focus();
+      target.focus();
     }
     window.addEventListener('keydown', focusShortcut);
     return () => window.removeEventListener('keydown', focusShortcut);
@@ -446,7 +448,7 @@ export default function App() {
         <div className="toolbar">
           <div className="search-field">
             <Search size={17} aria-hidden="true" />
-            <input ref={search} type="search" aria-label="Search records" placeholder="Search by CVE, vendor or keyword"
+            <input ref={search} type="search" aria-label="Search records" placeholder="Search by CVE, vendor or keyword" aria-keyshortcuts="/"
               value={filters.q} onChange={(event) => updateFilters({ q: event.target.value })} />
             {filters.q && (
               <button type="button" aria-label="Clear search" onClick={() => { updateFilters({ q: '' }); search.current?.focus(); }}>

@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { ArrowUpRight, Check, ChevronDown, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { parseCvss, severityFor } from './data';
+import CopyCve from './CopyCve';
 
 const files = import.meta.glob(['../../data/alerts.json', '../../data/ai_alerts.json'], { eager: true, query: '?url', import: 'default' });
 const fetchJson = async (name, signal) => {
@@ -77,8 +78,8 @@ function Entry({ r }) {
     <li className="intel-entry">
       <div className="intel-entry-main">
         <div className="intel-entry-copy">
-          <span className="intel-id">{r.id}</span>
-          <a className="intel-link" href={safeUrl(r.url)} target="_blank" rel="noreferrer">{title}<ArrowUpRight size={13} aria-hidden="true" /></a>
+          <span className="intel-id cve-label">{r.id}<CopyCve value={r.id} /></span>
+          {safeUrl(r.url) ? <a className="intel-link" href={safeUrl(r.url)} target="_blank" rel="noreferrer">{title}<ArrowUpRight size={13} aria-hidden="true" /></a> : <span className="intel-link">{title}</span>}
           <div className="intel-meta intel-evidence">
             {r.exploited && <span className="evidence-tag evidence-confirmed">Known exploited</span>}
             {r.evidence.map((e, i) => <span className={`evidence-tag ${/unverified|mentioned/i.test(e) ? 'evidence-possible' : ''}`} key={i}>{e}</span>)}
@@ -163,7 +164,7 @@ export function Backlog({ data }) {
           <p>Not new, but a robot that was never updated is still exposed. Age does not mean a patch exists: check each entry.</p></div>
       </header>
       <div className="intel-backlog-controls">
-        <input type="search" aria-label="Search older exploitable records" placeholder="Search CVE, robot or keyword" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <input id="backlog-search" type="search" aria-label="Search older exploitable records" aria-keyshortcuts="/" placeholder="Search CVE, robot or keyword" value={query} onChange={(e) => setQuery(e.target.value)} />
         <select aria-label="Older exploitable severity" value={severity} onChange={(e) => setSeverity(e.target.value)}>
           <option value="">All severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option><option value="none">None</option><option value="unscored">Unscored</option>
         </select>
@@ -232,8 +233,8 @@ export default function Alerts({ data, onRetry }) {
             </button>
           ))}
         </div>
-        {data.rulesAvailable && stack.length > 0 && <div className="intel-matches" aria-live="polite">
-          <p className="intel-match-count">{mine.length ? `${mine.length} matching record${mine.length === 1 ? '' : 's'}` : 'No matching record found. This does not mean you are safe.'}</p>
+        {data.rulesAvailable && stack.length > 0 && <div className="intel-matches">
+          <p className="intel-match-count" role="status">{mine.length ? `${mine.length} matching record${mine.length === 1 ? '' : 's'}` : 'No matching record found. This does not mean you are safe.'}</p>
           {mine.length > 0 && <EntryList key={stack.slice().sort().join("|")} records={mine} />}
         </div>}
         </div>

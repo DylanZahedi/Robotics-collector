@@ -1003,3 +1003,17 @@ th[aria-sort] .column-sort { color: var(--mint); }
 .filter-chip:hover { background: var(--raised); }
 .table-start, .intel-list { scroll-margin-top: calc(var(--index-controls-height, 125px) + 12px); }
 @media (max-width: 700px) { .filter-chips { max-height: 100px; overflow-y: auto; } .filter-chip { min-height: 32px; } }
+
+/* Accessible record actions and responsive targets */
+.cve-label { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; }
+.copy-cve { display: inline-grid; place-items: center; width: 25px; height: 25px; flex: none; border-radius: 4px; color: var(--muted); }
+.copy-cve:hover, .copy-cve:focus-visible { background: var(--raised); color: var(--mint); }
+@media (max-width: 700px) {
+  .control, .record-toggle, .intel-platforms button, .intel-brief-nav button, .intel-section-toggle { min-height: 40px; }
+  .intel-details summary, .intel-freshness summary { min-height: 32px; }
+  .pagination button { width: 35px; min-height: 38px; }
+  .pagination { gap: 2px; }
+  .pagination span { padding: 0 2px; }
+  .copy-cve { width: 34px; height: 34px; }
+}
+@media (max-width: 520px) { .topbar-divider, .product { display: none; } }

@@ -45,7 +45,7 @@ export default function Brief({ brief, onRetry }) {
       </header>
       {brief.alert && <p className="intel-warning">Heads up: something here is being actively exploited.</p>}
       <div className="intel-brief-content" aria-live="polite">
-        <a className="intel-link" href={safe ? item.url : undefined} target="_blank" rel="noreferrer">{item.title}<ArrowUpRight size={13} aria-hidden="true" /></a>
+        {safe ? <a className="intel-link" href={item.url} target="_blank" rel="noreferrer">{item.title}<ArrowUpRight size={13} aria-hidden="true" /></a> : <span className="intel-link">{item.title}</span>}
         {item.line && <p>{item.line} <span className="intel-ai">AI-written</span></p>}
       </div>
       <footer className="intel-brief-footer">
