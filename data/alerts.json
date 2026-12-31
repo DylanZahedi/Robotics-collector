@@ -1,8 +1,6 @@
 {
- "checked": "2026-12-30T23:58+00:00",
- "errors": [
-  "rosbridge (nvd): The read operation timed out"
- ],
+ "checked": "2026-12-31T07:13+00:00",
+ "errors": [],
  "products": {
   "ROS 2 / Fast DDS": "Robots running ROS 2 with Fast DDS middleware",
   "Cyclone DDS": "Systems using Cyclone DDS, including ROS 2 setups",
@@ -3177,15 +3175,15 @@
    "backlog": false
   },
   {
-   "evidence": [],
    "id": "CVE-2026-84698",
-   "title": "PX4 Autopilot contains a heap buffer overflow vulnerability in the sd_bench command that writes a four-byte block number into a user-supplied sized allocation. Attackers can invoke sd_bench with a blo",
+   "title": "PX4 Autopilot contains a heap buffer overflow vulnerability in the sd_bench command that writes a four-byte block number into a user-supplie",
    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-84698",
    "published": "2026-09-02",
-   "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-   "score": 7.1,
-   "severity": "high",
+   "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+   "score": 6.5,
+   "severity": "",
    "exploited": false,
+   "evidence": [],
    "versions": [],
    "products": [
     "PX4"
