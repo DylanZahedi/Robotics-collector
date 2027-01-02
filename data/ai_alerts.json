@@ -172,60 +172,6 @@
   "2649a377365e4f": "TrueFalse"
  },
  "alerts": {
-  "CVE-2026-27509": {
-   "id": "CVE-2026-27509",
-   "cve_id": "CVE-2026-27509",
-   "item_type": "cve",
-   "summary": "Unitree Go2 firmware versions V1.1.7 through V1.1.9, and V1.1.11 (EDU) do not implement DDS authentication or authorization for the Eclipse CycloneDDS topic rt/api/programming_actuator/request handled by actuator_manager.py. A network-adjacent, unauthenticated attacker can join DDS domain 0 and publish a crafted message (api_id=1002) containing arbitrary Python, which the robot writes to disk under /unitree/etc/programming/ and binds to a physical controller keybinding. When the keybinding is pressed, the code executes as root and the binding persists across reboots.",
-   "title": "Unitree Go2 firmware versions V1.1.7 through V1.1.9, and V1.1.11 (EDU) do not implement DDS authentication or authorization for the Eclipse",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-27509",
-   "published": "2026-02-26",
-   "score": 8,
-   "evidence": [
-    "public exploit or PoC linked (unverified)"
-   ],
-   "why": "Unauthenticated network attacker can publish crafted DDS messages that cause the robot to execute arbitrary Python as root.",
-   "exploit": "https://boschko.ca/unitree-go2-rce/",
-   "impact": "code_execution",
-   "reach": "internet_or_network",
-   "quote": "When the keybinding is pressed, the code executes as root and the binding persists across reboots.",
-   "confirmed": [],
-   "condition": "",
-   "versions": [],
-   "possible": [],
-   "exploited": false,
-   "level": "alert",
-   "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-   "reviewed": true,
-   "review": "Unauthenticated network attacker can publish crafted DDS messages that cause the robot to execute arbitrary Python as root."
-  },
-  "CVE-2017-9097": {
-   "id": "CVE-2017-9097",
-   "cve_id": "CVE-2017-9097",
-   "item_type": "vuln",
-   "summary": "```yaml { \"id\": 898, \"title\": \"RVD#898: remote authenticated users to execute arbitrary OS commands\", \"type\": \"vulnerability\", \"description\": \"cgi-bin/write.cgi in Anti-Web through 3.8.7, as used on NetBiter / HMS, Ouman EH-net, Alliance System WS100 --> AWU 500, Sauter ERW100F001, Carlo Gavazzi SIU-DLG, AEDILIS SMART-1, SYXTHSENSE WebBiter, ABB SREA, and ASCON DY WebServer devices, allows remote authenticated users to execute arbitrary OS commands via crafted multipart/form-data content, a different vulnerability than CVE-2017-9097.\", \"cwe\": \"None\", \"cve\": \"CVE-2017-17888\", \"keywords\": \"\", \"system\": \"\", \"vendor\": \"ABB\", \"severity\": { \"rvss-score\": 0, \"rvss-vector\": \"\", \"severity-description\": \"\", \"cvss-score\": 9.0, \"cvss-vector\": \"CVSS:3.0/AV:N/AC:L/Au:S/C:C/I:C/A:C\" }, \"links\": [ \"https://vulners.com/cve/CVE-2017-17888\", \"https://github.com/aliasrobotics/RVD/issues/898\" ], \"flaw\": { \"phase\": \"unknown\", \"specificity\": \"N/A\", \"architectural-location\": \"N/A\", \"application\": \"N/A\", \"subsystem\": \"N/A\", \"package\": \"N/A\", \"languages\": \"None\", \"date-detected\": \"\", \"detected-by\": \"\", \"detected-by-method\": \"N/A\", \"date-reported\": \"2017-12-27\", \"reported-by\": \"\", \"reported-by-relationship\": \"N/A\", \"issue\": \"https://github.com/aliasrobotics/RVD/issues/898\", \"reproducibility\": \"\", \"trace\": \"\", \"reproduction\": \"\", \"reproduction-image\": \"\" }, \"exploitation\": { \"description\": \"\", \"exploitation-image\": \"\", \"exploitation-vector\": \"\" }, \"mitigation\": { \"description\": \"\", \"pull-request\": \"\", \"...",
-   "title": "RVD#898: remote authenticated users to execute arbitrary OS commands",
-   "url": "https://github.com/aliasrobotics/RVD/issues/898",
-   "published": "2019-11-27",
-   "score": null,
-   "evidence": [
-    "public exploit or PoC linked (unverified)"
-   ],
-   "why": "The advisory states that authenticated users can run arbitrary OS commands.",
-   "exploit": "https://github.com/MDudek-ICS/AntiWeb_testing-Suite",
-   "impact": "code_execution",
-   "reach": "internet_or_network",
-   "quote": "allows remote authenticated users to execute arbitrary OS commands via crafted multipart/form-data content",
-   "confirmed": [],
-   "condition": "",
-   "versions": [],
-   "possible": [],
-   "exploited": false,
-   "level": "alert",
-   "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-   "reviewed": true,
-   "review": "Remote authenticated users can execute arbitrary OS commands, enabling full code execution over the network."
-  },
   "CVE-2018-1000802": {
    "id": "CVE-2018-1000802",
    "cve_id": "CVE-2018-1000802",
@@ -252,30 +198,6 @@
    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
    "reviewed": true,
    "review": "The vulnerability allows remote command injection via unfiltered input to Python 2.7\u2019s shutil.make_archive, enabling code execution."
-  },
-  "CVE-2026-76639": {
-   "id": "CVE-2026-76639",
-   "cve_id": "CVE-2026-76639",
-   "item_type": "cve",
-   "summary": "Unitree G1 EDU firmware through 1.5.2 contains an unauthenticated remote code execution vulnerability that allows network-adjacent attackers to execute arbitrary commands as root by chaining three weaknesses: an unauthenticated WebRTC-to-DDS bridge on TCP port 9991, a static AES-128 key stored with world-readable permissions, and a path traversal flaw in the chat_go knowledge upload API. Attackers can publish DDS control messages to restart the bashrunner service, plant a malicious payload in its script execution directory via path traversal, and trigger execution of that payload as uid 0 through the bashrunner shell subprocess.",
-   "title": "Unitree G1 EDU firmware through 1.5.2 contains an unauthenticated remote code execution vulnerability that allows network-adjacent attackers",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76639",
-   "published": "2026-08-27",
-   "score": 8.8,
-   "evidence": [
-    "public exploit or PoC linked (unverified)"
-   ],
-   "why": "The vulnerability allows attackers to run arbitrary commands as root via a chain of weaknesses.",
-   "exploit": "https://github.com/OlivierLaflamme/UniBLEed",
-   "confirmed": [],
-   "condition": "",
-   "versions": [],
-   "possible": [],
-   "exploited": false,
-   "level": "alert",
-   "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "reviewed": true,
-   "review": "The vulnerability enables unauthenticated remote code execution as root, allowing attackers to fully compromise the robot over the network."
   },
   "CVE-2026-7415": {
    "id": "CVE-2026-7415",
@@ -514,33 +436,6 @@
    "reviewed": true,
    "review": "The vulnerability permits arbitrary code execution over the network, enabling remote attackers to take full control of the robot."
   },
-  "2df350c1faa8fb": {
-   "id": "2df350c1faa8fb",
-   "cve_id": null,
-   "item_type": "exploit",
-   "summary": "Unauthenticated root shell exploit for TP-Link Tapo / LDRobot robot vacuums via unsanitized ZMQ command exploit iot",
-   "title": "iridium/tapohax",
-   "url": "https://github.com/iridium/tapohax",
-   "published": "2026-03-06",
-   "score": null,
-   "evidence": [
-    "public exploit or PoC linked (unverified)"
-   ],
-   "why": "Unauthenticated root shell via unsanitized ZMQ command.",
-   "exploit": "",
-   "impact": "code_execution",
-   "reach": "internet_or_network",
-   "quote": "The `/Time/SetSystemTime` handler passes user input directly into `system()` with no sanitization, running as root.",
-   "confirmed": [],
-   "condition": "",
-   "versions": [],
-   "possible": [],
-   "exploited": false,
-   "level": "alert",
-   "cvss_vector": "",
-   "reviewed": true,
-   "review": "Unauthenticated network command triggers unsanitized system() as root, enabling remote code execution."
-  },
   "CVE-2024-41646": {
    "id": "CVE-2024-41646",
    "cve_id": "CVE-2024-41646",
@@ -594,6 +489,111 @@
    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
    "reviewed": true,
    "review": "The flaw permits remote code execution via a crafted UDP packet."
+  },
+  "CVE-2026-27509": {
+   "id": "CVE-2026-27509",
+   "cve_id": "CVE-2026-27509",
+   "item_type": "cve",
+   "summary": "Unitree Go2 firmware versions V1.1.7 through V1.1.9, and V1.1.11 (EDU) do not implement DDS authentication or authorization for the Eclipse CycloneDDS topic rt/api/programming_actuator/request handled by actuator_manager.py. A network-adjacent, unauthenticated attacker can join DDS domain 0 and publish a crafted message (api_id=1002) containing arbitrary Python, which the robot writes to disk under /unitree/etc/programming/ and binds to a physical controller keybinding. When the keybinding is pressed, the code executes as root and the binding persists across reboots.",
+   "title": "Unitree Go2 firmware versions V1.1.7 through V1.1.9, and V1.1.11 (EDU) do not implement DDS authentication or authorization for the Eclipse",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-27509",
+   "published": "2026-02-26",
+   "score": 8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "Unauthenticated network attacker can publish crafted DDS messages that cause the robot to execute arbitrary Python as root.",
+   "exploit": "https://boschko.ca/unitree-go2-rce/",
+   "impact": "code_execution",
+   "reach": "internet_or_network",
+   "quote": "When the keybinding is pressed, the code executes as root and the binding persists across reboots.",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert",
+   "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+   "reviewed": true,
+   "review": "Unauthenticated network attacker can publish crafted DDS messages that cause the robot to execute arbitrary Python as root."
+  },
+  "CVE-2017-9097": {
+   "id": "CVE-2017-9097",
+   "cve_id": "CVE-2017-9097",
+   "item_type": "vuln",
+   "summary": "```yaml { \"id\": 898, \"title\": \"RVD#898: remote authenticated users to execute arbitrary OS commands\", \"type\": \"vulnerability\", \"description\": \"cgi-bin/write.cgi in Anti-Web through 3.8.7, as used on NetBiter / HMS, Ouman EH-net, Alliance System WS100 --> AWU 500, Sauter ERW100F001, Carlo Gavazzi SIU-DLG, AEDILIS SMART-1, SYXTHSENSE WebBiter, ABB SREA, and ASCON DY WebServer devices, allows remote authenticated users to execute arbitrary OS commands via crafted multipart/form-data content, a different vulnerability than CVE-2017-9097.\", \"cwe\": \"None\", \"cve\": \"CVE-2017-17888\", \"keywords\": \"\", \"system\": \"\", \"vendor\": \"ABB\", \"severity\": { \"rvss-score\": 0, \"rvss-vector\": \"\", \"severity-description\": \"\", \"cvss-score\": 9.0, \"cvss-vector\": \"CVSS:3.0/AV:N/AC:L/Au:S/C:C/I:C/A:C\" }, \"links\": [ \"https://vulners.com/cve/CVE-2017-17888\", \"https://github.com/aliasrobotics/RVD/issues/898\" ], \"flaw\": { \"phase\": \"unknown\", \"specificity\": \"N/A\", \"architectural-location\": \"N/A\", \"application\": \"N/A\", \"subsystem\": \"N/A\", \"package\": \"N/A\", \"languages\": \"None\", \"date-detected\": \"\", \"detected-by\": \"\", \"detected-by-method\": \"N/A\", \"date-reported\": \"2017-12-27\", \"reported-by\": \"\", \"reported-by-relationship\": \"N/A\", \"issue\": \"https://github.com/aliasrobotics/RVD/issues/898\", \"reproducibility\": \"\", \"trace\": \"\", \"reproduction\": \"\", \"reproduction-image\": \"\" }, \"exploitation\": { \"description\": \"\", \"exploitation-image\": \"\", \"exploitation-vector\": \"\" }, \"mitigation\": { \"description\": \"\", \"pull-request\": \"\", \"...",
+   "title": "RVD#898: remote authenticated users to execute arbitrary OS commands",
+   "url": "https://github.com/aliasrobotics/RVD/issues/898",
+   "published": "2019-11-27",
+   "score": null,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "The advisory states that authenticated users can run arbitrary OS commands.",
+   "exploit": "https://github.com/MDudek-ICS/AntiWeb_testing-Suite",
+   "impact": "code_execution",
+   "reach": "internet_or_network",
+   "quote": "allows remote authenticated users to execute arbitrary OS commands via crafted multipart/form-data content",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert",
+   "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+   "reviewed": true,
+   "review": "Remote authenticated users can execute arbitrary OS commands, enabling full code execution over the network."
+  },
+  "CVE-2026-76639": {
+   "id": "CVE-2026-76639",
+   "cve_id": "CVE-2026-76639",
+   "item_type": "cve",
+   "summary": "Unitree G1 EDU firmware through 1.5.2 contains an unauthenticated remote code execution vulnerability that allows network-adjacent attackers to execute arbitrary commands as root by chaining three weaknesses: an unauthenticated WebRTC-to-DDS bridge on TCP port 9991, a static AES-128 key stored with world-readable permissions, and a path traversal flaw in the chat_go knowledge upload API. Attackers can publish DDS control messages to restart the bashrunner service, plant a malicious payload in its script execution directory via path traversal, and trigger execution of that payload as uid 0 through the bashrunner shell subprocess.",
+   "title": "Unitree G1 EDU firmware through 1.5.2 contains an unauthenticated remote code execution vulnerability that allows network-adjacent attackers",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76639",
+   "published": "2026-08-27",
+   "score": 8.8,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "The vulnerability allows attackers to run arbitrary commands as root via a chain of weaknesses.",
+   "exploit": "https://github.com/OlivierLaflamme/UniBLEed",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert",
+   "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "reviewed": true,
+   "review": "The vulnerability enables unauthenticated remote code execution as root, allowing attackers to fully compromise the robot over the network."
+  },
+  "2df350c1faa8fb": {
+   "id": "2df350c1faa8fb",
+   "cve_id": null,
+   "item_type": "exploit",
+   "summary": "Unauthenticated root shell exploit for TP-Link Tapo / LDRobot robot vacuums via unsanitized ZMQ command exploit iot",
+   "title": "iridium/tapohax",
+   "url": "https://github.com/iridium/tapohax",
+   "published": "2026-03-06",
+   "score": null,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "Unauthenticated root shell via unsanitized ZMQ command.",
+   "exploit": "",
+   "impact": "code_execution",
+   "reach": "internet_or_network",
+   "quote": "The `/Time/SetSystemTime` handler passes user input directly into `system()` with no sanitization, running as root.",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert",
+   "cvss_vector": "",
+   "reviewed": true,
+   "review": "Unauthenticated network command triggers unsanitized system() as root, enabling remote code execution."
   }
  },
  "resolved": {
@@ -711,6 +711,6 @@
    "review": "The vulnerability requires local or physical access to execute code, so it does not enable remote exploitation."
   }
  },
- "checked": "2027-01-02T11:06+00:00",
+ "checked": "2027-01-02T16:34+00:00",
  "rules": 3
 }
