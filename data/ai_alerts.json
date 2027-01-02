@@ -711,6 +711,6 @@
    "review": "The vulnerability requires local or physical access to execute code, so it does not enable remote exploitation."
   }
  },
- "checked": "2027-01-02T00:12+00:00",
+ "checked": "2027-01-02T06:57+00:00",
  "rules": 3
 }
