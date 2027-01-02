@@ -1,6 +1,8 @@
 {
- "checked": "2027-01-02T00:03+00:00",
- "errors": [],
+ "checked": "2027-01-02T06:59+00:00",
+ "errors": [
+  "rosbridge (nvd): The read operation timed out"
+ ],
  "products": {
   "ROS 2 / Fast DDS": "Robots running ROS 2 with Fast DDS middleware",
   "Cyclone DDS": "Systems using Cyclone DDS, including ROS 2 setups",
